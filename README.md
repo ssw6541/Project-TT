@@ -39,3 +39,5 @@ Copy-Item backend\.env.example backend\.env
 ## 설치 버전
 
 Node 26.13.0, npm 12.2.3, Python 3.12.16; Next.js 16.4.6, React 19.3.0, TypeScript 5.9.3, Tailwind 4.3.3, ESLint 9.39.5, Supabase JS 2.120.0 / SSR 0.12.7; FastAPI 0.165.0, Uvicorn 0.55.0, Pydantic 2.14.4, pytest 9.2.0. 정확한 JS 의존성은 lock 파일 참고. ESLint 9는 설치 시 지원 종료 경고가 발생하므로 Next.js 호환 버전 업데이트를 추후 점검하세요.
+
+TT-DEV-02B: 랜딩은 탐색 진입점이며 /<언어>/x는 X 관련 샘플 탐색 허브입니다. 카드의 링크는 X 검색으로 이동하며 실제 원문 또는 공식 임베드가 아닙니다. 언어 목록은 frontend/src/i18n/locales.ts에서 관리하며 새 언어의 번역은 별도로 추가해야 합니다. Google Fonts는 브라우저에서 로드하며 실패 시 시스템 폰트를 사용합니다.

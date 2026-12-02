@@ -4,15 +4,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ui } from '@/i18n/ui';
 import type { Locale } from '@/lib/prototype';
+import { locales } from '@/i18n/locales';
 
 export function Language({locale}: {locale:Locale}) {
  const path=usePathname();
  useEffect(()=>{document.documentElement.lang=locale;},[locale]);
- return <label className="language"><span className="sr-only">Language</span><select value={locale} onChange={e => { const next=path.replace(/^\/(ko|ja|en)(?=\/|$)/,`/${e.target.value}`); window.location.assign(next || `/${e.target.value}`); }} aria-label="Language"><option value="ko">한국어</option><option value="ja">日本語</option><option value="en">English</option></select></label>;
+ return <label className="language"><span className="sr-only">Language</span><select value={locale} onChange={e => { const parts=path.split('/'); parts[1]=e.target.value; window.location.assign(parts.join('/') + window.location.search + window.location.hash); }} aria-label="Language">{locales.map(({id,label})=><option key={id} value={id}>{label}</option>)}</select></label>;
 }
 export function Header({locale}: {locale:Locale}) {
  const [open,setOpen]=useState(false); const t=ui[locale];
- return <header className="site-header"><div className="header-inner"><Link className="wordmark" href={`/${locale}`}><span className="mark">tt</span><span>TANUKI<br/>TABLE<span className="wordmark-dot">.</span></span></Link><nav className="desktop-nav" aria-label="Main">{[['explore',t.explore],['topics',t.topics],['recipes',t.recipes],['x',t.x],['community',t.community]].map(([href,name])=><Link key={href} href={`/${locale}/${href}`}>{name}</Link>)}</nav><div className="header-actions"><Language locale={locale}/><Link className="signin" href={`/${locale}/settings`}>{t.login}</Link><button type="button" className="menu-button" aria-label={open?t.close:t.openMenu} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'×':'☰'}</button></div></div>{open&&<nav className="mobile-menu" aria-label="Mobile">{[['explore',t.explore],['topics',t.topics],['recipes',t.recipes],['x',t.x],['community',t.community],['settings',t.settings]].map(([href,name])=><Link onClick={()=>setOpen(false)} key={href} href={`/${locale}/${href}`}>{name}</Link>)}</nav>}</header>;
+ return <header className="site-header"><div className="header-inner"><Link className="wordmark" href={`/${locale}`}><span className="mark">tt</span><span>TANUKI<br/>TABLE<span className="wordmark-dot">.</span></span></Link><nav className="desktop-nav" aria-label="Main">{[['x',t.x],['explore',t.explore],['topics',t.topics],['recipes',t.recipes],['community',t.community]].map(([href,name])=><Link key={href} href={`/${locale}/${href}`}>{name}</Link>)}</nav><div className="header-actions"><Language locale={locale}/><Link className="signin" href={`/${locale}/settings`}>{t.login}</Link><button type="button" className="menu-button" aria-label={open?t.close:t.openMenu} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'×':'☰'}</button></div></div>{open&&<nav className="mobile-menu" aria-label="Mobile">{[['x',t.x],['explore',t.explore],['topics',t.topics],['recipes',t.recipes],['community',t.community],['settings',t.settings]].map(([href,name])=><Link onClick={()=>setOpen(false)} key={href} href={`/${locale}/${href}`}>{name}</Link>)}</nav>}</header>;
 }
 export function Search({locale}: {locale:Locale}) {
  const t=ui[locale];return <form action={`/${locale}/explore`} className="search-box"><span aria-hidden="true">⌕</span><input name="q" aria-label={t.searchPlaceholder} placeholder={t.searchPlaceholder}/><button className="button dark" type="submit">{t.search}</button></form>;

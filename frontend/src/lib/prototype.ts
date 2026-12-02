@@ -1,4 +1,5 @@
-export type Locale = 'ko' | 'ja' | 'en';
+import type { Locale } from '@/i18n/locales';
+export type { Locale } from '@/i18n/locales';
 export type Food = { id: string; country: string; name: Record<Locale,string>; tags: string[]; author: string; originalLanguage: Locale; original: string; translations: Record<Locale,string>; image: string };
 export const topics = ['home','street','tradition','dessert','coffee','noodles','bread','seafood','recipes','travel'] as const;
 export const labels: Record<Locale, Record<string,string>> = {

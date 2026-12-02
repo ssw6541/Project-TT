@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
-import { messages } from '@/i18n/messages';
-export function generateStaticParams() { return Object.keys(messages).map(locale => ({ locale })); }
+import { isLocale, locales } from '@/i18n/locales';
+export function generateStaticParams() { return locales.map(({ id }) => ({ locale: id })); }
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  if (!Object.hasOwn(messages, locale)) notFound();
+  if (!isLocale(locale)) notFound();
   return <div lang={locale}>{children}</div>;
 }
