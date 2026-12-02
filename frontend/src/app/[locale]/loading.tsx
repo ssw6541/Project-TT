@@ -1,1 +1,1 @@
-export default function Loading() { return <p role="status">Loading…</p>; }
+﻿export default function Loading() { return <main className="wrap section" role="status" aria-label="Loading"><div className="skeleton-line"/><div className="skeleton-block"/><div className="skeleton-line short"/></main>; }

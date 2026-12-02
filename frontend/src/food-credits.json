@@ -1,0 +1,74 @@
+[
+  {
+    "id": "japan",
+    "file": "japan.jpg",
+    "title": "File:Tonjiru teishoku.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tonjiru_teishoku.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Leila Izachi"
+  },
+  {
+    "id": "korea",
+    "file": "korea.jpg",
+    "title": "File:Korean.cuisine-Kimchi jjigae-01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Kimchi_jjigae-01.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "by avlxyz"
+  },
+  {
+    "id": "china",
+    "file": "china.jpg",
+    "title": "File:Mapo Tofu with rice.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mapo_Tofu_with_rice.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "NeoBatfreak"
+  },
+  {
+    "id": "taiwan",
+    "file": "taiwan.jpg",
+    "title": "File:2015-05-01 street food carts on sidewalk in Taiwan.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2015-05-01_street_food_carts_on_sidewalk_in_Taiwan.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Sun Taro"
+  },
+  {
+    "id": "italy",
+    "file": "italy.jpg",
+    "title": "File:02026 Tomato soup with Italian pasta on a bone broth base.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:02026_Tomato_soup_with_Italian_pasta_on_a_bone_broth_base.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Marsilar"
+  },
+  {
+    "id": "mexico",
+    "file": "mexico.jpg",
+    "title": "File:001 Tacos de carnitas, carne asada y al pastor.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Larry Miller"
+  },
+  {
+    "id": "turkey",
+    "file": "turkey.jpg",
+    "title": "File:Turkish breakfast - Cambridge, MA.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Turkish_breakfast_-_Cambridge,_MA.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Daderot"
+  },
+  {
+    "id": "usa",
+    "file": "usa.jpg",
+    "title": "File:Wardsplatelunch.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wardsplatelunch.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "christian razukas from Honolulu, Hawaii"
+  }
+]

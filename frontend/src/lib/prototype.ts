@@ -1,0 +1,19 @@
+export type Locale = 'ko' | 'ja' | 'en';
+export type Food = { id: string; country: string; name: Record<Locale,string>; tags: string[]; author: string; originalLanguage: Locale; original: string; translations: Record<Locale,string>; image: string };
+export const topics = ['home','street','tradition','dessert','coffee','noodles','bread','seafood','recipes','travel'] as const;
+export const labels: Record<Locale, Record<string,string>> = {
+ ko:{home:'가정식',street:'길거리 음식',tradition:'전통 음식',dessert:'디저트',coffee:'커피와 차',noodles:'면 요리',bread:'빵과 곡물',seafood:'해산물',recipes:'레시피',travel:'미식 여행',japan:'일본',korea:'한국',china:'중국',taiwan:'대만',italy:'이탈리아',mexico:'멕시코',turkey:'튀르키예',usa:'미국'},
+ ja:{home:'家庭料理',street:'屋台グルメ',tradition:'伝統料理',dessert:'デザート',coffee:'コーヒーとお茶',noodles:'麺料理',bread:'パンと穀物',seafood:'海の幸',recipes:'レシピ',travel:'食の旅',japan:'日本',korea:'韓国',china:'中国',taiwan:'台湾',italy:'イタリア',mexico:'メキシコ',turkey:'トルコ',usa:'アメリカ'},
+ en:{home:'Home cooking',street:'Street food',tradition:'Traditions',dessert:'Desserts',coffee:'Coffee & tea',noodles:'Noodles',bread:'Bread & grains',seafood:'Seafood',recipes:'Recipes',travel:'Food journeys',japan:'Japan',korea:'Korea',china:'China',taiwan:'Taiwan',italy:'Italy',mexico:'Mexico',turkey:'Türkiye',usa:'United States'},
+};
+const items: [string,string,string,string,string,Locale,string,string,string,string[]][] = [
+ ['japan','豚汁','돈지루','Tonjiru','Hana', 'ja','寒い日の豚汁。いつもの野菜をたっぷり入れました。','추운 날에는 채소를 듬뿍 넣은 따뜻한 돈지루 한 그릇.','A warm bowl of tonjiru, full of vegetables for a cold day.',['home','tradition']],
+ ['korea','キムチチゲ','김치찌개','Kimchi jjigae','Soo','ko','오늘은 푹 익은 김치로 따뜻한 찌개를 끓였어요.','今日はよく熟したキムチで温かいチゲを作りました。','Today’s comforting stew starts with well-fermented kimchi.',['home','recipes']],
+ ['china','家庭料理','중국 가정식','A home-cooked plate','Lin','en','A simple lunch, shared slowly around the table.','천천히 둘러앉아 나누는 소박한 점심입니다.','食卓を囲んでゆっくり分け合う、素朴なお昼ごはん。',['home','tradition']],
+ ['taiwan','台湾の屋台','대만 길거리 음식','Taiwan street snacks','Mei','en','A little snack on the way home from the market.','시장에서 돌아오는 길에 만난 작은 간식.','市場からの帰り道に出会った小さなおやつ。',['street','travel']],
+ ['italy','家庭のパスタ','집에서 만든 파스타','Pasta at home','Luca','en','A little pasta and a long conversation with friends.','친구들과 긴 이야기를 나누며 먹는 파스타.','友人との長いおしゃべりと、ひと皿のパスタ。',['home','noodles','recipes']],
+ ['mexico','タコス','타코','Tacos to share','Sol','en','Tacos taste even better when everyone makes their own.','각자 취향대로 만들어 나누는 타코.','それぞれ好きな具をのせて楽しむタコス。',['street','travel']],
+ ['turkey','トルコの朝食','튀르키예의 아침','A Turkish breakfast','Deniz','en','A slow breakfast with bread, tea and good company.','빵과 차, 좋은 사람들과 함께하는 느긋한 아침.','パンとお茶、そして大切な人たちとのゆっくりした朝。',['bread','coffee','tradition']],
+ ['usa','バーベキュー','바비큐','A backyard barbecue','Alex','en','Something smoky and something fresh for the whole table.','온 식탁이 함께 즐기는 훈연 요리와 신선한 곁들임.','みんなで囲む、香ばしい料理と新鮮な付け合わせ。',['home','travel']],
+];
+export const foods: Food[] = items.map(([id,ja,ko,en,author,lang,original,tr1,tr2,tags]) => ({ id, country:id, name:{ko,ja,en}, tags, author, originalLanguage:lang, original, translations: lang === 'ja' ? {ja:original,ko:tr1,en:tr2} : lang === 'ko' ? {ko:original,ja:tr1,en:tr2} : {en:original,ko:tr1,ja:tr2}, image:`/food/${id}.jpg` }));
