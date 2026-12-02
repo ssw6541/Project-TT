@@ -14,3 +14,8 @@ PC 3열, 태블릿 축소 사이드바, 모바일 하단 내비게이션을 CSS�
 ## TT-DEV-02B 방향
 
 랜딩은 음식 사진과 검색·토픽 중심 진입 허브이며 핵심 X 화면은 데스크톱 3열과 모바일 단일 피드다. X 검색 링크는 개별 원문 링크가 아니다. 언어 목록은 frontend/src/i18n/locales.ts에서 관리하며 새 언어의 번역은 별도 작성해야 한다. 이미지와 카피는 디렉터 검수 전이다.
+
+## 다중 타임라인 추가
+/x의 단일/덱 컬럼 설정은 브라우저에만 저장된다. X 공개 리스트는 미연결 상태이며 X 샘플 링크는 검색 링크다. 샘플에는 작성 시각이 없어서 최신순은 샘플 배열 순서다. 전체 콘텐츠 필터와 모바일 필터는 프로토타입이며 실제 데이터 및 접근성 검증이 필요하다.
+
+Google Fonts: Noto Sans KR/JP 및 Noto Sans는 언어별로 선택해 불러오고 Inter는 UI, Newsreader는 편집 제목에 사용한다. 각각 SIL Open Font License 1.1이며 상업적 사용을 포함한 사용이 가능하고 폰트 재배포·수정 시 라이선스 조건을 확인해야 한다. 원문: https://github.com/google/fonts/tree/main/ofl/notosanskr , https://github.com/google/fonts/tree/main/ofl/notosansjp , https://github.com/google/fonts/tree/main/ofl/notosans , https://github.com/google/fonts/tree/main/ofl/inter , https://github.com/google/fonts/tree/main/ofl/newsreader . Google Fonts 접근이 막히면 시스템 글꼴로 대체된다.

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -7,6 +7,7 @@ import { Language, Translation } from './controls';
 import { foods, labels, topics, type Locale, type Food } from '@/lib/prototype';
 import { ui } from '@/i18n/ui';
 import { XFeed } from './x-feed';
+import { XWorkspace } from './x-workspace';
 
 type LocalState = {following:string[]; likes:string[]; saved:string[]; hidden:string[]; order:string[]};
 const initial:LocalState={following:['home','street'],likes:[],saved:[],hidden:[],order:[...topics]};
@@ -29,6 +30,7 @@ export function CommunityApp({locale,section,slug}:{locale:Locale;section:string
  const menu=[['x','𝕏',t.x],['community','⌂',t.all],['explore','⌕',t.explore],['topics','◉',t.topics],['recipes','▤',t.recipes],['collection','◇',t.saved],['notifications','♧',t.notifications],['profile','○',t.profile],['settings','⚙',t.settings]];
  const heading=section==='topics'?(slug?labels[locale][slug]||t.topics:t.topics):({community:t.all,explore:t.explore,recipes:t.recipeTitle,x:t.x,collection:t.collection,profile:t.profileTitle,settings:t.settingsTitle,notifications:t.notifications} as Record<string,string>)[section]||t.community;
  const follow=(id:string)=>setState(s=>({...s,following:toggle(s.following,id)}));
+ if(section==='x') return <XWorkspace locale={locale} following={state.following} saved={state.saved} onSave={id=>setState(s=>({...s,saved:toggle(s.saved,id)}))} notice={setToast} renderFood={food=><FeedPost food={food} locale={locale} state={state} setState={setState} notice={setToast}/>}/>;
  return <div className="app-bg"><div className="app-shell"><aside className="sidebar"><Link href={`/${locale}`} className="app-logo">TANUKI<br/>TABLE<span>.</span></Link><nav aria-label="Community">{menu.map(([href,icon,name])=><Link className={`side-link ${section===href?'active':''}`} key={href} href={`/${locale}/${href}`}><span aria-hidden="true">{icon}</span><b>{name}</b></Link>)}</nav><button className="button dark share-button" onClick={()=>setDialog(true)}>{t.share}</button><div className="sidebar-foot"><Language locale={locale}/><small>{t.prototype}</small></div></aside>
  <main className="feed-main"><div className="mobile-app-header"><Link href={`/${locale}`} className="mobile-logo">TANUKI TABLE<span>.</span></Link><button className="icon-button" aria-label={t.openMenu} aria-expanded={drawer} onClick={()=>setDrawer(true)}>☰</button></div>{section!=='x'&&<><div className="feed-heading"><div><span className="eyebrow">TANUKI TABLE / {t.prototype}</span><h1>{heading}</h1></div>{section==='topics'&&slug&&<button className={`button ${state.following.includes(slug)?'outline':'dark'}`} onClick={()=>follow(slug)}>{state.following.includes(slug)?t.following:t.follow}</button>}</div><p className="prototype-note">{t.localOnly}</p></>}
  {section==='community'&&<div className="feed-tabs" role="tablist">{[['all',t.all],['interests',t.interests],['wander',t.wander],['x',t.x],...state.order.filter(x=>state.following.includes(x)&&!state.hidden.includes(x)).map(x=>[x,labels[locale][x]])].map(([key,name])=><button role="tab" aria-selected={tab===key} className={tab===key?'selected':''} onClick={()=>setTab(key)} key={key}>{name}</button>)}</div>}
