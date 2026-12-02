@@ -8,3 +8,7 @@
 실제 프로젝트에서 잘못된 공개 키는 Auth 401, readiness 503을 반환했다. 유효한 키가 설정되지 않아 성공 readiness는 미검증. 빌드와 린트, pytest 3개 통과. ESLint 9는 설치 시 지원 종료 경고를 냈으나 현재 lint는 통과한다. pytest 경고는 Starlette가 httpx TestClient를 deprecated 처리한 것으로 테스트 실패는 아니며, 호환성을 검토하여 추후 전환한다. 대규모 업그레이드는 하지 않았다.
 
 2026-12-02 TT-DEV-01B: 환경변수 설정 후 백엔드를 재시작하여 readiness HTTP 200 및 Supabase Auth 연결을 확인했다. 기존 프로세스에 캐시된 설정 때문에 재시작 전에는 not_configured가 반환됐다. readiness는 데이터베이스나 Storage 전체를 검증하지 않는다.
+
+2026-12-02 통합 검증 추가: 프런트·백엔드의 프로젝트 URL과 공개 키 일치 확인, 정상 Auth health 200 및 잘못된 키 401, readiness 200. 대상 원격의 profiles 열·기본값·제약·함수·트리거·RLS 정책과 avatars 버킷·정책을 로컬 SQL과 비교한 후 Supabase CLI 3.5.0으로 이력을 repair했고 두 버전의 local/remote 일치를 확인했다. db push는 실행하지 않았다.
+
+임시 계정 두 개를 SQL로 생성하여 Auth 로그인과 JWT 발급을 확인했다. 실제 JWT의 백엔드 검증 및 변조 토큰 거부, 공개 프로필 조회·본인 수정·타인 수정 차단을 검사했다. 실제 만료된 Supabase 발급 JWT는 미검증이며 로컬 서명 토큰 만료 테스트는 통과. Storage API로 본인 업로드·수정·삭제, 타인 경로 업로드와 타인 수정·삭제 및 비인증 업로드 차단, 공개 URL 조회를 확인했다. 삭제 직후 공개 URL은 캐시되어 200을 반환했지만 Storage 목록과 DB 메타데이터에서 객체 삭제를 확인했다. 두 임시 사용자 및 프로필도 삭제 후 0건 확인. 브라우저에서 백엔드 중지 시 오류 문구를 확인했고 서버는 다시 실행했다. 브라우저 로딩 상태, 복구 후 재시도, PC/태블릿/모바일 화면 검사는 미실시. pytest 3개와 lint 통과, 기존 TestClient 경고는 유지된다.

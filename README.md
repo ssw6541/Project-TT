@@ -27,7 +27,7 @@ Copy-Item backend\.env.example backend\.env
 
 대시보드의 Project URL과 공개 Publishable Key를 `backend/.env`의 `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`와 `frontend/.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`에 각각 입력하고 서버를 재시작합니다. 예제 파일을 복사해 만들며 비밀 키는 넣지 않습니다. readiness는 Auth 접근만 확인합니다. 로컬 Supabase는 Docker와 Supabase CLI가 필요합니다. 서비스 역할 키를 프런트엔드나 일반 사용자 요청에 사용하지 마세요. 인증은 비대칭 JWKS 기반 검증 토대만 있으며 로그인 플로우는 아직 없습니다.
 
-지정된 프로젝트에는 profiles와 공개 `avatars` 버킷을 SQL Editor로 적용했습니다. **원격 마이그레이션 이력은 기록되지 않았으므로 지금 `supabase db push`를 실행하지 마세요.** CLI 로그인·연결 후 원격 스키마와 두 로컬 SQL의 일치 여부를 다시 확인하고 `supabase migration repair --status applied 20261202000000 20261202000001 --remote`, `supabase migration list --remote`로 이력을 맞추세요. `avatars/<사용자 UUID>/<파일명>` 경로는 공개 열람되며 수정·삭제는 소유자 정책입니다. Storage API를 이용한 실제 권한 테스트는 미완료입니다.
+지정된 프로젝트에는 profiles와 공개 `avatars` 버킷을 SQL Editor로 적용했고, 스키마를 확인한 후 CLI로 두 마이그레이션 이력을 등록했습니다. 2026-12-02 `migration list --remote`에서 로컬과 원격 이력이 일치했습니다. `avatars/<사용자 UUID>/<파일명>`은 공개 열람되며 수정·삭제는 소유자 정책입니다. 실제 사용자 토큰으로 업로드, 수정, 삭제 및 타인·비인증 쓰기 차단을 검사했습니다. 공개 파일 URL은 삭제 후에도 CDN 캐시에 일시적으로 남을 수 있습니다.
 
 ### 브라우저 수동 확인
 
