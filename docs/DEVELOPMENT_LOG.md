@@ -6,3 +6,5 @@
 2026-12-02 TT-DEV-01A: Chrome 네이티브 접근으로 ko API 성공 메시지와 ko→ja→en 전환 확인. 로딩, 실패 화면과 세 화면 크기 시각 검증은 미실시. 대상 Supabase SQL Editor로 두 스키마를 적용했고 RLS 활성화·FK·정책·버킷을 확인했다. authenticated 역할과 임시 두 사용자로 공개 읽기, 본인 수정, 타인 수정 차단 및 auth.users 접근 권한 부재를 트랜잭션에서 확인하고 롤백했다. 테스트 후 users/profiles/avatars 객체 수는 0. 실제 로그인 JWT를 통한 검증은 미실시. Storage SQL 직접 삭제는 Supabase 보호 트리거에서 거부되어 Storage API 테스트 미완료. SQL Editor 적용은 CLI 마이그레이션 이력을 기록하지 않으므로 README의 이력 복구 전 db push 금지.
 
 실제 프로젝트에서 잘못된 공개 키는 Auth 401, readiness 503을 반환했다. 유효한 키가 설정되지 않아 성공 readiness는 미검증. 빌드와 린트, pytest 3개 통과. ESLint 9는 설치 시 지원 종료 경고를 냈으나 현재 lint는 통과한다. pytest 경고는 Starlette가 httpx TestClient를 deprecated 처리한 것으로 테스트 실패는 아니며, 호환성을 검토하여 추후 전환한다. 대규모 업그레이드는 하지 않았다.
+
+2026-12-02 TT-DEV-01B: 환경변수 설정 후 백엔드를 재시작하여 readiness HTTP 200 및 Supabase Auth 연결을 확인했다. 기존 프로세스에 캐시된 설정 때문에 재시작 전에는 not_configured가 반환됐다. readiness는 데이터베이스나 Storage 전체를 검증하지 않는다.
