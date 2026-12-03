@@ -10,6 +10,6 @@ const sections=['community','explore','topics','recipes','x','collection','profi
 export default async function Section({params}:{params:Promise<{locale:string;section:string;slug?:string[]}>}) {
  const {locale,section,slug}=await params;
  if(!Object.hasOwn(ui,locale)||!sections.includes(section)|| (slug?.length && (section!=='topics'||slug.length!==1||!topics.includes(slug[0] as typeof topics[number])))) notFound();
- if(section==='status')return <main className="wrap section"><h1>{ui[locale as Locale].health}</h1><HealthCheck text={messages[locale as Locale]}/></main>;
+ if(section==='status')return <main className="status-page"><div className="status-panel"><span className="status-brand">TANUKI TABLE.</span><h1>{ui[locale as Locale].health}</h1><HealthCheck text={messages[locale as Locale]}/></div></main>;
  return <Suspense fallback={<div className="page-skeleton" role="status">Loading…</div>}><CommunityApp locale={locale as Locale} section={section} slug={slug?.[0]}/></Suspense>;
 }
