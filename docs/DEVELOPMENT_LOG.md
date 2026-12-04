@@ -47,3 +47,5 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
 2026-12-04 TT-DEV-03B 진행 중: 익명 PostgREST의 기존 profiles 비공개 설정 컬럼 선택이 HTTP 200임을 확인했다(실제 값은 조회하지 않음). 개인정보 분리 SQL의 오류와 기존 값 변환을 수정했으나 로컬 DB 엔진 부재로 실행·권한 검증을 못했고 원격은 변경하지 않았다. FastAPI Bearer 계정 식별 경로 및 로컬 JWT 테스트, 별도 계정 설정 및 아바타 UI를 추가했다. 실제 계정·Storage·RLS 검증, 마이그레이션 적용, 회원 탈퇴 등은 미완료다. 자세한 영향·복구와 외부 설정은 AUTHENTICATION.md에 기록했다. TT-DEV-03은 완료가 아니다.
 
 2026-12-04 TT-DEV-03C: Docker/WSL 오류로 실제 로컬 Supabase를 시작하지 못했다. 격리 PGlite에서 기존 사용자 설정 이전, 신규 설정 생성, 익명 및 회원 간 SQL 권한·RLS와 사용자명 중복을 확인했고 재현 스크립트를 추가했다. 테스트 스키마는 Supabase 대체물이며 실제 PostgREST·Auth·Storage와 원격 View/RPC 검증은 남았다. 계정명과 공개 프로필을 로컬 구현했으나 원격 미적용 및 실제 계정 미검증이다. X 공급자는 X 도메인으로 302를 반환했지만 실제 로그인은 미검증. 긴급 권한 변경은 제안만 했으며 원격 변경·초기화는 하지 않았다. 회원 탈퇴와 실제 인증 검증이 남아 TT-DEV-03 미완료다.
+
+2026-12-04 Docker 재시도: Docker Engine 29.9.3 정상화. 로컬 Supabase 시작은 PostgREST v17.1 이미지가 없어 미완료. 격리 PostgreSQL 컨테이너에서 기존 설정 이전과 기본 GRANT·RLS 확인 후 임시 컨테이너를 정리했다. Auth/PostgREST/Storage API 전체 검증 및 원격 개인정보 보호는 여전히 미완료다.
