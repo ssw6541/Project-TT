@@ -23,4 +23,5 @@ end;
 $$;
 create trigger profile_create_account_settings after insert on public.profiles for each row execute function public.create_account_settings();
 revoke select on public.profiles from public, anon, authenticated;
+revoke select (preferred_language, auto_translate) on public.profiles from public, anon, authenticated;
 grant select (id, nickname, avatar_url, bio, created_at, updated_at) on public.profiles to anon, authenticated;

@@ -33,3 +33,17 @@ FastAPI `/api/v1/account/me`는 Bearer 토큰 검증 결과의 `sub`만 반환�
 개인 설정 UI는 별도 `account_settings`를 읽고 저장하며 기존 서버 설정을 로컬 값으로 덮어쓰지 않는다. 아바타 UI는 Storage 업로드 후 프로필 변경이 성공하면 이전 본인 경로만 삭제한다. 기존 버킷의 5MB 및 MIME 제한에 의존한다. 원격 마이그레이션이 적용되지 않았으므로 개인 설정은 오류로 처리되며 아바타와 설정의 실제 인증·권한·실패 복구는 미검증이다. 화면 언어·번역 설정의 실제 동작 연결, 계정명·타인 공개 프로필, 회원 탈퇴는 아직 미구현이다.
 
 X 인증과 실제 세션은 미검증이다. X Developer의 Supabase 콜백은 `https://hmhzohfybzwmgkghyjii.supabase.co/auth/v1/callback`; Supabase Redirect URL은 로컬 `http://localhost:3000/auth/callback`과 배포 `https://project-tt-sage.vercel.app/auth/callback`이다. 현재 배포본의 콜백 반영 여부 및 쿼리 포함 Redirect 허용 여부는 배포 후 확인해야 한다. 외부 설정은 디렉터가 직접 수행한다. 비밀값을 저장소에 넣지 않는다.
+
+## TT-DEV-03C 검증 및 긴급 보호안
+
+Docker Desktop 시작을 시도했으나 엔진은 시작되지 않았고 WSL 상태 조회에서 `REGDB_E_CLASSNOTREG` 오류가 발생했다. 기존 Supabase CLI 3.5.0은 있으나 로컬 Supabase PostgreSQL/Auth/Storage/PostgREST는 확인 또는 실행할 수 없었다. 기존 로컬 데이터와 원격 DB는 초기화하거나 변경하지 않았다.
+
+별도의 임시 PGlite PostgreSQL 인스턴스에서 기존 profiles·Storage 정책 및 개인정보 분리와 사용자명 마이그레이션을 실행했다. Auth/Storage 스키마는 테스트용으로 구성한 대체물이다. 기존 테스트 계정 2명의 설정값·UUID 보존, 새 계정 설정 생성, 익명 공개 컬럼 허용 및 개인 컬럼·설정 거부, A 자신의 설정 읽기·변경과 B 설정 읽기·변경 차단, 타인 공개 프로필 읽기 및 수정 차단, 사용자명 중복 거부, 일반 트랜잭션 실패 후 롤백을 확인했다. 신규 빈 DB의 별도 마이그레이션 테스트, 실제 Supabase Auth/PostgREST/Storage API와 View/RPC, 실계정 토큰 및 실제 마이그레이션 실패 복구는 미검증이다. `supabase/tests/privacy.cjs`는 임시로 설치한 `@electric-sql/pglite`를 NODE_PATH에서 제공하면 재실행할 수 있다.
+
+긴급 보호 후보는 테이블 전체 SELECT를 PUBLIC·anon·authenticated에서 회수하고 기존 개별 비공개 컬럼 SELECT도 회수한 뒤 공개 컬럼만 부여하는 방식이다. 테이블 전체 SELECT가 남아 있으면 컬럼별 차단만으로 보호되지 않는다. 다만 상속 역할·기존 추가 GRANT 및 SECURITY DEFINER View/RPC를 별도로 감사해야 한다. `SELECT *` 호출은 접근 거부될 수 있으며 관련 클라이언트 및 View 영향을 점검해야 한다. 저장소에서 profiles의 `select('*')` 호출은 발견되지 않았다. 현 원격에 대한 View/RPC/역할 실측은 미검증이며 SQL을 적용하지 않았다.
+
+원격 적용 전 데이터 백업뿐 아니라 현재 테이블·컬럼·역할별 권한과 View/RPC 정의를 별도 기록해야 한다. 기능 회복은 기록한 이전 권한을 기준으로 복원할 수 있으나, 이전 전체 SELECT를 복원하면 개인정보가 다시 노출될 수 있다. 복원 절차는 격리 환경에서 검증되지 않았다. 긴급 조치와 마이그레이션의 원격 실행은 디렉터 별도 승인 후, 백업·의존성 분석 및 실제 Supabase API 검증이 가능할 때만 한다.
+
+계정명은 선택값, 영문 소문자·숫자·밑줄 3~30자 및 DB 유일 제약으로 구현했다. DB 적용 전에는 기존 본인 프로필이 계속 작동하도록 계정명 필드를 표시하지 않는다. 공개 프로필은 계정명으로 공개 컬럼만 조회한다. 원격에는 새 컬럼이 없어 로컬 브라우저에서 오류 상태만 확인했고 실제 계정 생성·수정·중복 UI는 미검증이다. 회원 탈퇴, Storage 실패 복구의 실환경 검증, 설정 적용 및 실제 JWT 종단 간 검증은 미완료다.
+
+X OAuth 시작 요청에 Supabase가 HTTP 302와 X 도메인 이동을 반환했다. 이는 Provider 시작 단계만 확인한 것이며 설정 전체의 적합성이나 실제 X 승인·PKCE 코드 교환·세션 유지의 성공은 뜻하지 않는다. 원격 개인정보 보호 미적용 상태이므로 TT-DEV-03 완료가 아니다.
