@@ -65,3 +65,66 @@ def test_account_endpoint_uses_only_verified_token(monkeypatch):
     assert response.status_code == 200
     assert response.json() == {'user_id': 'verified-user'}
     assert response.headers['cache-control'] == 'private, no-store'
+
+
+def test_deletion_guard(monkeypatch):
+    from types import SimpleNamespace
+    import app.main as main
+    cfg = SimpleNamespace(account_deletion_enabled=True, tt_dev_project_ref='hmhzohfybzwmgkghyjii', supabase_url='https://hmhzohfybzwmgkghyjii.supabase.co', supabase_service_role_key='test', supabase_publishable_key='test')
+    monkeypatch.setattr(main, 'settings', lambda: cfg)
+    assert client.post('/api/v1/account/delete', json={'confirm': 'DELETE'}).status_code == 503
+    cfg.tt_dev_project_ref = 'abcdefghijklmnopqrst'
+    cfg.supabase_url = 'https://abcdefghijklmnopqrst.supabase.co'
+    assert client.post('/api/v1/account/delete', json={'confirm': 'no'}).status_code == 400
+    assert client.post('/api/v1/account/delete', json={'confirm': 'DELETE'}).status_code == 401
+
+
+def test_deletion_stops_after_storage_failure(monkeypatch):
+    from types import SimpleNamespace
+    from datetime import datetime, timezone
+    import httpx
+    import app.main as main
+    uid = '11111111-1111-4111-8111-111111111111'
+    cfg = SimpleNamespace(account_deletion_enabled=True, tt_dev_project_ref='abcdefghijklmnopqrst', supabase_url='https://abcdefghijklmnopqrst.supabase.co', supabase_service_role_key='test', supabase_publishable_key='test')
+    monkeypatch.setattr(main, 'settings', lambda: cfg)
+    monkeypatch.setattr(main, 'verify_jwt', lambda token: {'sub': uid, 'amr': [{'timestamp': datetime.now(timezone.utc).timestamp()}]})
+    calls = []
+    def handler(request):
+        calls.append((request.method, request.url.path))
+        if request.url.path.endswith('/auth/v1/user'):
+            return httpx.Response(200, json={'id': uid})
+        if '/object/list/' in request.url.path:
+            return httpx.Response(200, json=[{'id':'object', 'name':'avatar.png'}])
+        if request.method == 'DELETE' and '/object/' in request.url.path:
+            return httpx.Response(500)
+        return httpx.Response(200)
+    real_client = httpx.AsyncClient
+    monkeypatch.setattr(main.httpx, 'AsyncClient', lambda **kwargs: real_client(transport=httpx.MockTransport(handler), **kwargs))
+    response = client.post('/api/v1/account/delete?user_id=22222222-2222-4222-8222-222222222222', json={'confirm': 'DELETE'}, headers={'Authorization': 'Bearer valid'})
+    assert response.status_code == 503
+    assert not any('/admin/users/' in path for _, path in calls)
+
+
+def test_deletion_uses_token_identity_after_empty_storage(monkeypatch):
+    from types import SimpleNamespace
+    from datetime import datetime, timezone
+    import httpx
+    import app.main as main
+    uid = '11111111-1111-4111-8111-111111111111'
+    cfg = SimpleNamespace(account_deletion_enabled=True, tt_dev_project_ref='abcdefghijklmnopqrst', supabase_url='https://abcdefghijklmnopqrst.supabase.co', supabase_service_role_key='test', supabase_publishable_key='test')
+    monkeypatch.setattr(main, 'settings', lambda: cfg)
+    monkeypatch.setattr(main, 'verify_jwt', lambda token: {'sub': uid, 'amr': [{'timestamp': datetime.now(timezone.utc).timestamp()}]})
+    calls = []
+    def handler(request):
+        calls.append((request.method, request.url.path))
+        if request.url.path.endswith('/auth/v1/user'):
+            return httpx.Response(200, json={'id': uid})
+        if '/object/list/' in request.url.path:
+            return httpx.Response(200, json=[])
+        return httpx.Response(200, json={})
+    real_client = httpx.AsyncClient
+    monkeypatch.setattr(main.httpx, 'AsyncClient', lambda **kwargs: real_client(transport=httpx.MockTransport(handler), **kwargs))
+    response = client.post('/api/v1/account/delete?user_id=22222222-2222-4222-8222-222222222222', json={'confirm': 'DELETE'}, headers={'Authorization': 'Bearer valid'})
+    assert response.status_code == 200
+    assert ('DELETE', '/auth/v1/admin/users/' + uid) in calls
+    assert response.headers['cache-control'] == 'private, no-store'

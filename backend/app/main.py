@@ -1,5 +1,7 @@
 import logging
 from functools import lru_cache
+from datetime import datetime, timezone
+from uuid import UUID
 
 import httpx
 import jwt
@@ -8,6 +10,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import BaseModel
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger(__name__)
@@ -19,6 +22,9 @@ class Settings(BaseSettings):
     supabase_publishable_key: str = ''
     cors_origins: str = 'http://localhost:3000'
     jwt_audience: str = 'authenticated'
+    supabase_service_role_key: str = ''
+    tt_dev_project_ref: str = ''
+    account_deletion_enabled: bool = False
 
 
 @lru_cache
@@ -80,6 +86,71 @@ async def account_me(credentials: HTTPAuthorizationCredentials | None = Depends(
         raise HTTPException(401, 'Authentication required', headers={'WWW-Authenticate': 'Bearer'})
     claims = verify_jwt(credentials.credentials)
     return JSONResponse(content={'user_id': claims['sub']}, headers={'Cache-Control': 'private, no-store'})
+
+
+
+class DeleteConfirmation(BaseModel):
+    confirm: str
+
+
+@router.post('/account/delete')
+async def delete_account(body: DeleteConfirmation, credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
+    config = settings()
+    ref = config.tt_dev_project_ref
+    # Fail closed: account deletion is restricted to an explicitly configured test project.
+    if (not config.account_deletion_enabled or not ref or ref == 'hmhzohfybzwmgkghyjii'
+            or not ref.isascii() or not ref.isalnum() or len(ref) != 20
+            or config.supabase_url.rstrip('/') != f'https://{ref}.supabase.co'
+            or not config.supabase_service_role_key or not config.supabase_publishable_key):
+        raise HTTPException(503, 'Account deletion is not configured for an isolated test project')
+    if body.confirm != 'DELETE':
+        raise HTTPException(400, 'Explicit confirmation is required')
+    if not credentials or credentials.scheme.lower() != 'bearer':
+        raise HTTPException(401, 'Authentication required')
+    claims = verify_jwt(credentials.credentials)
+    try:
+        user_id = str(UUID(claims['sub']))
+    except (KeyError, ValueError, TypeError):
+        raise HTTPException(401, 'Invalid user') from None
+    # Refreshing a token is not reauthentication. Require an actual recent auth event.
+    now = datetime.now(timezone.utc).timestamp()
+    methods = claims.get('amr') or []
+    auth_times = [item.get('timestamp') for item in methods if isinstance(item, dict) and isinstance(item.get('timestamp'), (int, float))]
+    if not auth_times or not 0 <= now - max(auth_times) <= 900:
+        raise HTTPException(401, 'Recent sign-in is required')
+    user_headers = {'apikey': config.supabase_publishable_key, 'Authorization': f'Bearer {credentials.credentials}'}
+    admin_headers = {'apikey': config.supabase_service_role_key, 'Authorization': f'Bearer {config.supabase_service_role_key}'}
+    try:
+        async with httpx.AsyncClient(timeout=10, follow_redirects=False) as client:
+            auth = await client.get(f'{config.supabase_url}/auth/v1/user', headers=user_headers)
+            if auth.status_code != 200 or auth.json().get('id') != user_id:
+                raise HTTPException(401, 'Session is no longer valid')
+            # The application creates flat files in avatars/<UUID>/. Reject folders and unknown shapes.
+            for _ in range(100):
+                listed = await client.post(f'{config.supabase_url}/storage/v1/object/list/avatars', headers=user_headers,
+                                           json={'prefix': user_id, 'limit': 100, 'offset': 0})
+                listed.raise_for_status()
+                objects = listed.json()
+                if not isinstance(objects, list):
+                    raise ValueError('Invalid storage listing')
+                if not objects:
+                    break
+                if any(not isinstance(item, dict) or not item.get('id') or not isinstance(item.get('name'), str)
+                       or '/' in item['name'] or item['name'] in ('.', '..') for item in objects):
+                    raise ValueError('Unexpected storage path')
+                removed = await client.request('DELETE', f'{config.supabase_url}/storage/v1/object/avatars', headers=user_headers,
+                                               json={'prefixes': [f"{user_id}/{item['name']}" for item in objects]})
+                removed.raise_for_status()
+            else:
+                raise ValueError('Storage cleanup limit reached')
+            deleted = await client.delete(f'{config.supabase_url}/auth/v1/admin/users/{user_id}', headers=admin_headers)
+            deleted.raise_for_status()
+    except HTTPException:
+        raise
+    except (httpx.HTTPError, ValueError, KeyError):
+        # Storage removal is idempotent; retries can finish cleanup before deleting the account.
+        raise HTTPException(503, 'Account deletion failed; retry or contact support') from None
+    return JSONResponse(content={'status': 'deleted'}, headers={'Cache-Control': 'private, no-store'})
 
 
 @router.get('/version')
