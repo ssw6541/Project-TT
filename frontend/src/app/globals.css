@@ -325,3 +325,24 @@ body{font-family:Inter,'Noto Sans KR','Noto Sans JP',sans-serif}:lang(ko){font-f
 .app-frame .workspace-nav nav a{min-height:44px;gap:12px}.app-frame .workspace-nav nav a span{width:26px;font-size:21px;line-height:1;text-align:center}.app-frame .workspace-nav nav a:focus-visible,.app-frame .service-rail a:focus-visible{outline-offset:-3px}
 @media(max-width:800px){.app-frame .post-avatar,.app-frame .x-card-avatar{width:40px;height:40px}.app-frame .post{gap:10px}.app-frame .post-photo{aspect-ratio:auto}.app-frame .discovery-result{grid-template-columns:100px minmax(0,1fr);gap:12px;padding:16px}.app-frame .discovery-result h2{font-size:16px}.app-frame .topic-row{align-items:flex-start;flex-wrap:wrap}.app-frame .topic-row>a{flex:1}.app-frame .post-actions button span{font-size:12px}}
 .app-frame .discovery-post{margin-top:8px}.app-frame .discovery-post summary{width:fit-content;min-height:40px;padding:8px 0;color:#395c45;font-size:13px;font-weight:650;cursor:pointer}.app-frame .discovery-post .post{padding:12px 0;border-top:1px solid #e1e8df;border-bottom:0}
+
+/* Component polish: readable controls and distinct interactive states. */
+.app-frame .workspace-nav nav a,.app-frame .service-rail a{transition:background-color .15s,color .15s}
+.app-frame .workspace-nav nav a:hover,.app-frame .service-rail a:hover{background:#4a6b57;color:#fff}
+.app-frame .workspace-nav nav a[aria-current=page]{background:#557963;color:#fff;font-weight:700}
+.app-frame .feed-tabs button,.app-frame .workspace-tabs button{position:relative;letter-spacing:0;line-height:1.35}
+.app-frame .feed-tabs button:focus-visible,.app-frame .workspace-tabs button:focus-visible{outline-offset:-3px}
+.app-frame .post-head{gap:12px}.app-frame .post-head strong{font-size:16px}.app-frame .translation-copy p{margin:8px 0 10px;color:#26392d}
+.app-frame .post-actions button:hover,.app-frame .x-card-actions button:hover{background:#e7f0e6;color:#294d35}
+.app-frame .post-actions button:active,.app-frame .x-card-actions button:active{background:#dce9dc}
+.app-frame .post-actions button[aria-pressed=true],.app-frame .x-card-actions button[aria-pressed=true]{color:#963f2f;font-weight:700}
+.app-frame .post-topics a,.app-frame .x-topic,.app-frame .discovery-tags a{padding:3px 0;text-decoration-color:transparent;text-underline-offset:3px}
+.app-frame .post-topics a:hover,.app-frame .x-topic:hover,.app-frame .discovery-tags a:hover{text-decoration:underline}
+.app-frame .discovery-result{align-items:start}.app-frame .discovery-result h2 a{color:#254a32}.app-frame .discovery-result h2 a:focus-visible{outline-offset:2px}
+.app-frame .discovery-post summary{border-radius:4px;padding:8px 10px;margin-left:-10px}.app-frame .discovery-post summary:hover{background:#edf3eb}.app-frame .discovery-post[open] summary{color:#294d35}
+.app-frame .topic-row{border-bottom:1px solid #e0e8dd}.app-frame .topic-row>a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.app-frame .column-filters label{font-size:13px;font-weight:600;color:#405c49}.app-frame .column-filters select,.app-frame .column-filters input{min-height:42px;color:#243b2c;border-color:#cbd8c9}
+.app-frame .column-filters select:focus-visible,.app-frame .column-filters input:focus-visible{outline-offset:1px}.app-frame .timeline-header button:hover{background:#eaf1e8}.app-frame .timeline-header button:disabled{opacity:.35}
+.app-frame .dropdown{border:1px solid #d2ddd1;box-shadow:0 8px 22px #203c301c;border-radius:6px}.app-frame .dropdown button{min-height:40px}.app-frame .dropdown button:hover{background:#edf3eb}
+@media(max-width:800px){.app-frame .translation-copy p{line-height:1.75}.app-frame .post-head strong{font-size:15px}.app-frame .discovery-result{gap:14px}.app-frame .post-actions button{min-width:44px}}
+.app-frame .deck .post-actions button,.app-frame .deck .x-card-actions button,.app-frame.deck .post-actions button,.app-frame.deck .x-card-actions button{gap:3px;padding-inline:3px;font-size:16px;white-space:nowrap;flex:0 1 auto}.app-frame.deck .post-actions button span,.app-frame.deck .x-card-actions button{font-size:12px;white-space:nowrap}
