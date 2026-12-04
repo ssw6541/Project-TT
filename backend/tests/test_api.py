@@ -59,6 +59,9 @@ def test_account_endpoint_uses_only_verified_token(monkeypatch):
             raise HTTPException(401, 'Invalid token')
         return {'sub': 'verified-user'}
     monkeypatch.setattr('app.main.verify_jwt', verify)
+    async def active(token, user_id):
+        assert token == 'valid' and user_id == 'verified-user'
+    monkeypatch.setattr('app.main.verify_active_auth_user', active)
     assert client.get('/api/v1/account/me').status_code == 401
     assert client.get('/api/v1/account/me', headers={'Authorization': 'Bearer invalid'}).status_code == 401
     response = client.get('/api/v1/account/me?user_id=attacker', headers={'Authorization': 'Bearer valid'})
@@ -131,3 +134,14 @@ def test_deletion_uses_token_identity_after_empty_storage(monkeypatch):
     assert response.status_code == 200
     assert ('DELETE', '/auth/v1/admin/users/' + uid) in calls
     assert response.headers['cache-control'] == 'private, no-store'
+
+
+def test_account_endpoint_rejects_deleted_auth_user(monkeypatch):
+    from types import SimpleNamespace
+    import httpx
+    import app.main as main
+    monkeypatch.setattr(main, 'verify_jwt', lambda token: {'sub': 'verified-user'})
+    monkeypatch.setattr(main, 'settings', lambda: SimpleNamespace(supabase_url='https://example.supabase.co', supabase_publishable_key='test'))
+    real_client = httpx.AsyncClient
+    monkeypatch.setattr(main.httpx, 'AsyncClient', lambda **kwargs: real_client(transport=httpx.MockTransport(lambda request: httpx.Response(403)), **kwargs))
+    assert client.get('/api/v1/account/me', headers={'Authorization': 'Bearer previously-valid'}).status_code == 401

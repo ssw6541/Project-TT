@@ -86,7 +86,27 @@ async def account_me(credentials: HTTPAuthorizationCredentials | None = Depends(
     if not credentials or credentials.scheme.lower() != 'bearer':
         raise HTTPException(401, 'Authentication required', headers={'WWW-Authenticate': 'Bearer'})
     claims = verify_jwt(credentials.credentials)
+    await verify_active_auth_user(credentials.credentials, claims['sub'])
     return JSONResponse(content={'user_id': claims['sub']}, headers={'Cache-Control': 'private, no-store'})
+
+
+async def verify_active_auth_user(token: str, user_id: str) -> None:
+    config = settings()
+    if not config.supabase_url or not config.supabase_publishable_key:
+        raise HTTPException(503, 'Authentication is not configured')
+    try:
+        async with httpx.AsyncClient(timeout=5, follow_redirects=False) as client:
+            response = await client.get(f'{config.supabase_url.rstrip("/")}/auth/v1/user',
+                                        headers={'apikey': config.supabase_publishable_key, 'Authorization': f'Bearer {token}'})
+        if response.status_code in (401, 403, 404):
+            raise HTTPException(401, 'Session is no longer valid')
+        response.raise_for_status()
+        if response.json().get('id') != user_id:
+            raise HTTPException(401, 'Session is no longer valid')
+    except HTTPException:
+        raise
+    except (httpx.HTTPError, ValueError, AttributeError):
+        raise HTTPException(503, 'Authentication service unavailable') from None
 
 
 
