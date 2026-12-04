@@ -3,7 +3,8 @@ from functools import lru_cache
 
 import httpx
 import jwt
-from fastapi import APIRouter, FastAPI, HTTPException, Request
+from fastapi import APIRouter, FastAPI, HTTPException, Request, Depends
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -68,6 +69,17 @@ async def readiness():
     except (httpx.HTTPError, ValueError):
         return JSONResponse(status_code=503, content={'status': 'not_ready', 'supabase': 'unreachable'})
     return {'status': 'ready', 'supabase': 'reachable'}
+
+
+bearer = HTTPBearer(auto_error=False)
+
+
+@router.get('/account/me')
+async def account_me(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
+    if not credentials or credentials.scheme.lower() != 'bearer':
+        raise HTTPException(401, 'Authentication required', headers={'WWW-Authenticate': 'Bearer'})
+    claims = verify_jwt(credentials.credentials)
+    return JSONResponse(content={'user_id': claims['sub']}, headers={'Cache-Control': 'private, no-store'})
 
 
 @router.get('/version')

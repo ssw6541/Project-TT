@@ -51,3 +51,17 @@ def test_jwt_verifies_claims_and_signature(monkeypatch):
     with pytest.raises(HTTPException):
         verify_jwt(jwt.encode(claims, other, algorithm='RS256'))
     settings.cache_clear()
+
+
+def test_account_endpoint_uses_only_verified_token(monkeypatch):
+    def verify(token):
+        if token != 'valid':
+            raise HTTPException(401, 'Invalid token')
+        return {'sub': 'verified-user'}
+    monkeypatch.setattr('app.main.verify_jwt', verify)
+    assert client.get('/api/v1/account/me').status_code == 401
+    assert client.get('/api/v1/account/me', headers={'Authorization': 'Bearer invalid'}).status_code == 401
+    response = client.get('/api/v1/account/me?user_id=attacker', headers={'Authorization': 'Bearer valid'})
+    assert response.status_code == 200
+    assert response.json() == {'user_id': 'verified-user'}
+    assert response.headers['cache-control'] == 'private, no-store'
