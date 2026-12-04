@@ -70,10 +70,13 @@ def test_account_endpoint_uses_only_verified_token(monkeypatch):
 def test_deletion_guard(monkeypatch):
     from types import SimpleNamespace
     import app.main as main
-    cfg = SimpleNamespace(account_deletion_enabled=True, tt_dev_project_ref='hmhzohfybzwmgkghyjii', supabase_url='https://hmhzohfybzwmgkghyjii.supabase.co', supabase_service_role_key='test', supabase_publishable_key='test')
+    cfg = SimpleNamespace(account_deletion_enabled=True, account_deletion_allowed_project_ref='hmhzohfybzwmgkghyjii', supabase_url='https://hmhzohfybzwmgkghyjii.supabase.co', supabase_service_role_key='test', supabase_publishable_key='test')
     monkeypatch.setattr(main, 'settings', lambda: cfg)
+    cfg.account_deletion_enabled = False
     assert client.post('/api/v1/account/delete', json={'confirm': 'DELETE'}).status_code == 503
-    cfg.tt_dev_project_ref = 'abcdefghijklmnopqrst'
+    cfg.account_deletion_enabled = True
+    cfg.account_deletion_allowed_project_ref = 'abcdefghijklmnopqrst'
+    assert client.post('/api/v1/account/delete', json={'confirm': 'DELETE'}).status_code == 503
     cfg.supabase_url = 'https://abcdefghijklmnopqrst.supabase.co'
     assert client.post('/api/v1/account/delete', json={'confirm': 'no'}).status_code == 400
     assert client.post('/api/v1/account/delete', json={'confirm': 'DELETE'}).status_code == 401
@@ -85,7 +88,7 @@ def test_deletion_stops_after_storage_failure(monkeypatch):
     import httpx
     import app.main as main
     uid = '11111111-1111-4111-8111-111111111111'
-    cfg = SimpleNamespace(account_deletion_enabled=True, tt_dev_project_ref='abcdefghijklmnopqrst', supabase_url='https://abcdefghijklmnopqrst.supabase.co', supabase_service_role_key='test', supabase_publishable_key='test')
+    cfg = SimpleNamespace(account_deletion_enabled=True, account_deletion_allowed_project_ref='abcdefghijklmnopqrst', supabase_url='https://abcdefghijklmnopqrst.supabase.co', supabase_service_role_key='test', supabase_publishable_key='test')
     monkeypatch.setattr(main, 'settings', lambda: cfg)
     monkeypatch.setattr(main, 'verify_jwt', lambda token: {'sub': uid, 'amr': [{'timestamp': datetime.now(timezone.utc).timestamp()}]})
     calls = []
@@ -111,7 +114,7 @@ def test_deletion_uses_token_identity_after_empty_storage(monkeypatch):
     import httpx
     import app.main as main
     uid = '11111111-1111-4111-8111-111111111111'
-    cfg = SimpleNamespace(account_deletion_enabled=True, tt_dev_project_ref='abcdefghijklmnopqrst', supabase_url='https://abcdefghijklmnopqrst.supabase.co', supabase_service_role_key='test', supabase_publishable_key='test')
+    cfg = SimpleNamespace(account_deletion_enabled=True, account_deletion_allowed_project_ref='abcdefghijklmnopqrst', supabase_url='https://abcdefghijklmnopqrst.supabase.co', supabase_service_role_key='test', supabase_publishable_key='test')
     monkeypatch.setattr(main, 'settings', lambda: cfg)
     monkeypatch.setattr(main, 'verify_jwt', lambda token: {'sub': uid, 'amr': [{'timestamp': datetime.now(timezone.utc).timestamp()}]})
     calls = []

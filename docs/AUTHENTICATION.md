@@ -55,3 +55,13 @@ X OAuth 시작 요청에 Supabase가 HTTP 302와 X 도메인 이동을 반환했
 디렉터가 제공한 ID는 기존 운영 프로젝트와 동일했고 별도의 TT-DEV는 아직 없다. 새로운 테스트 프로젝트가 생성되기 전까지 클라우드 DB/Auth/Storage/PostgREST 및 실제 탈퇴는 BLOCKED다. `docs/TT_DEV_CLOUD_TEST.md`에 생성·분리·검증과 운영 긴급 제한 제안, 별도 승인 및 복구 범위를 기록했다. 운영 DB는 변경하지 않았다.
 
 운영 ID 거부 및 환경 분리 사전 점검, 테스트 전용 서버 실행 스크립트, 기본 비활성화된 테스트 전용 서버 탈퇴 경로와 명시 확인 UI를 준비했다. 서버는 인증된 UUID 및 최근 인증 기록을 확인하고 Storage API로 본인 아바타 정리를 마친 후 Auth 사용자를 삭제한다. 운영 ID, 프로젝트 URL 불일치 또는 설정 누락 시 거부한다. 삭제 도중 실패하면 실패를 반환하며 실제 X 인증·테스트 계정 삭제·동시성 및 전체 복구 검증은 아직 하지 않았다. 탈퇴 UI/서버는 실제 테스트 및 별도 검토 전 운영에 활성화해서는 안 된다. PGlite 결과와 실제 Supabase 검증은 구분한다.
+
+## 단일 Supabase 운영 전략 — 2026-12-04
+
+디렉터 지시에 따라 기존 `hmhzohfybzwmgkghyjii` 한 프로젝트를 사용한다. 원격 읽기 전용 메타데이터 확인 결과 당시 Auth 사용자 0, profiles 0, Storage 객체 0, account_settings 및 username 컬럼 없음이다. 개인값을 읽지 않았다. 익명·인증 역할 모두 profiles 테이블 및 기존 비공개 두 컬럼 SELECT 권한이 있었고 공개 SELECT 정책이 존재했다. profiles를 직접 참조하는 비시스템 View는 발견되지 않았고 public 함수 중 handle_new_user가 검색됐다. 동적 SQL 등 모든 우회 경로가 없다는 뜻은 아니다. avatars 버킷은 공개, JPEG/PNG/WebP 및 5MB 제한이다.
+
+원격 마이그레이션 목록과 읽기 전용 dry-run은 `20261204000000_private_account_settings.sql` 및 `20261204000001_profile_username.sql` 두 건이 미적용임을 확인했다. 개인정보 분리안은 기존 환경에서 column-level SELECT 차단 후 명시한 공개 컬럼만 허용하고 account_settings 소유자 RLS를 생성한다. 기존 `select(*)` 클라이언트나 추가 컬럼·View·RPC에 영향이 있을 수 있다. 격리 PostgreSQL/PGlite 테스트는 통과했으나 실제 Supabase PostgREST 및 두 사용자 검증은 미완료다. 원격 변경과 계정 생성·삭제는 별도 명시 승인 전 수행하지 않는다.
+
+적용 전 해당 프로젝트의 DB 백업과 현재 테이블·컬럼·상속 역할 권한 및 정책 스냅샷을 확인해야 한다. 스키마와 권한을 복구하는 동안 데이터 손실 및 기존 기능 중단 위험이 있다. 테이블 전체 SELECT를 복원하는 롤백은 개인 언어 설정을 다시 노출할 수 있다. Storage 객체는 일반 DB 백업에 포함되지 않는다. 복구 계획과 실제 백업 가능 여부는 아직 확인되지 않았다. 원격 적용, 테스트 전용 계정 생성과 정리, X 로그인 승인은 수행되지 않았다.
+
+회원 탈퇴 프로토타입은 단일 프로젝트 사용을 지원하도록 고정 프로젝트 차단 대신 `ACCOUNT_DELETION_ALLOWED_PROJECT_REF`와 Supabase URL이 정확히 일치해야 하며 `ACCOUNT_DELETION_ENABLED=false`가 기본이다. UI 역시 기본 비활성이다. 기존 test-only 문서는 과거 기록이며 현재 구현은 명시적 허용 프로젝트 모델이다. 실제 삭제·부분 실패·동시성·세션 무효화는 미검증이므로 활성화하지 않는다. Supabase JWT는 탈퇴 후에도 만료 전까지 남을 수 있다.

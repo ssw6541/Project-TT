@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     jwt_audience: str = 'authenticated'
     supabase_service_role_key: str = ''
     tt_dev_project_ref: str = ''
+    account_deletion_allowed_project_ref: str = ''
     account_deletion_enabled: bool = False
 
 
@@ -96,13 +97,13 @@ class DeleteConfirmation(BaseModel):
 @router.post('/account/delete')
 async def delete_account(body: DeleteConfirmation, credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
     config = settings()
-    ref = config.tt_dev_project_ref
-    # Fail closed: account deletion is restricted to an explicitly configured test project.
-    if (not config.account_deletion_enabled or not ref or ref == 'hmhzohfybzwmgkghyjii'
+    ref = config.account_deletion_allowed_project_ref
+    # Fail closed unless an operator explicitly enables a single matching project.
+    if (not config.account_deletion_enabled or not ref
             or not ref.isascii() or not ref.isalnum() or len(ref) != 20
             or config.supabase_url.rstrip('/') != f'https://{ref}.supabase.co'
             or not config.supabase_service_role_key or not config.supabase_publishable_key):
-        raise HTTPException(503, 'Account deletion is not configured for an isolated test project')
+        raise HTTPException(503, 'Account deletion is not configured')
     if body.confirm != 'DELETE':
         raise HTTPException(400, 'Explicit confirmation is required')
     if not credentials or credentials.scheme.lower() != 'bearer':
