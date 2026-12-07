@@ -1,4 +1,6 @@
 -- Social curation: a member curates X posts by reference (ID + URL) with their own note.
+-- Requires 20261205000000_active_member_guard.sql (private.is_active_member).
+-- Rollback: drop table public.curations;
 -- X post text is intentionally NOT stored; display uses the official X embed.
 create table public.curations (
   id uuid primary key default gen_random_uuid(),
@@ -20,11 +22,11 @@ alter table public.curations enable row level security;
 create policy "Read public or own curations" on public.curations for select to anon, authenticated
   using (is_public or (select auth.uid()) = user_id);
 create policy "Create own curations" on public.curations for insert to authenticated
-  with check ((select auth.uid()) = user_id);
+  with check ((select auth.uid()) = user_id and (select private.is_active_member()));
 create policy "Update own curations" on public.curations for update to authenticated
-  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+  using ((select auth.uid()) = user_id and (select private.is_active_member())) with check ((select auth.uid()) = user_id and (select private.is_active_member()));
 create policy "Delete own curations" on public.curations for delete to authenticated
-  using ((select auth.uid()) = user_id);
+  using ((select auth.uid()) = user_id and (select private.is_active_member()));
 
 revoke all on public.curations from public, anon, authenticated;
 grant select on public.curations to anon, authenticated;
