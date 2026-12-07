@@ -36,20 +36,23 @@ export function AppShell({ locale, section, deck = false, actions, children }: {
   return () => window.removeEventListener('keydown', close);
  }, [drawer, share]);
  const nav: [string, string][] = [['x', t.x], ['community', t.all], ['explore', t.explore], ['topics', t.topics], ['recipes', t.recipes], ['curate', curateLabel[locale]], ['collection', t.saved], ['notifications', t.notifications], ['profile', t.profile], ['settings', t.settings]];
- const mobile = ['x', 'community', 'curate', 'collection'];
+ const primary = ['community', 'explore', 'topics', 'curate', 'collection'];
+ const mobile = ['community', 'explore', 'curate', 'collection'];
+ const more = nav.filter(([href]) => !primary.includes(href));
  return <div className={`workspace app-frame xs ${deck ? 'deck' : 'single'} ${section === 'x' ? 'frame-x' : 'app-bg'}`}>
-  <header className="workspace-header"><Link className="workspace-brand" href={`/${locale}`} aria-label="TANUKI TABLE"><span className="xs-logo" aria-hidden="true">tt</span></Link><form action={`/${locale}/explore`} className="workspace-search"><input name="q" aria-label={t.search} placeholder={t.searchPlaceholder}/><button aria-label={t.search}>⌕</button></form><Language locale={locale}/><button className="workspace-menu" aria-label={t.openMenu} aria-expanded={drawer} onClick={() => setDrawer(true)}>☰</button></header>
-  <div className="workspace-body">
-   <aside className="xs-left"><nav aria-label="Service navigation">
-    <Link className="xs-brand" href={`/${locale}`} aria-label="TANUKI TABLE"><span className="xs-logo" aria-hidden="true">tt</span></Link>
-    {nav.map(([href, name]) => <Link key={href} className="xs-link" href={`/${locale}/${href}`} aria-current={section === href ? 'page' : undefined} title={name}><Icon name={href}/><span>{name}</span></Link>)}
-    <Link className="xs-compose" href={`/${locale}/curate`} aria-label={composeLabel[locale]}><span>{composeLabel[locale]}</span><Icon name="curate"/></Link>
+  <header className="topbar"><div className="topbar-inner">
+   <Link className="topbar-brand" href={`/${locale}`} aria-label="TANUKI TABLE"><span className="xs-logo" aria-hidden="true">tt</span><span className="topbar-name">TANUKI TABLE</span></Link>
+   <nav className="topnav" aria-label="Service navigation">{nav.filter(([href]) => primary.includes(href)).map(([href, name]) => <Link key={href} href={`/${locale}/${href}`} aria-current={section === href ? 'page' : undefined}><Icon name={href}/><span>{name}</span></Link>)}
+    <details className="topmore"><summary>{t.more}<span aria-hidden="true"> ▾</span></summary><div className="topmore-panel">{more.map(([href, name]) => <Link key={href} href={`/${locale}/${href}`} aria-current={section === href ? 'page' : undefined}><Icon name={href}/>{name}</Link>)}{actions && <div className="topmore-actions">{actions}</div>}<button className="topmore-share" onClick={() => setShare(true)}>{t.share}</button></div></details>
    </nav>
-   <div className="xs-left-foot">{actions}<Language locale={locale}/><button className="xs-share" onClick={() => setShare(true)}>{t.share}</button></div></aside>
-   <div className="app-frame-content">{children}</div>
-  </div>
-  <nav className="workspace-bottom" aria-label="Mobile navigation">{nav.filter(([href]) => mobile.includes(href)).map(([href, name]) => <Link key={href} href={`/${locale}/${href}`} aria-current={section === href ? 'page' : undefined} aria-label={name}><Icon name={href}/></Link>)}<button onClick={() => setDrawer(true)} aria-label={t.more}><Icon name="more"/></button></nav>
-  {drawer && <div className="overlay" onClick={() => setDrawer(false)}><div className="drawer" role="dialog" aria-modal="true" aria-label={t.openMenu} onClick={e => e.stopPropagation()}><div className="drawer-head"><strong>TANUKI TABLE.</strong><button className="icon-button" aria-label={t.close} onClick={() => setDrawer(false)}>×</button></div>{nav.map(([href, name]) => <Link key={href} href={`/${locale}/${href}`} aria-current={section === href ? 'page' : undefined} onClick={() => setDrawer(false)}><Icon name={href}/>{name}</Link>)}<Language locale={locale}/></div></div>}
+   <form action={`/${locale}/explore`} className="topsearch"><input name="q" aria-label={t.search} placeholder={t.searchPlaceholder}/><button aria-label={t.search}>⌕</button></form>
+   <Language locale={locale}/>
+   <Link className="topcompose" href={`/${locale}/curate`}>+ <span>{composeLabel[locale]}</span></Link>
+   <button className="workspace-menu" aria-label={t.openMenu} aria-expanded={drawer} onClick={() => setDrawer(true)}>☰</button>
+  </div></header>
+  <div className="workspace-body"><div className="app-frame-content">{children}</div></div>
+  <nav className="workspace-bottom" aria-label="Mobile navigation">{nav.filter(([href]) => mobile.includes(href)).map(([href, name]) => <Link key={href} href={`/${locale}/${href}`} aria-current={section === href ? 'page' : undefined}><Icon name={href}/><span>{name}</span></Link>)}<button onClick={() => setDrawer(true)}><Icon name="more"/><span>{t.more}</span></button></nav>
+  {drawer && <div className="overlay" onClick={() => setDrawer(false)}><div className="drawer" role="dialog" aria-modal="true" aria-label={t.openMenu} onClick={e => e.stopPropagation()}><div className="drawer-head"><strong>TANUKI TABLE.</strong><button className="icon-button" aria-label={t.close} onClick={() => setDrawer(false)}>×</button></div><form action={`/${locale}/explore`} className="topsearch drawer-search"><input name="q" aria-label={t.search} placeholder={t.searchPlaceholder}/><button aria-label={t.search}>⌕</button></form>{nav.map(([href, name]) => <Link key={href} href={`/${locale}/${href}`} aria-current={section === href ? 'page' : undefined} onClick={() => setDrawer(false)}><Icon name={href}/>{name}</Link>)}<Language locale={locale}/></div></div>}
   {share && <div className="overlay modal-overlay" onClick={() => setShare(false)}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="share-title" onClick={e => e.stopPropagation()}><button className="icon-button modal-close" aria-label={t.close} onClick={() => setShare(false)}>×</button><h2 id="share-title">{t.share}</h2><p>{t.future}</p><p>{t.sample}</p><button className="button dark" onClick={() => setShare(false)}>{t.close}</button></div></div>}
  </div>;
 }
