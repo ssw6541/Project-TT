@@ -54,3 +54,5 @@ Google Fonts: Noto Sans KR/JP 및 Noto Sans는 언어별로 선택해 불러오�
 2026-12-07 스크롤 수정: 앱 화면의 스크롤 컨테이너를 `.app-frame-content`로 고정(`overflow-y:auto`, 부모 `min-height:0`)해 마우스 휠이 동작하도록 했다. 이전 레이아웃에서는 스크롤 영역이 높이 제한 없이 늘어나고 `overscroll-behavior:contain`이 남아 휠이 막힐 수 있었다.
 
 2026-12-07 공유 UI: 공통 `XShareActions`(X에 공유하기 = 주요 버튼, 링크 복사 = 보조 버튼, 해시태그 체크박스, 공유용 요약·캐시 안내, 카드 미리보기)를 큐레이션 상세·저장 직후·공유 모달에서 재사용한다. 레이아웃 변경은 없다. 미리보기는 TT가 보내는 정보의 예시이며 X의 실제 표시와 다를 수 있음을 함께 표시한다.
+
+2026-12-07 랜딩 히어로: 음식 사진(`/food/hero-ramen.jpg`, Daniel Zemans, CC BY 2.0, 1800px로 리사이즈, 푸터 크레딧에 표기) 위에 좌→우 그라디언트 오버레이(모바일은 위→아래)를 얹어 텍스트 가독성을 확보하고 하단은 배경색으로 이어지게 했다. 진입 시 transform만 쓰는 짧은 등장 효과(`prefers-reduced-motion` 존중). 참고 영상(youtu.be/LOjSmOOe6tY)은 접근·시청할 수 없어 반영하지 못했다.

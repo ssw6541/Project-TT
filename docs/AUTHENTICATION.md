@@ -95,3 +95,10 @@ X の認可開始は確認済みだが、本人の X 認証、認可コード交
 - **OAuth 제공자(`/auth/v1/settings` 공개 조회)**: Google·X 모두 비활성이다. 두 제공자 모두 Supabase 대시보드에서 직접 활성화해야 한다. 로그인 코드는 공통 PKCE 콜백을 재사용한다.
 - **Identity Linking**: Supabase 공식 문서([Identity Linking](https://supabase.com/docs/guides/auth/auth-identity-linking))는 같은 *검증된* 이메일의 새 OAuth identity를 기존 사용자에 자동 연결하고, 수동 연결은 기본 비활성(베타)이라고 설명한다. 앱은 이메일 문자열 비교로 계정을 병합하지 않으며 수동 연결 기능도 구현하지 않았다. 이메일을 제공하지 않거나 미검증 이메일인 X 계정은 Google 계정과 합쳐지지 않을 수 있다. 정책 승인 후 실계정으로 검증한다.
 - **미검증**: Google/X 신규·재로그인, identity 연결 결과(UUID·프로필 보존, 중복 계정), 세션 유지, 로그아웃, 로그인 취소·실패 화면.
+
+## 2026-12-07 원격 마이그레이션 적용 및 실계정 검증 (TT-DEV-03G)
+- **적용**: 승인에 따라 `hmhzohfybzwmgkghyjii`에 `20261205000000_active_member_guard.sql` → `20261207000000_curations.sql` 두 개만 `db push`로 적용했다(적용 전 사용자·프로필·Storage 객체 0건, 스키마 백업 덤프 확보, `--dry-run`으로 대상 2개 확인, 이력 일치 확인). 의존성: guard는 curations 테이블을 참조하지 않고 curations 정책이 `private.is_active_member()`를 참조하므로 순서가 맞다. 기존 마이그레이션은 변경하지 않았다.
+- **실계정 검증(PASS)**: 테스트 회원 A/B/G를 만들어 실제 JWT로 확인했다. 정상 회원 Storage 업로드, 타 회원 폴더 업로드·덮어쓰기·삭제 차단, 비회원 업로드 차단, 큐레이션 생성(ko/ja/en)·조회·수정·공개 전환, 중복(409)·악성 URL·`user_id` 지정·불변 컬럼 수정 차단, 비회원은 공개만 열람, 타 회원의 비공개 열람·수정·삭제 차단, `private` 스키마의 PostgREST 비노출.
+- **탈퇴 회원(PASS)**: G를 Auth에서 삭제한 뒤 만료 전 JWT로 Storage 업로드·덮어쓰기·삭제와 큐레이션 생성이 모두 거부됐고, `/auth/v1/user`는 403, FastAPI `/account/me`는 401(정상 회원은 200)이었다. 이로써 060240a 이후 남아 있던 Storage 탈퇴 문제를 실환경에서 확인했다. **일반 회원 탈퇴 기능은 여전히 비활성**이며 별도 활성화 승인 전까지 켜지 않는다.
+- **테스트 데이터 정리**: 테스트 회원 B·G와 Storage 객체, 검증용 큐레이션을 삭제했다. 디렉터 검증용 공개 큐레이션 2건과 그 소유 테스트 계정 1개(비밀번호 폐기)만 남겼다(ID는 X_INTEGRATION.md).
+- **미검증(BLOCKED)**: Google·X OAuth 로그인(원격 제공자 비활성). 테스트용 로그인 우회는 운영 코드에 추가하지 않았다.

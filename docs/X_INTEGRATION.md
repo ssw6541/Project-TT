@@ -28,3 +28,8 @@ Supabase Auth의 X OAuth 설정과 콜백 URI, X 개발자 앱의 client ID/secr
 - **크롤러**: `proxy.ts`는 로그인 강제 리디렉션이 없고, `robots.txt`는 `/auth/`만 제외한다.
 - **공유 UI**: 저장 직후(공개일 때), 큐레이션 목록·상세, 토픽/큐레이션 페이지의 기존 공유 모달에서 같은 `XShareActions`를 쓴다. 비공개는 버튼을 비활성화하고 안내한다. 향후 "TT에 게시 후 X에 공유"는 저장 성공과 URL 확정 뒤 같은 컴포넌트의 링크를 표시하는 방식으로 연결한다(비동기 저장 뒤 팝업 차단을 피하기 위해 사용자가 직접 클릭).
 - **필요한 설정**: `NEXT_PUBLIC_SITE_URL`(공개값, 새 키·토큰 불필요).
+
+## 2026-12-07 공개 여부 캐시 보안(P0) 및 실데이터 검증
+- **수정**: 공개 여부가 바뀔 수 있는 큐레이션 상세는 어떤 캐시도 쓰지 않는다. `getPublicCuration`은 `'use cache'`를 제거하고 요청 시점 실행(`connection()`) + `fetch cache: 'no-store'` + 오류 시 `null`(fail-closed)이다. `proxy.ts`가 렌더링 전에 anon으로 `is_public`을 확인해 비공개·삭제·잘못된 ID는 **실제 HTTP 404**(내용·메타데이터 없음, noindex), 확인 실패는 503을 낸다. 상세 경로에는 `Cache-Control: private, no-store, max-age=0`을 설정했다. 60초 재검증 방식은 폐기했다. 정적 `/share-card`(24h 캐시)와 음식 사진 등 정적 리소스 캐시는 유지한다. 이 방식은 App Shell·레이아웃을 바꾸지 않으므로 HTTP 200 not-found 문제도 이 경로에서는 해결됐다(그 외 경로의 catch-all not-found는 기존대로이며 SEO 단계의 기술 부채).
+- **실데이터 검증(원격 DB + 로컬 프로덕션 빌드, Twitterbot/브라우저 UA)**: 공개 ko/ja/en 큐레이션 200 + 서버 HTML의 `og:*`/`twitter:card=summary_large_image`/canonical, 비공개·잘못된 ID 404(본문 누출 없음), 공개→비공개 전환 **직후** 404와 본문 누출 없음, 되돌리면 200, 삭제 직후 404. 한국어·일본어·이모지·특수문자 인코딩은 원본 바이트(UTF-8)까지 정상이다. 앞서 보인 깨짐은 모의 서버 스크립트를 PowerShell로 저장할 때의 인코딩(cp949) 문제였으며 앱 수정은 하지 않았다. X가 이미 수집한 외부 캐시는 TT가 제어할 수 없다.
+- **디렉터 검증용 공개 테스트 콘텐츠(정리 대상 ID)**: ko `26d2edce-2478-4670-9641-3662f3884f40`, ja `c42726af-2160-453b-a423-87e8773fc04b`. 소유 테스트 계정 `fe27fe31-7dd9-482e-a910-8bc8fbd68049`. 검증 후 `delete from public.curations where id in (...)`와 해당 Auth 사용자 삭제로 정리한다.
