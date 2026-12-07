@@ -9,7 +9,8 @@ import { locales } from '@/i18n/locales';
 export function Language({locale}: {locale:Locale}) {
  const path=usePathname();
  useEffect(()=>{document.documentElement.lang=locale;},[locale]);
- return <label className="language"><span className="sr-only">Language</span><select value={locale} onChange={e => { const parts=path.split('/'); parts[1]=e.target.value; window.location.assign(parts.join('/') + window.location.search + window.location.hash); }} aria-label="Language">{locales.map(({id,label})=><option key={id} value={id}>{label}</option>)}</select></label>;
+ const go = (id: string) => { if (id === locale) return; const parts=path.split('/'); parts[1]=id; window.location.assign(parts.join('/') + window.location.search + window.location.hash); };
+ return <div className="language-switch" role="group" aria-label="Language">{locales.map(({id,label})=><button key={id} type="button" lang={id} aria-pressed={id===locale} title={label} aria-label={label} onClick={()=>go(id)}>{id.toUpperCase()}</button>)}</div>;
 }
 export function Header({locale}: {locale:Locale}) {
  const [open,setOpen]=useState(false); const t=ui[locale];

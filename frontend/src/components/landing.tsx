@@ -24,6 +24,7 @@ export function Landing({ locale }: { locale: Locale }) {
  return <div className="landing-page xl">
   <main>
    <section className="xl-hero">
+    <div className="xl-lang"><Language locale={locale}/></div>
     <div className="xl-art" aria-hidden="true"><span className="xl-bigmark">tt</span></div>
     <div className="xl-join">
      <h1>{c.head}</h1>
