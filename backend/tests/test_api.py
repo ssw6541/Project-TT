@@ -172,6 +172,7 @@ def test_x_post_preview_success_and_failures(monkeypatch):
             seen['url'], seen['auth'] = url, headers['Authorization']
             return state['resp']
     monkeypatch.setattr(m.httpx, 'AsyncClient', FakeClient)
+    monkeypatch.setattr(m, 'x_unavailable_until', 0.0)
     auth = {'Authorization': 'Bearer t'}
     r = client.get('/api/v1/x/posts/20', headers=auth)
     assert r.status_code == 200 and r.json()['author_username'] == 'jack' and r.headers['cache-control'] == 'private, no-store'
@@ -182,6 +183,12 @@ def test_x_post_preview_success_and_failures(monkeypatch):
     assert client.get('/api/v1/x/posts/20', headers=auth).status_code == 404
     state['resp'] = Resp(402, {})
     assert client.get('/api/v1/x/posts/20', headers=auth).status_code == 503
+    # After a refusal the paid API is not called again until the cooldown ends.
+    seen.clear()
+    state['resp'] = Resp(200, {'data': {'id': '20'}})
+    assert client.get('/api/v1/x/posts/20', headers=auth).status_code == 503 and 'url' not in seen
+    monkeypatch.setattr(m, 'x_unavailable_until', 0.0)
+    assert client.get('/api/v1/x/posts/20', headers=auth).status_code == 200
     monkeypatch.setenv('X_BEARER_TOKEN', '')
     settings.cache_clear()
     assert client.get('/api/v1/x/posts/20', headers=auth).status_code == 503

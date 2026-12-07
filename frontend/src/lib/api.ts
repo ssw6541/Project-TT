@@ -22,6 +22,6 @@ export async function fetchXPostPreview(accessToken: string, postId: string): Pr
   const response = await fetch(`${base.replace(/\/$/, '')}/api/v1/x/posts/${encodeURIComponent(postId)}`, {
     headers: { Authorization: `Bearer ${accessToken}` }, cache: 'no-store', signal: AbortSignal.timeout(10000),
   });
-  if (!response.ok) throw new Error('Preview unavailable');
+  if (!response.ok) throw Object.assign(new Error('Preview unavailable'), { status: response.status });
   return response.json() as Promise<XPostPreview>;
 }

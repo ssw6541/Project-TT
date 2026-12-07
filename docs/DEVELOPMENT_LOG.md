@@ -59,3 +59,5 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
 
 ## 2026-12-07 X 스타일 UI · 큐레이션 CRUD · Google 로그인
 추가: X 스타일 테마와 랜딩, 큐레이션 CRUD(`/curate`, `curations` 마이그레이션 로컬 작성), X 게시물 미리보기 API(`/api/v1/x/posts/{id}`), Google 로그인 버튼. 기존 기능은 재작성하지 않았다. 원격 DB 변경, Google·Supabase Provider 설정, 배포는 하지 않았다. 상세는 `X_INTEGRATION.md`, `AUTHENTICATION.md`, `UI_UX_GUIDELINES.md` 참조.
+
+2026-12-07 통합·보안 정리: 미커밋이던 X 스타일 UI·큐레이션·Google 로그인·X 미리보기는 `430e8b3`에 이미 포함돼 있음을 확인했다(롤백·삭제 없음). Storage 탈퇴 문제가 미수정임을 확인하고 로컬 `20261205000000_active_member_guard.sql`을 추가, 큐레이션 정책에도 결합했다. PGlite 검증 통과(실제 Supabase 미검증). X 미리보기 쿨다운과 Embed 실패·타임아웃 안내를 추가했다. 원격은 읽기 전용 조회만 했고 마이그레이션은 적용하지 않았다. Google·X 제공자는 원격에서 비활성이라 로그인·CRUD 실검증은 BLOCKED다. 탈퇴 기능은 비활성 유지.

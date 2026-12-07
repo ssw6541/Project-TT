@@ -87,3 +87,11 @@ X の認可開始は確認済みだが、本人の X 認証、認可コード交
 4. Supabase Redirect URL에 `/auth/callback`이 기존대로 허용돼 있는지 확인한다.
 
 같은 이메일로 X와 Google 계정이 다른 사용자로 만들어질 수 있다(X는 이메일을 주지 않을 수 있음). 계정 연동 정책은 미정이다. 실제 Google 로그인은 미검증이다.
+
+## 2026-12-07 통합·보안 정리 (TT-DEV-03G)
+- **탈퇴 회원 Storage 쓰기 문제**: `060240a`는 FastAPI 경로만 막았고 Storage/PostgREST 정책은 수정되지 않았음을 확인했다(마이그레이션에 해당 변경 없음). 로컬 마이그레이션 `20261205000000_active_member_guard.sql`을 추가했다. 클라이언트에 노출되지 않는 `private.is_active_member()`(SECURITY DEFINER, `auth.users` 존재 확인)를 아바타 Storage의 업로드·수정·삭제 정책과 큐레이션의 등록·수정·삭제 정책에 결합한다. 읽기 정책은 변경하지 않았다.
+- **검증 범위**: 격리 PGlite(`supabase/tests/active-member.cjs`)에서 정상 회원 유지, 타 회원 차단, 비회원 차단, 탈퇴한 UUID의 Storage 업로드·수정·삭제 및 큐레이션 등록 거부, 탈퇴 시 큐레이션 연쇄 삭제를 확인했다. Auth/Storage 스키마는 대체물이므로 실제 Supabase Storage API 검증은 **미완료**이며 마이그레이션 적용 후 실계정 JWT로 다시 확인해야 한다. 이 검증 전까지 일반 회원 탈퇴는 계속 비활성이다. 서명된 JWT는 만료 전까지 유효하므로 Auth 서버 측 세션 폐기는 별도 확인 항목이다.
+- **원격 마이그레이션 상태(읽기 전용 조회)**: 원격에는 `20261202000000`~`20261204000001` 4개가 적용돼 있고 `20261205000000`(guard)과 `20261207000000`(curations)은 미적용이다. 적용 순서는 guard → curations이며 둘 다 신규 객체 생성과 정책 교체만 포함하고 기존 데이터를 변경하지 않는다. 롤백은 각 파일 상단·하단 주석에 있다(curations 삭제는 큐레이션 데이터 손실). **디렉터 승인 전까지 적용하지 않았다.**
+- **OAuth 제공자(`/auth/v1/settings` 공개 조회)**: Google·X 모두 비활성이다. 두 제공자 모두 Supabase 대시보드에서 직접 활성화해야 한다. 로그인 코드는 공통 PKCE 콜백을 재사용한다.
+- **Identity Linking**: Supabase 공식 문서([Identity Linking](https://supabase.com/docs/guides/auth/auth-identity-linking))는 같은 *검증된* 이메일의 새 OAuth identity를 기존 사용자에 자동 연결하고, 수동 연결은 기본 비활성(베타)이라고 설명한다. 앱은 이메일 문자열 비교로 계정을 병합하지 않으며 수동 연결 기능도 구현하지 않았다. 이메일을 제공하지 않거나 미검증 이메일인 X 계정은 Google 계정과 합쳐지지 않을 수 있다. 정책 승인 후 실계정으로 검증한다.
+- **미검증**: Google/X 신규·재로그인, identity 연결 결과(UUID·프로필 보존, 중복 계정), 세션 유지, 로그아웃, 로그인 취소·실패 화면.

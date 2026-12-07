@@ -10,15 +10,18 @@ type Author = { nickname: string | null; username: string | null };
 type Tab = 'mine' | 'public';
 
 const words = {
- ko: { title: '큐레이션', intro: 'X에서 발견한 게시물의 링크를 모아 나만의 코멘트와 토픽으로 정리하세요.', mine: '내 큐레이션', pub: '공개 큐레이션', new: '새 큐레이션', edit: '큐레이션 수정', url: 'X 게시물 주소', urlHint: 'https://x.com/계정/status/숫자', note: '내 코멘트', topic: '토픽', none: '토픽 없음', pubLabel: '다른 회원에게 공개', add: '추가', save: '저장', cancel: '취소', del: '삭제', delConfirm: '정말 삭제할까요?', yes: '삭제', editBtn: '수정', show: '게시물 보기', hide: '게시물 닫기', open: 'X에서 열기', invalid: 'x.com 또는 twitter.com의 게시물 주소를 입력해 주세요.', dup: '이미 큐레이션한 게시물입니다.', fail: '처리하지 못했습니다. 다시 시도해 주세요.', empty: '아직 큐레이션이 없습니다.', emptyPub: '공개된 큐레이션이 아직 없습니다.', login: '큐레이션을 만들려면 로그인하세요.', signin: '로그인', loading: '불러오는 중…', previewing: '게시물 확인 중…', previewNo: '미리보기를 불러오지 못했습니다. 저장 후 공식 임베드로 확인할 수 있습니다.', private: '비공개', public: '공개', by: '큐레이터', saved: '저장했습니다.', removed: '삭제했습니다.', original: 'X 원문은 저장하지 않고 링크와 공식 임베드로만 표시합니다.' },
- ja: { title: 'キュレーション', intro: 'Xで見つけた投稿のリンクを集め、自分のコメントとトピックで整理しましょう。', mine: 'マイキュレーション', pub: '公開キュレーション', new: '新規キュレーション', edit: 'キュレーションを編集', url: 'Xの投稿URL', urlHint: 'https://x.com/アカウント/status/数字', note: '自分のコメント', topic: 'トピック', none: 'トピックなし', pubLabel: '他のメンバーに公開', add: '追加', save: '保存', cancel: 'キャンセル', del: '削除', delConfirm: '本当に削除しますか？', yes: '削除する', editBtn: '編集', show: '投稿を表示', hide: '投稿を閉じる', open: 'Xで開く', invalid: 'x.com または twitter.com の投稿URLを入力してください。', dup: 'すでにキュレーション済みの投稿です。', fail: '処理できませんでした。もう一度お試しください。', empty: 'まだキュレーションがありません。', emptyPub: '公開されたキュレーションはまだありません。', login: 'キュレーションを作るにはログインしてください。', signin: 'ログイン', loading: '読み込み中…', previewing: '投稿を確認中…', previewNo: 'プレビューを取得できませんでした。保存後、公式埋め込みで確認できます。', private: '非公開', public: '公開', by: 'キュレーター', saved: '保存しました。', removed: '削除しました。', original: 'Xの本文は保存せず、リンクと公式埋め込みのみで表示します。' },
- en: { title: 'Curations', intro: 'Collect posts you find on X and organize them with your own notes and topics.', mine: 'My curations', pub: 'Public curations', new: 'New curation', edit: 'Edit curation', url: 'X post URL', urlHint: 'https://x.com/account/status/123…', note: 'Your note', topic: 'Topic', none: 'No topic', pubLabel: 'Share with other members', add: 'Add', save: 'Save', cancel: 'Cancel', del: 'Delete', delConfirm: 'Delete this curation?', yes: 'Delete', editBtn: 'Edit', show: 'Show post', hide: 'Hide post', open: 'Open on X', invalid: 'Enter a post URL from x.com or twitter.com.', dup: 'You have already curated this post.', fail: 'Something went wrong. Please try again.', empty: 'No curations yet.', emptyPub: 'No public curations yet.', login: 'Sign in to create curations.', signin: 'Sign in', loading: 'Loading…', previewing: 'Checking the post…', previewNo: 'Preview unavailable. You can view the official embed after saving.', private: 'Private', public: 'Public', by: 'Curated by', saved: 'Saved.', removed: 'Deleted.', original: 'We store only the link and your note. The post itself is shown through the official X embed.' },
+ ko: { embedNo: '게시물을 표시하지 못했습니다. 삭제되었거나 비공개이거나 X가 차단되었을 수 있습니다. 아래 링크로 원문을 열어 보세요.', title: '큐레이션', intro: 'X에서 발견한 게시물의 링크를 모아 나만의 코멘트와 토픽으로 정리하세요.', mine: '내 큐레이션', pub: '공개 큐레이션', new: '새 큐레이션', edit: '큐레이션 수정', url: 'X 게시물 주소', urlHint: 'https://x.com/계정/status/숫자', note: '내 코멘트', topic: '토픽', none: '토픽 없음', pubLabel: '다른 회원에게 공개', add: '추가', save: '저장', cancel: '취소', del: '삭제', delConfirm: '정말 삭제할까요?', yes: '삭제', editBtn: '수정', show: '게시물 보기', hide: '게시물 닫기', open: 'X에서 열기', invalid: 'x.com 또는 twitter.com의 게시물 주소를 입력해 주세요.', dup: '이미 큐레이션한 게시물입니다.', fail: '처리하지 못했습니다. 다시 시도해 주세요.', empty: '아직 큐레이션이 없습니다.', emptyPub: '공개된 큐레이션이 아직 없습니다.', login: '큐레이션을 만들려면 로그인하세요.', signin: '로그인', loading: '불러오는 중…', previewing: '게시물 확인 중…', previewNo: '미리보기를 불러오지 못했습니다. 저장 후 공식 임베드로 확인할 수 있습니다.', private: '비공개', public: '공개', by: '큐레이터', saved: '저장했습니다.', removed: '삭제했습니다.', original: 'X 원문은 저장하지 않고 링크와 공식 임베드로만 표시합니다.' },
+ ja: { embedNo: '投稿を表示できませんでした。削除・非公開、またはXがブロックされている可能性があります。下のリンクから元の投稿を開いてください。', title: 'キュレーション', intro: 'Xで見つけた投稿のリンクを集め、自分のコメントとトピックで整理しましょう。', mine: 'マイキュレーション', pub: '公開キュレーション', new: '新規キュレーション', edit: 'キュレーションを編集', url: 'Xの投稿URL', urlHint: 'https://x.com/アカウント/status/数字', note: '自分のコメント', topic: 'トピック', none: 'トピックなし', pubLabel: '他のメンバーに公開', add: '追加', save: '保存', cancel: 'キャンセル', del: '削除', delConfirm: '本当に削除しますか？', yes: '削除する', editBtn: '編集', show: '投稿を表示', hide: '投稿を閉じる', open: 'Xで開く', invalid: 'x.com または twitter.com の投稿URLを入力してください。', dup: 'すでにキュレーション済みの投稿です。', fail: '処理できませんでした。もう一度お試しください。', empty: 'まだキュレーションがありません。', emptyPub: '公開されたキュレーションはまだありません。', login: 'キュレーションを作るにはログインしてください。', signin: 'ログイン', loading: '読み込み中…', previewing: '投稿を確認中…', previewNo: 'プレビューを取得できませんでした。保存後、公式埋め込みで確認できます。', private: '非公開', public: '公開', by: 'キュレーター', saved: '保存しました。', removed: '削除しました。', original: 'Xの本文は保存せず、リンクと公式埋め込みのみで表示します。' },
+ en: { embedNo: 'The post could not be displayed. It may be deleted, protected, or X may be blocked. Use the link below to open the original.', title: 'Curations', intro: 'Collect posts you find on X and organize them with your own notes and topics.', mine: 'My curations', pub: 'Public curations', new: 'New curation', edit: 'Edit curation', url: 'X post URL', urlHint: 'https://x.com/account/status/123…', note: 'Your note', topic: 'Topic', none: 'No topic', pubLabel: 'Share with other members', add: 'Add', save: 'Save', cancel: 'Cancel', del: 'Delete', delConfirm: 'Delete this curation?', yes: 'Delete', editBtn: 'Edit', show: 'Show post', hide: 'Hide post', open: 'Open on X', invalid: 'Enter a post URL from x.com or twitter.com.', dup: 'You have already curated this post.', fail: 'Something went wrong. Please try again.', empty: 'No curations yet.', emptyPub: 'No public curations yet.', login: 'Sign in to create curations.', signin: 'Sign in', loading: 'Loading…', previewing: 'Checking the post…', previewNo: 'Preview unavailable. You can view the official embed after saving.', private: 'Private', public: 'Public', by: 'Curated by', saved: 'Saved.', removed: 'Deleted.', original: 'We store only the link and your note. The post itself is shown through the official X embed.' },
 } as const;
 
 export function parseXUrl(value: string): { id: string; handle: string; url: string } | null {
  const m = value.trim().match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d{1,25})(?:[/?#].*)?$/i);
  return m ? { id: m[2], handle: m[1], url: `https://x.com/${m[1]}/status/${m[2]}` } : null;
 }
+
+// The preview is optional. After the paid API refuses once, stop calling it for this page session.
+let previewPausedUntil = 0;
 
 type Twttr = { widgets: { createTweet: (id: string, el: HTMLElement, options: Record<string, unknown>) => Promise<HTMLElement | undefined> } };
 let widgetsPromise: Promise<Twttr> | null = null;
@@ -42,10 +45,12 @@ function Embed({ id, locale }: { id: string; locale: Locale }) {
  useEffect(() => {
   let active = true;
   const el = ref.current;
+  // widgets.js can hang when blocked by the network or an extension; fall back to the saved note and link.
+  const timer = setTimeout(() => { if (active && !el?.firstChild) setFailed(true); }, 10000);
   loadWidgets().then(t => t.widgets.createTweet(id, el!, { theme: 'dark', lang: locale, dnt: true, align: 'center' })).then(node => { if (active && !node) setFailed(true); }).catch(() => { if (active) setFailed(true); });
-  return () => { active = false; };
+  return () => { active = false; clearTimeout(timer); };
  }, [id, locale]);
- return <div className="curation-embed"><div ref={ref} />{failed && <p className="curation-muted">{words[locale].previewNo}</p>}</div>;
+ return <div className="curation-embed"><div ref={ref} />{failed && <p className="curation-muted" role="status">{words[locale].embedNo}</p>}</div>;
 }
 
 export function Curation({ locale }: { locale: Locale }) {
@@ -104,7 +109,7 @@ export function Curation({ locale }: { locale: Locale }) {
 
  const parsed = parseXUrl(url);
  useEffect(() => {
-  if (!parsed || !userId || editing) { const timer = setTimeout(() => setPreview({ state: 'idle' }), 0); return () => clearTimeout(timer); }
+  if (!parsed || !userId || editing || Date.now() < previewPausedUntil) { const timer = setTimeout(() => setPreview({ state: 'idle' }), 0); return () => clearTimeout(timer); }
   let active = true;
   const timer = setTimeout(async () => {
    setPreview({ state: 'loading' });
@@ -113,7 +118,7 @@ export function Curation({ locale }: { locale: Locale }) {
     if (!session) throw new Error();
     const data = await fetchXPostPreview(session.access_token, parsed.id);
     if (active) setPreview({ state: 'ok', data });
-   } catch { if (active) setPreview({ state: 'none' }); }
+   } catch (error) { if ((error as { status?: number }).status !== 404) previewPausedUntil = Date.now() + 10 * 60 * 1000; if (active) setPreview({ state: 'none' }); }
   }, 500);
   return () => { active = false; clearTimeout(timer); };
  }, [parsed?.id, userId, editing]); // eslint-disable-line react-hooks/exhaustive-deps

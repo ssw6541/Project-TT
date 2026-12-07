@@ -1,5 +1,6 @@
 import logging
 import re
+import time
 from functools import lru_cache
 from datetime import datetime, timezone
 from uuid import UUID
@@ -176,6 +177,9 @@ async def delete_account(body: DeleteConfirmation, credentials: HTTPAuthorizatio
     return JSONResponse(content={'status': 'deleted'}, headers={'Cache-Control': 'private, no-store'})
 
 
+# After a credit/permission/rate-limit refusal, stop calling the paid API for a while instead of retrying on every keystroke.
+X_COOLDOWN_SECONDS = 900
+x_unavailable_until = 0.0
 X_POST_ID = re.compile(r'^[0-9]{1,25}$')
 
 
@@ -189,9 +193,12 @@ async def x_post_preview(post_id: str, credentials: HTTPAuthorizationCredentials
     await verify_active_auth_user(credentials.credentials, claims['sub'])
     if not X_POST_ID.fullmatch(post_id):
         raise HTTPException(400, 'Invalid post id')
+    global x_unavailable_until
     token = settings().x_bearer_token
     if not token:
         raise HTTPException(503, 'X API is not configured')
+    if time.monotonic() < x_unavailable_until:
+        raise HTTPException(503, 'X API is paused after a previous refusal')
     try:
         async with httpx.AsyncClient(timeout=8, follow_redirects=False) as client:
             response = await client.get(f'https://api.x.com/2/tweets/{post_id}',
@@ -203,6 +210,7 @@ async def x_post_preview(post_id: str, credentials: HTTPAuthorizationCredentials
         raise HTTPException(404, 'Post not found')
     if response.status_code in (401, 402, 403, 429):
         # Credit, permission or rate-limit problems are not the member's fault; the embed still works.
+        x_unavailable_until = time.monotonic() + X_COOLDOWN_SECONDS
         raise HTTPException(503, 'X API is not available for this request')
     if not response.is_success:
         raise HTTPException(502, 'X API error')
