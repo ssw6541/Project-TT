@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/browser';
@@ -47,7 +47,7 @@ function Embed({ id, locale }: { id: string; locale: Locale }) {
   const el = ref.current;
   // widgets.js can hang when blocked by the network or an extension; fall back to the saved note and link.
   const timer = setTimeout(() => { if (active && !el?.firstChild) setFailed(true); }, 10000);
-  loadWidgets().then(t => t.widgets.createTweet(id, el!, { theme: 'dark', lang: locale, dnt: true, align: 'center' })).then(node => { if (active && !node) setFailed(true); }).catch(() => { if (active) setFailed(true); });
+  loadWidgets().then(t => t.widgets.createTweet(id, el!, { theme: 'light', lang: locale, dnt: true, align: 'center' })).then(node => { if (active && !node) setFailed(true); }).catch(() => { if (active) setFailed(true); });
   return () => { active = false; clearTimeout(timer); };
  }, [id, locale]);
  return <div className="curation-embed"><div ref={ref} />{failed && <p className="curation-muted" role="status">{words[locale].embedNo}</p>}</div>;
