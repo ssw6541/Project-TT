@@ -1,6 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { XShareActions } from './x-share';
+import { labels, topics } from '@/lib/prototype';
 import { Language } from './controls';
 import { ui } from '@/i18n/ui';
 import type { Locale } from '@/lib/prototype';
@@ -27,6 +30,9 @@ const composeLabel: Record<Locale, string> = { ko: '큐레이션 추가', ja: '�
 
 export function AppShell({ locale, section, deck = false, actions, children }: { locale: Locale; section: string; deck?: boolean; actions?: React.ReactNode; children: React.ReactNode }) {
  const t = ui[locale];
+ const path = usePathname();
+ const topic = path.split('/')[2] === 'topics' ? path.split('/')[3] : undefined;
+ const sharePath = topic && (topics as readonly string[]).includes(topic) ? `/${locale}/topics/${topic}` : /^\/[a-z]{2}\/curations\/[0-9a-f-]{36}$/.test(path) ? path : null;
  const [drawer, setDrawer] = useState(false);
  const [share, setShare] = useState(false);
  useEffect(() => {
@@ -53,6 +59,6 @@ export function AppShell({ locale, section, deck = false, actions, children }: {
   <div className="workspace-body"><div className="app-frame-content">{children}</div></div>
   <nav className="workspace-bottom" aria-label="Mobile navigation">{nav.filter(([href]) => mobile.includes(href)).map(([href, name]) => <Link key={href} href={`/${locale}/${href}`} aria-current={section === href ? 'page' : undefined}><Icon name={href}/><span>{name}</span></Link>)}<button onClick={() => setDrawer(true)}><Icon name="more"/><span>{t.more}</span></button></nav>
   {drawer && <div className="overlay" onClick={() => setDrawer(false)}><div className="drawer" role="dialog" aria-modal="true" aria-label={t.openMenu} onClick={e => e.stopPropagation()}><div className="drawer-head"><strong>TANUKI TABLE.</strong><button className="icon-button" aria-label={t.close} onClick={() => setDrawer(false)}>×</button></div><form action={`/${locale}/explore`} className="topsearch drawer-search"><input name="q" aria-label={t.search} placeholder={t.searchPlaceholder}/><button aria-label={t.search}>⌕</button></form>{nav.map(([href, name]) => <Link key={href} href={`/${locale}/${href}`} aria-current={section === href ? 'page' : undefined} onClick={() => setDrawer(false)}><Icon name={href}/>{name}</Link>)}<Language locale={locale}/></div></div>}
-  {share && <div className="overlay modal-overlay" onClick={() => setShare(false)}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="share-title" onClick={e => e.stopPropagation()}><button className="icon-button modal-close" aria-label={t.close} onClick={() => setShare(false)}>×</button><h2 id="share-title">{t.share}</h2><p>{t.future}</p><p>{t.sample}</p><button className="button dark" onClick={() => setShare(false)}>{t.close}</button></div></div>}
+  {share && <div className="overlay modal-overlay" onClick={() => setShare(false)}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="share-title" onClick={e => e.stopPropagation()}><button className="icon-button modal-close" aria-label={t.close} onClick={() => setShare(false)}>×</button><h2 id="share-title">{t.share}</h2>{sharePath ? <XShareActions locale={locale} text={topic ? `${labels[locale][topic]} · TANUKI TABLE` : 'TANUKI TABLE'} path={sharePath}/> : <><p>{t.future}</p><p>{t.sample}</p></>}<button className="button dark" onClick={() => setShare(false)}>{t.close}</button></div></div>}
  </div>;
 }

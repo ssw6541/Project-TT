@@ -5,11 +5,26 @@ import { AccountSettings } from '@/components/account-settings';
 import { Curation } from '@/components/curation';
 import { PublicProfile } from '@/components/public-profile';
 import { CommunityApp } from '@/components/community';
-import { topics, type Locale } from '@/lib/prototype';
+import type { Metadata } from 'next';
+import { feedFoods, labels, topics, type Locale } from '@/lib/prototype';
+import { absoluteUrl } from '@/lib/site';
+import { brandCard, cardMetadata } from '@/lib/meta';
 import { ui } from '@/i18n/ui';
 import { HealthCheck } from '../../status';
 import { messages } from '@/i18n/messages';
 
+const topicBlurb: Record<Locale, string> = { ko: '세계 곳곳의 식탁 이야기를 토픽으로 모아 보세요. TANUKI TABLE', ja: '世界の食卓の話をトピックで集めて楽しもう。TANUKI TABLE', en: 'Stories from tables around the world, gathered by topic. TANUKI TABLE' };
+const photoSize: Record<string, [number, number]> = { china: [960, 475], italy: [960, 960], japan: [879, 659], korea: [800, 600], mexico: [960, 720], taiwan: [960, 636], turkey: [960, 962], usa: [960, 720] };
+// Topic pages are public: the card uses a bundled sample food photo of that topic, or the brand card.
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; section: string; slug?: string[] }> }): Promise<Metadata> {
+ const { locale, section, slug } = await params;
+ if (!Object.hasOwn(ui, locale) || section !== 'topics' || slug?.length !== 1 || !topics.includes(slug[0] as typeof topics[number])) return {};
+ const l = locale as Locale; const topic = slug[0]; const label = labels[l][topic];
+ const food = feedFoods.find(f => f.tags.includes(topic) && photoSize[f.country] && f.image.startsWith('/food/'));
+ const dims = food ? photoSize[food.country] : undefined;
+ const image = food ? { url: `${absoluteUrl(food.image)}`, alt: food.name[l], width: dims?.[0], height: dims?.[1] } : brandCard(label);
+ return cardMetadata({ locale: l, title: `${label} · TANUKI TABLE`, description: topicBlurb[l], path: `/${l}/topics/${topic}`, image });
+}
 const sections=['community','explore','topics','recipes','x','collection','profile','settings','notifications','status','login','curate'];
 export default async function Section({params}:{params:Promise<{locale:string;section:string;slug?:string[]}>}) {
  const {locale,section,slug}=await params;

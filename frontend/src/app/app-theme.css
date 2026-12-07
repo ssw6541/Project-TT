@@ -180,3 +180,18 @@ a{color:inherit}
  .xs .curation-row{grid-template-columns:1fr}
 }
 .xs .workspace-bottom span{font-size:11px!important;font-weight:600!important;line-height:1.2;white-space:nowrap}.xs .workspace-bottom .xs-icon{width:22px;height:22px}
+
+/* ---------- X share ---------- */
+.share-box{display:grid;gap:10px;padding:16px 20px;border-top:1px solid var(--x-line)}
+.share-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.share-buttons .button{display:inline-flex;align-items:center;gap:8px;padding:0 16px}
+.share-buttons .button:disabled{opacity:.6;cursor:not-allowed}
+.share-tags{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--x-text)}
+.share-box .curation-muted{margin:0}
+.share-preview{margin:4px 0 0;display:grid;gap:6px}.share-preview figcaption{font-size:13px;font-weight:700;color:var(--x-muted)}
+.share-preview-card{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--x-line);border-radius:12px;overflow:hidden;background:var(--x-bg);max-width:480px}
+.share-preview-card img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+.share-preview-card>div{display:grid;gap:2px;padding:10px 12px}.share-preview-card span{color:var(--x-muted);font-size:14px}.share-preview-card small{color:var(--x-muted)}
+.curation-saved{margin:0 20px 12px;border:1px solid var(--x-line);border-radius:12px;background:var(--x-raised2)}
+.curation-saved .share-box{border-top:0}
+.xs .modal .share-box{padding:12px 0}

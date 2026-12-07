@@ -4,15 +4,17 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/browser';
 import { fetchXPostPreview, type XPostPreview } from '@/lib/api';
 import { labels, topics, type Locale } from '@/lib/prototype';
+import { XShareActions } from './x-share';
+import { curationShareText } from '@/lib/curation-text';
 
 type Curation = { id: string; user_id: string; x_post_id: string; x_url: string; x_handle: string | null; note: string | null; topic: string | null; is_public: boolean; created_at: string };
 type Author = { nickname: string | null; username: string | null };
 type Tab = 'mine' | 'public';
 
 const words = {
- ko: { embedNo: '게시물을 표시하지 못했습니다. 삭제되었거나 비공개이거나 X가 차단되었을 수 있습니다. 아래 링크로 원문을 열어 보세요.', title: '큐레이션', intro: 'X에서 발견한 게시물의 링크를 모아 나만의 코멘트와 토픽으로 정리하세요.', mine: '내 큐레이션', pub: '공개 큐레이션', new: '새 큐레이션', edit: '큐레이션 수정', url: 'X 게시물 주소', urlHint: 'https://x.com/계정/status/숫자', note: '내 코멘트', topic: '토픽', none: '토픽 없음', pubLabel: '다른 회원에게 공개', add: '추가', save: '저장', cancel: '취소', del: '삭제', delConfirm: '정말 삭제할까요?', yes: '삭제', editBtn: '수정', show: '게시물 보기', hide: '게시물 닫기', open: 'X에서 열기', invalid: 'x.com 또는 twitter.com의 게시물 주소를 입력해 주세요.', dup: '이미 큐레이션한 게시물입니다.', fail: '처리하지 못했습니다. 다시 시도해 주세요.', empty: '아직 큐레이션이 없습니다.', emptyPub: '공개된 큐레이션이 아직 없습니다.', login: '큐레이션을 만들려면 로그인하세요.', signin: '로그인', loading: '불러오는 중…', previewing: '게시물 확인 중…', previewNo: '미리보기를 불러오지 못했습니다. 저장 후 공식 임베드로 확인할 수 있습니다.', private: '비공개', public: '공개', by: '큐레이터', saved: '저장했습니다.', removed: '삭제했습니다.', original: 'X 원문은 저장하지 않고 링크와 공식 임베드로만 표시합니다.' },
- ja: { embedNo: '投稿を表示できませんでした。削除・非公開、またはXがブロックされている可能性があります。下のリンクから元の投稿を開いてください。', title: 'キュレーション', intro: 'Xで見つけた投稿のリンクを集め、自分のコメントとトピックで整理しましょう。', mine: 'マイキュレーション', pub: '公開キュレーション', new: '新規キュレーション', edit: 'キュレーションを編集', url: 'Xの投稿URL', urlHint: 'https://x.com/アカウント/status/数字', note: '自分のコメント', topic: 'トピック', none: 'トピックなし', pubLabel: '他のメンバーに公開', add: '追加', save: '保存', cancel: 'キャンセル', del: '削除', delConfirm: '本当に削除しますか？', yes: '削除する', editBtn: '編集', show: '投稿を表示', hide: '投稿を閉じる', open: 'Xで開く', invalid: 'x.com または twitter.com の投稿URLを入力してください。', dup: 'すでにキュレーション済みの投稿です。', fail: '処理できませんでした。もう一度お試しください。', empty: 'まだキュレーションがありません。', emptyPub: '公開されたキュレーションはまだありません。', login: 'キュレーションを作るにはログインしてください。', signin: 'ログイン', loading: '読み込み中…', previewing: '投稿を確認中…', previewNo: 'プレビューを取得できませんでした。保存後、公式埋め込みで確認できます。', private: '非公開', public: '公開', by: 'キュレーター', saved: '保存しました。', removed: '削除しました。', original: 'Xの本文は保存せず、リンクと公式埋め込みのみで表示します。' },
- en: { embedNo: 'The post could not be displayed. It may be deleted, protected, or X may be blocked. Use the link below to open the original.', title: 'Curations', intro: 'Collect posts you find on X and organize them with your own notes and topics.', mine: 'My curations', pub: 'Public curations', new: 'New curation', edit: 'Edit curation', url: 'X post URL', urlHint: 'https://x.com/account/status/123…', note: 'Your note', topic: 'Topic', none: 'No topic', pubLabel: 'Share with other members', add: 'Add', save: 'Save', cancel: 'Cancel', del: 'Delete', delConfirm: 'Delete this curation?', yes: 'Delete', editBtn: 'Edit', show: 'Show post', hide: 'Hide post', open: 'Open on X', invalid: 'Enter a post URL from x.com or twitter.com.', dup: 'You have already curated this post.', fail: 'Something went wrong. Please try again.', empty: 'No curations yet.', emptyPub: 'No public curations yet.', login: 'Sign in to create curations.', signin: 'Sign in', loading: 'Loading…', previewing: 'Checking the post…', previewNo: 'Preview unavailable. You can view the official embed after saving.', private: 'Private', public: 'Public', by: 'Curated by', saved: 'Saved.', removed: 'Deleted.', original: 'We store only the link and your note. The post itself is shown through the official X embed.' },
+ ko: { detail: '상세·공유', shareOff: '비공개는 공유할 수 없음', shareHint: '공개 큐레이션만 X에 공유할 수 있습니다.', savedShare: '저장했습니다. 공개 큐레이션이라 X에 공유할 수 있습니다.', cacheWarn: '공개를 해제하거나 삭제해도 X에 이미 공유된 게시물과 미리보기 캐시는 자동으로 지워지지 않습니다.', embedNo: '게시물을 표시하지 못했습니다. 삭제되었거나 비공개이거나 X가 차단되었을 수 있습니다. 아래 링크로 원문을 열어 보세요.', title: '큐레이션', intro: 'X에서 발견한 게시물의 링크를 모아 나만의 코멘트와 토픽으로 정리하세요.', mine: '내 큐레이션', pub: '공개 큐레이션', new: '새 큐레이션', edit: '큐레이션 수정', url: 'X 게시물 주소', urlHint: 'https://x.com/계정/status/숫자', note: '내 코멘트', topic: '토픽', none: '토픽 없음', pubLabel: '다른 회원에게 공개', add: '추가', save: '저장', cancel: '취소', del: '삭제', delConfirm: '정말 삭제할까요?', yes: '삭제', editBtn: '수정', show: '게시물 보기', hide: '게시물 닫기', open: 'X에서 열기', invalid: 'x.com 또는 twitter.com의 게시물 주소를 입력해 주세요.', dup: '이미 큐레이션한 게시물입니다.', fail: '처리하지 못했습니다. 다시 시도해 주세요.', empty: '아직 큐레이션이 없습니다.', emptyPub: '공개된 큐레이션이 아직 없습니다.', login: '큐레이션을 만들려면 로그인하세요.', signin: '로그인', loading: '불러오는 중…', previewing: '게시물 확인 중…', previewNo: '미리보기를 불러오지 못했습니다. 저장 후 공식 임베드로 확인할 수 있습니다.', private: '비공개', public: '공개', by: '큐레이터', saved: '저장했습니다.', removed: '삭제했습니다.', original: 'X 원문은 저장하지 않고 링크와 공식 임베드로만 표시합니다.' },
+ ja: { detail: '詳細・シェア', shareOff: '非公開はシェア不可', shareHint: '公開キュレーションのみXにシェアできます。', savedShare: '保存しました。公開キュレーションなのでXにシェアできます。', cacheWarn: '非公開にしたり削除しても、Xにすでに共有された投稿やプレビューのキャッシュは自動では消えません。', embedNo: '投稿を表示できませんでした。削除・非公開、またはXがブロックされている可能性があります。下のリンクから元の投稿を開いてください。', title: 'キュレーション', intro: 'Xで見つけた投稿のリンクを集め、自分のコメントとトピックで整理しましょう。', mine: 'マイキュレーション', pub: '公開キュレーション', new: '新規キュレーション', edit: 'キュレーションを編集', url: 'Xの投稿URL', urlHint: 'https://x.com/アカウント/status/数字', note: '自分のコメント', topic: 'トピック', none: 'トピックなし', pubLabel: '他のメンバーに公開', add: '追加', save: '保存', cancel: 'キャンセル', del: '削除', delConfirm: '本当に削除しますか？', yes: '削除する', editBtn: '編集', show: '投稿を表示', hide: '投稿を閉じる', open: 'Xで開く', invalid: 'x.com または twitter.com の投稿URLを入力してください。', dup: 'すでにキュレーション済みの投稿です。', fail: '処理できませんでした。もう一度お試しください。', empty: 'まだキュレーションがありません。', emptyPub: '公開されたキュレーションはまだありません。', login: 'キュレーションを作るにはログインしてください。', signin: 'ログイン', loading: '読み込み中…', previewing: '投稿を確認中…', previewNo: 'プレビューを取得できませんでした。保存後、公式埋め込みで確認できます。', private: '非公開', public: '公開', by: 'キュレーター', saved: '保存しました。', removed: '削除しました。', original: 'Xの本文は保存せず、リンクと公式埋め込みのみで表示します。' },
+ en: { detail: 'Details & share', shareOff: 'Private: cannot share', shareHint: 'Only public curations can be shared to X.', savedShare: 'Saved. This curation is public, so you can share it on X.', cacheWarn: 'Making this private or deleting it does not remove posts already shared on X or their cached previews.', embedNo: 'The post could not be displayed. It may be deleted, protected, or X may be blocked. Use the link below to open the original.', title: 'Curations', intro: 'Collect posts you find on X and organize them with your own notes and topics.', mine: 'My curations', pub: 'Public curations', new: 'New curation', edit: 'Edit curation', url: 'X post URL', urlHint: 'https://x.com/account/status/123…', note: 'Your note', topic: 'Topic', none: 'No topic', pubLabel: 'Share with other members', add: 'Add', save: 'Save', cancel: 'Cancel', del: 'Delete', delConfirm: 'Delete this curation?', yes: 'Delete', editBtn: 'Edit', show: 'Show post', hide: 'Hide post', open: 'Open on X', invalid: 'Enter a post URL from x.com or twitter.com.', dup: 'You have already curated this post.', fail: 'Something went wrong. Please try again.', empty: 'No curations yet.', emptyPub: 'No public curations yet.', login: 'Sign in to create curations.', signin: 'Sign in', loading: 'Loading…', previewing: 'Checking the post…', previewNo: 'Preview unavailable. You can view the official embed after saving.', private: 'Private', public: 'Public', by: 'Curated by', saved: 'Saved.', removed: 'Deleted.', original: 'We store only the link and your note. The post itself is shown through the official X embed.' },
 } as const;
 
 export function parseXUrl(value: string): { id: string; handle: string; url: string } | null {
@@ -39,7 +41,7 @@ function loadWidgets(): Promise<Twttr> {
  return widgetsPromise;
 }
 
-function Embed({ id, locale }: { id: string; locale: Locale }) {
+export function Embed({ id, locale }: { id: string; locale: Locale }) {
  const ref = useRef<HTMLDivElement>(null);
  const [failed, setFailed] = useState(false);
  useEffect(() => {
@@ -71,6 +73,7 @@ export function Curation({ locale }: { locale: Locale }) {
  const [preview, setPreview] = useState<{ state: 'idle' | 'loading' | 'ok' | 'none'; data?: XPostPreview }>({ state: 'idle' });
  const [shown, setShown] = useState<string[]>([]);
  const [confirming, setConfirming] = useState<string | null>(null);
+ const [justSaved, setJustSaved] = useState<{ id: string; text: string } | null>(null);
 
  useEffect(() => {
   let active = true;
@@ -124,7 +127,7 @@ export function Curation({ locale }: { locale: Locale }) {
  }, [parsed?.id, userId, editing]); // eslint-disable-line react-hooks/exhaustive-deps
 
  function reset() { setEditing(null); setUrl(''); setNote(''); setTopic(''); setIsPublic(false); setPreview({ state: 'idle' }); }
- function startEdit(item: Curation) { setEditing(item); setUrl(item.x_url); setNote(item.note ?? ''); setTopic(item.topic ?? ''); setIsPublic(item.is_public); setMessage(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+ function startEdit(item: Curation) { setJustSaved(null); setEditing(item); setUrl(item.x_url); setNote(item.note ?? ''); setTopic(item.topic ?? ''); setIsPublic(item.is_public); setMessage(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
  async function submit(event: React.FormEvent) {
   event.preventDefault();
@@ -140,8 +143,10 @@ export function Curation({ locale }: { locale: Locale }) {
     const { data, error } = await client.from('curations').update(values).eq('id', editing.id).eq('user_id', user.id).select('id');
     if (error || !data?.length) throw error ?? new Error();
    } else {
-    const { error } = await client.from('curations').insert({ x_post_id: parsed!.id, x_url: parsed!.url, x_handle: parsed!.handle, ...values });
+    const { data: created, error } = await client.from('curations').insert({ x_post_id: parsed!.id, x_url: parsed!.url, x_handle: parsed!.handle, ...values }).select('id').single();
     if (error) { setMessage(error.code === '23505' ? t.dup : t.fail); setBusy(false); return; }
+    // Sharing is offered only after the save succeeded and the public URL (the row id) exists.
+    if (values.is_public && created?.id) setJustSaved({ id: created.id, text: curationShareText(locale, values.note, parsed!.handle) });
    }
    reset(); setMessage(t.saved);
    if (tab !== 'mine') setTab('mine'); else await load();
@@ -173,9 +178,11 @@ export function Curation({ locale }: { locale: Locale }) {
    <div className="curation-row"><label>{t.topic}<select value={topic} onChange={e => setTopic(e.target.value)}><option value="">{t.none}</option>{topics.map(id => <option key={id} value={id}>{labels[locale][id]}</option>)}</select></label>
     <label className="curation-check"><input type="checkbox" checked={isPublic} onChange={e => setIsPublic(e.target.checked)}/> {t.pubLabel}</label></div>
    <p className="curation-muted">{t.original}</p>
+   {editing?.is_public && <p className="curation-muted">{t.cacheWarn}</p>}
    <div className="curation-actions"><button className="button dark" disabled={busy || (!editing && !parsed)}>{editing ? t.save : t.add}</button>{editing && <button type="button" className="button outline" onClick={reset}>{t.cancel}</button>}</div>
   </form>}
   {message && <p className="curation-message" role="status">{message}</p>}
+  {justSaved && <div className="curation-saved"><p className="curation-muted" role="status">{t.savedShare}</p><XShareActions locale={locale} text={justSaved.text} path={`/${locale}/curations/${justSaved.id}`} compact/></div>}
   <div className="curation-tabs" role="tablist">{userId && <button role="tab" aria-selected={tab === 'mine'} onClick={() => setTab('mine')}>{t.mine}</button>}<button role="tab" aria-selected={tab === 'public'} onClick={() => setTab('public')}>{t.pub}</button></div>
   {loading ? <p className="curation-muted" role="status">{t.loading}</p> : items.length === 0 ? <div className="empty-state"><p>{tab === 'mine' ? t.empty : t.emptyPub}</p></div> :
    <ul className="curation-list">{items.map(item => { const author = authors[item.user_id]; const open = shown.includes(item.id); const own = item.user_id === userId; return <li key={item.id} className="curation-item">
@@ -183,7 +190,7 @@ export function Curation({ locale }: { locale: Locale }) {
     {item.note && <p className="curation-note">{item.note}</p>}
     {tab === 'public' && <p className="curation-muted">{t.by} {author?.username ? <Link href={`/${locale}/profile/${author.username}`}>{author.nickname || `@${author.username}`}</Link> : author?.nickname || '—'}</p>}
     {open && <Embed id={item.x_post_id} locale={locale}/>}
-    <div className="curation-actions"><button onClick={() => setShown(s => open ? s.filter(x => x !== item.id) : [...s, item.id])} aria-expanded={open}>{open ? t.hide : t.show}</button><a href={item.x_url} target="_blank" rel="noreferrer noopener">{t.open} ↗</a>
+    <div className="curation-actions"><button onClick={() => setShown(s => open ? s.filter(x => x !== item.id) : [...s, item.id])} aria-expanded={open}>{open ? t.hide : t.show}</button><a href={item.x_url} target="_blank" rel="noreferrer noopener">{t.open} ↗</a>{item.is_public ? <Link href={`/${locale}/curations/${item.id}`}>{t.detail}</Link> : <button type="button" disabled title={t.shareHint} aria-label={t.shareHint}>{t.shareOff}</button>}
      {own && (confirming === item.id ? <><span>{t.delConfirm}</span><button className="danger" disabled={busy} onClick={() => remove(item)}>{t.yes}</button><button onClick={() => setConfirming(null)}>{t.cancel}</button></> : <><button onClick={() => startEdit(item)}>{t.editBtn}</button><button className="danger" onClick={() => setConfirming(item.id)}>{t.del}</button></>)}</div>
    </li>; })}</ul>}
  </main>;

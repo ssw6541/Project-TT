@@ -18,4 +18,4 @@ export async function proxy(request: NextRequest) {
   await supabase.auth.getClaims();
   return response;
 }
-export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico|food/).*)'] };
+export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico|food/|share-card|robots.txt).*)'] };
