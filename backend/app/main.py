@@ -1,4 +1,5 @@
 import logging
+import re
 from functools import lru_cache
 from datetime import datetime, timezone
 from uuid import UUID
@@ -26,6 +27,7 @@ class Settings(BaseSettings):
     tt_dev_project_ref: str = ''
     account_deletion_allowed_project_ref: str = ''
     account_deletion_enabled: bool = False
+    x_bearer_token: str = ''
 
 
 @lru_cache
@@ -172,6 +174,47 @@ async def delete_account(body: DeleteConfirmation, credentials: HTTPAuthorizatio
         # Storage removal is idempotent; retries can finish cleanup before deleting the account.
         raise HTTPException(503, 'Account deletion failed; retry or contact support') from None
     return JSONResponse(content={'status': 'deleted'}, headers={'Cache-Control': 'private, no-store'})
+
+
+X_POST_ID = re.compile(r'^[0-9]{1,25}$')
+
+
+@router.get('/x/posts/{post_id}')
+async def x_post_preview(post_id: str, credentials: HTTPAuthorizationCredentials | None = Depends(bearer)):
+    """Look up one X post for a curation preview. Members only, so anonymous callers cannot spend the X quota.
+    The result is returned, not stored; the app persists only the post reference and the member's own note."""
+    if not credentials or credentials.scheme.lower() != 'bearer':
+        raise HTTPException(401, 'Authentication required', headers={'WWW-Authenticate': 'Bearer'})
+    claims = verify_jwt(credentials.credentials)
+    await verify_active_auth_user(credentials.credentials, claims['sub'])
+    if not X_POST_ID.fullmatch(post_id):
+        raise HTTPException(400, 'Invalid post id')
+    token = settings().x_bearer_token
+    if not token:
+        raise HTTPException(503, 'X API is not configured')
+    try:
+        async with httpx.AsyncClient(timeout=8, follow_redirects=False) as client:
+            response = await client.get(f'https://api.x.com/2/tweets/{post_id}',
+                                        params={'tweet.fields': 'created_at,lang', 'expansions': 'author_id', 'user.fields': 'name,username'},
+                                        headers={'Authorization': f'Bearer {token}'})
+    except httpx.HTTPError:
+        raise HTTPException(503, 'X API unavailable') from None
+    if response.status_code == 404:
+        raise HTTPException(404, 'Post not found')
+    if response.status_code in (401, 402, 403, 429):
+        # Credit, permission or rate-limit problems are not the member's fault; the embed still works.
+        raise HTTPException(503, 'X API is not available for this request')
+    if not response.is_success:
+        raise HTTPException(502, 'X API error')
+    body = response.json()
+    data = body.get('data')
+    if not isinstance(data, dict):
+        # X returns 200 with an `errors` array for deleted, protected or suspended posts.
+        raise HTTPException(404, 'Post not found')
+    users = (body.get('includes') or {}).get('users') or [{}]
+    return JSONResponse(content={'id': data.get('id'), 'text': data.get('text'), 'lang': data.get('lang'), 'created_at': data.get('created_at'),
+                                 'author_name': users[0].get('name'), 'author_username': users[0].get('username')},
+                        headers={'Cache-Control': 'private, no-store'})
 
 
 @router.get('/version')

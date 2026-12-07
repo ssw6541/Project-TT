@@ -75,3 +75,15 @@ X OAuth 시작 요청에 Supabase가 HTTP 302와 X 도메인 이동을 반환했
 テストユーザーのみ脱退させ、Auth/identities/profiles/account_settings/Storage の対象件数が各 0 と確認した。削除済み JWT が FastAPI `/account/me` に受理される問題を検出したため、署名検証に加え Supabase Auth のユーザー確認を追加し、削除済み JWT 401 と生存ユーザー JWT 200 を実際に確認した。ただし、削除済み JWT は有効期限まで Storage へ自分の UUID パスでアップロード可能だった。検証ファイルは Storage API で削除し対象件数 0 を再確認した。これは未解決の重大な脱退セッション問題であり、Storage 側ポリシー等の別途設計・承認・検証まで一般ユーザー向け脱退は無効のままにする。署名 JWT の期限切れ前無効化は FastAPI の該当経路のみ確認した。
 
 X の認可開始は確認済みだが、本人の X 認証、認可コード交換、X 新規会員・再ログイン、言語変更・更新後のセッション維持は未検証。コールバックを含む現在の実装はローカルのみで Vercel に未デプロイ。自動承認審査がローカル一時資格情報フォルダー `.codex/tt03f-fixtures` の削除操作を拒否したため残っている。該当テストユーザーは削除済みだが、ローカル資格情報ファイルの手動削除が必要。
+
+
+## Google 로그인 추가 (2026-12-07)
+
+로그인 화면에 Google 버튼이 추가됐다(`signInWithOAuth({provider:'google'})`). 기존 `/auth/callback` PKCE 교환을 그대로 사용한다. **Provider 설정은 사용자가 직접 해야 하며 아직 하지 않았다.**
+
+1. Google Cloud Console → 프로젝트 → API 및 서비스 → OAuth 동의 화면을 구성한다(외부, 앱 이름, 지원 이메일).
+2. 사용자 인증 정보 → OAuth 클라이언트 ID(웹 애플리케이션)를 만든다. **승인된 리디렉션 URI**에 `https://hmhzohfybzwmgkghyjii.supabase.co/auth/v1/callback`을 추가한다. 승인된 JavaScript 원본에는 사이트 도메인(로컬 `http://localhost:3000`)을 추가한다.
+3. 발급된 Client ID/Secret을 Supabase Dashboard → Authentication → Providers → Google에 입력하고 활성화한다. 비밀값은 Git·채팅에 두지 않는다.
+4. Supabase Redirect URL에 `/auth/callback`이 기존대로 허용돼 있는지 확인한다.
+
+같은 이메일로 X와 Google 계정이 다른 사용자로 만들어질 수 있다(X는 이메일을 주지 않을 수 있음). 계정 연동 정책은 미정이다. 실제 Google 로그인은 미검증이다.

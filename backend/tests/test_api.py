@@ -145,3 +145,44 @@ def test_account_endpoint_rejects_deleted_auth_user(monkeypatch):
     real_client = httpx.AsyncClient
     monkeypatch.setattr(main.httpx, 'AsyncClient', lambda **kwargs: real_client(transport=httpx.MockTransport(lambda request: httpx.Response(403)), **kwargs))
     assert client.get('/api/v1/account/me', headers={'Authorization': 'Bearer previously-valid'}).status_code == 401
+
+
+def test_x_post_preview_requires_member_and_valid_id():
+    assert client.get('/api/v1/x/posts/20').status_code == 401
+    assert client.get('/api/v1/x/posts/20', headers={'Authorization': 'Bearer bad'}).status_code in (401, 503)
+
+
+def test_x_post_preview_success_and_failures(monkeypatch):
+    import app.main as m
+    monkeypatch.setenv('X_BEARER_TOKEN', 'abc%2Bdef')
+    settings.cache_clear()
+    monkeypatch.setattr(m, 'verify_jwt', lambda token: {'sub': 'u'})
+    async def ok(token, uid): return None
+    monkeypatch.setattr(m, 'verify_active_auth_user', ok)
+    seen = {}
+    class Resp:
+        def __init__(self, status, body): self.status_code, self._b = status, body; self.is_success = status < 400
+        def json(self): return self._b
+    state = {'resp': Resp(200, {'data': {'id': '20', 'text': 'hi', 'lang': 'en', 'created_at': 't'}, 'includes': {'users': [{'name': 'N', 'username': 'jack'}]}})}
+    class FakeClient:
+        def __init__(self, **k): pass
+        async def __aenter__(self): return self
+        async def __aexit__(self, *a): return False
+        async def get(self, url, params=None, headers=None):
+            seen['url'], seen['auth'] = url, headers['Authorization']
+            return state['resp']
+    monkeypatch.setattr(m.httpx, 'AsyncClient', FakeClient)
+    auth = {'Authorization': 'Bearer t'}
+    r = client.get('/api/v1/x/posts/20', headers=auth)
+    assert r.status_code == 200 and r.json()['author_username'] == 'jack' and r.headers['cache-control'] == 'private, no-store'
+    assert seen['url'] == 'https://api.x.com/2/tweets/20' and seen['auth'] == 'Bearer abc%2Bdef'
+    assert client.get('/api/v1/x/posts/abc', headers=auth).status_code in (400, 404)
+    assert client.get('/api/v1/x/posts/1x', headers=auth).status_code == 400
+    state['resp'] = Resp(200, {'errors': [{'title': 'Not Found'}]})
+    assert client.get('/api/v1/x/posts/20', headers=auth).status_code == 404
+    state['resp'] = Resp(402, {})
+    assert client.get('/api/v1/x/posts/20', headers=auth).status_code == 503
+    monkeypatch.setenv('X_BEARER_TOKEN', '')
+    settings.cache_clear()
+    assert client.get('/api/v1/x/posts/20', headers=auth).status_code == 503
+    settings.cache_clear()

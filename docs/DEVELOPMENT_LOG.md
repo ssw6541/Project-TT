@@ -55,3 +55,7 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
 2026-12-04 단일 Supabase 전략: 사용자 요청에 따라 기존 운영 프로젝트 하나를 사용한다. 원격 읽기 전용 메타데이터에서 Auth 사용자·프로필·Storage 객체 각 0개 및 민감 설정의 익명 SELECT 허용을 확인했다. CLI dry-run은 개인정보 분리 및 사용자명 두 마이그레이션이 미적용임을 보여줬다. 원격은 변경하지 않았다. 삭제 경로는 명시적 허용 프로젝트와 기본 비활성 설정으로 바꿨으나 실제 탈퇴 검증과 활성화는 하지 않았다. 백업 확인, 원격 적용 승인과 실제 Auth/RLS/Storage 검증이 남아 있다.
 
 2026-12-04 TT-DEV-03F: 承認済みの個人設定分離・username マイグレーションを既存プロジェクトに適用し履歴一致。匿名および実 Auth テスト会員 A/B で PostgREST/RLS、実 JWT、Storage 所有権を API で検証し、試験アカウント・プロフィール・設定・Storage オブジェクトの対象残数がすべて 0 と確認した。脱退済 JWT が FastAPI に通る問題は Auth 再検証で修正し、実 JWT で 401 を確認。ただし脱退済 JWT の Storage 直接アップロードが期限内に可能な問題は未解決で、追加の権限変更は実施していない。脱退 UI は無効のまま。X 本人認証と Vercel 配備は未実施。自動承認審査がローカル一時資格情報フォルダーの削除を拒否し、手動削除が必要。詳細は AUTHENTICATION.md。
+
+
+## 2026-12-07 X 스타일 UI · 큐레이션 CRUD · Google 로그인
+추가: X 스타일 테마와 랜딩, 큐레이션 CRUD(`/curate`, `curations` 마이그레이션 로컬 작성), X 게시물 미리보기 API(`/api/v1/x/posts/{id}`), Google 로그인 버튼. 기존 기능은 재작성하지 않았다. 원격 DB 변경, Google·Supabase Provider 설정, 배포는 하지 않았다. 상세는 `X_INTEGRATION.md`, `AUTHENTICATION.md`, `UI_UX_GUIDELINES.md` 참조.
