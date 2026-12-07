@@ -195,3 +195,13 @@ a{color:inherit}
 .curation-saved{margin:0 20px 12px;border:1px solid var(--x-line);border-radius:12px;background:var(--x-raised2)}
 .curation-saved .share-box{border-top:0}
 .xs .modal .share-box{padding:12px 0}
+
+/* ---------- Landing hero: photo with gradient overlay (photo: CC BY 2.0, credited in the footer) ---------- */
+.xl-hero-wrap{position:relative;overflow:hidden;isolation:isolate}
+.xl-hero-img{object-fit:cover;object-position:center 40%;z-index:-2}
+.xl-hero-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f7f4ec 0%,#f7f4ecf0 30%,#f7f4ec99 52%,#f7f4ec00 88%),linear-gradient(180deg,#f7f4ec00 62%,#f7f4ec 100%)}
+.xl-hero-wrap .xl-hero{position:relative}
+.xl-hero-wrap .xl-post{background:#fff;box-shadow:0 10px 30px #2b211822}
+@media(prefers-reduced-motion:no-preference){.xl-join{animation:xl-rise .7s ease both}.xl-preview{animation:xl-rise .9s .1s ease both}}
+@keyframes xl-rise{from{transform:translateY(14px)}to{transform:none}}
+@media(max-width:900px){.xl-hero-overlay{background:linear-gradient(180deg,#f7f4ece8 0%,#f7f4ecd9 55%,#f7f4ec 100%)}}

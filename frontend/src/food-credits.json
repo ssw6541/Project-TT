@@ -70,5 +70,14 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "author": "christian razukas from Honolulu, Hawaii"
+  },
+  {
+    "id": "hero-ramen",
+    "file": "hero-ramen.jpg",
+    "title": "Tonkotsu ramen (landing hero, resized)",
+    "source": "https://commons.wikimedia.org/wiki/File:A_perfectly_fine_bowl_of_spicy_and_sweet_and_sour_tonkotsu_ramen_at_an_unknown_place_in_the_Narita_airport_along_with_a_melon_pop_that_was_as_sweet_as_it_was_green_(25617762317).jpg",
+    "author": "Daniel Zemans",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
   }
 ]

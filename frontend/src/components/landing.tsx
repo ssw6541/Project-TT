@@ -24,6 +24,9 @@ export function Landing({ locale }: { locale: Locale }) {
  return <div className="landing-page xl">
   <header className="xl-top"><span className="xl-brand"><span className="xs-logo" aria-hidden="true">tt</span>TANUKI TABLE</span><Language locale={locale}/></header>
   <main>
+   <div className="xl-hero-wrap">
+    <Image className="xl-hero-img" src="/food/hero-ramen.jpg" alt="" fill priority sizes="100vw"/>
+    <div className="xl-hero-overlay" aria-hidden="true"/>
    <section className="xl-hero">
     <div className="xl-join">
      <h1>{c.head}</h1>
@@ -37,6 +40,7 @@ export function Landing({ locale }: { locale: Locale }) {
     </div>
     <div className="xl-preview" aria-hidden="true">{foods.slice(0, 2).map(f => <article className="xl-post" key={f.id}><span className="avatar">{f.author[0]}</span><div><div className="xl-post-head"><strong>{f.author}</strong><span>· {labels[locale][f.country]}</span></div><p>{f.translations[locale]}</p><div className="xl-post-photo"><Image src={f.image} alt="" fill sizes="(max-width: 900px) 80vw, 420px"/></div></div></article>)}</div>
    </section>
+   </div>
 
    <section className="xl-section">
     <h2>{c.featuresTitle}</h2>
