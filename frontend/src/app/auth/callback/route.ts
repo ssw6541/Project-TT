@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { isApprovedAuthOrigin } from '@/lib/auth-origin';
 
 function safeNext(value: string | null): string {
   if (!value || !/^\/(ko|ja|en)(\/|\?|#|$)/.test(value) || value.startsWith('//') || value.includes('\\')) return '/en/profile';
@@ -7,6 +8,7 @@ function safeNext(value: string | null): string {
 }
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
+  if (!isApprovedAuthOrigin(url.origin)) return new NextResponse('Unapproved origin', { status: 400, headers: { 'Cache-Control': 'private, no-store' } });
   const next = safeNext(url.searchParams.get('next'));
   const locale = next.split('/')[1].split(/[?#]/)[0];
   const code = url.searchParams.get('code');
