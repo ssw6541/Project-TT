@@ -1,7 +1,7 @@
 ﻿// Add a locale here together with its UI, status and sample-content translations.
 export const locales = [
-  { id: 'ko', label: '한국어', font: 'Noto+Sans+KR:wght@400;500;700' },
-  { id: 'ja', label: '日本語', font: 'Noto+Sans+JP:wght@400;500;700' },
+  { id: 'ko', label: '한국어', font: 'Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600' },
+  { id: 'ja', label: '日本語', font: 'Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600' },
   { id: 'en', label: 'English', font: 'Noto+Sans:wght@400;500;700' },
 ] as const;
 export type Locale = (typeof locales)[number]['id'];

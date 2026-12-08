@@ -9,7 +9,7 @@ export async function GET() {
         <div style={{ width: 220, height: 220, borderRadius: 56, background: '#8a5a36', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 130, fontStyle: 'italic', fontWeight: 800 }}>tt</div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 76, fontWeight: 800, letterSpacing: 4 }}>TANUKI TABLE</div>
-          <div style={{ fontSize: 34, color: '#2f7d4f', marginTop: 12 }}>LOVE, PEACE &amp; GOOD FOOD</div>
+          <div style={{ fontSize: 34, color: '#5c6b2f', marginTop: 12 }}>LOVE, PEACE &amp; GOOD FOOD</div>
         </div>
       </div>
     </div>,

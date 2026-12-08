@@ -5,7 +5,7 @@ const CURATION_PATH = /^\/(ko|ja|en)\/curations\/([^/]+)\/?$/;
 const gone = { ko: '콘텐츠를 찾을 수 없습니다', ja: 'コンテンツが見つかりません', en: 'Content not found' } as const;
 const busy = { ko: '잠시 후 다시 시도해 주세요', ja: 'しばらくしてからもう一度お試しください', en: 'Please try again shortly' } as const;
 const page = (locale: keyof typeof gone, status: number, text: string) => new NextResponse(
-  `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TANUKI TABLE</title></head><body style="font-family:sans-serif;background:#f7f4ec;color:#2b2118;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center"><h1>${text}</h1><p><a href="/${locale}/curate" style="color:#1f6b43">TANUKI TABLE</a></p></main></body></html>`,
+  `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TANUKI TABLE</title></head><body style="font-family:sans-serif;background:#f6f1e7;color:#2b2118;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center"><h1>${text}</h1><p><a href="/${locale}/curate" style="color:#4d5a24">TANUKI TABLE</a></p></main></body></html>`,
   { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store, max-age=0', 'x-robots-tag': 'noindex, nofollow' } });
 
 // Public curation pages: confirm visibility on every request, before anything is rendered, so a private,
