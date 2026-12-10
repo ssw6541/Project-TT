@@ -7,7 +7,7 @@
  --x-bg:#f6f1e7;--x-raised:#fffdf8;--x-raised2:#f0e8da;--x-line:#e4d8c4;--x-text:#2b2118;--x-muted:#6b5b4a;
  --x-blue:var(--olive);--x-blue-hover:var(--olive-hover);--x-link:var(--olive-ink);--x-brown:var(--brown);--x-danger:#b23a2a;
  --x-font:Inter,'Noto Sans KR','Noto Sans JP',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
- --x-serif:Newsreader,'Noto Serif KR','Noto Serif JP',Georgia,var(--x-font);
+ --x-serif:var(--x-font);
  --shadow-sm:0 1px 2px #2b211810,0 4px 14px -8px #2b211826;
  --shadow-md:0 2px 6px #2b211812,0 18px 40px -18px #2b21183d;
  --ease-out:cubic-bezier(.2,.8,.2,1);
@@ -478,3 +478,17 @@ a{color:inherit}
 .ll-tanuki{width:40px;height:40px;flex:none;color:var(--sand);filter:drop-shadow(0 2px 6px #0006)}
 @media(prefers-reduced-motion:no-preference){.ll-tanuki{animation:ll-sway 4s ease-in-out infinite;transform-origin:50% 90%}}
 @keyframes ll-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+/* Top bar: nav keeps its natural width so "더 보기" never slides under the search box. */
+.topnav{flex:0 1 auto}
+.topnav>a,.topmore{flex:none}
+.topsearch{margin-left:auto}
+.topbar .topsearch{display:none!important}
+/* Sans-serif everywhere (serif headings removed); headings keep weight for hierarchy. */
+h1,h2,h3,.ll-title,.page-title h1{font-family:var(--x-font)!important;font-weight:800;letter-spacing:-.02em}
+/* Login buttons: same shape, readable contrast; Google = brand primary, X = outline. */
+.auth-buttons .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px!important;font-weight:700}
+.auth-buttons .button.dark{background:var(--x-blue)!important;border:1px solid var(--x-blue)!important;color:#fff!important}
+.auth-buttons .button.dark:hover{background:var(--x-blue-hover)!important}
+.auth-buttons .button.outline{background:#fff!important;border:1.5px solid var(--x-blue)!important;color:var(--x-text)!important}
+.auth-buttons .button:disabled{opacity:.7}
