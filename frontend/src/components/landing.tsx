@@ -52,7 +52,17 @@ export function Landing({ locale }: { locale: Locale }) {
     <div className="ll-blob b1" aria-hidden="true"/><div className="ll-blob b2" aria-hidden="true"/>
     <div className="ll-hero-inner">
      <div className="ll-copy">
-      <p className="ll-eyebrow"><span className="ll-dot" aria-hidden="true"/>{c.eyebrow}</p>
+      <div className="ll-eyebrow-row"><svg className="ll-tanuki" viewBox="0 0 48 48" role="img" aria-label="Tanuki"><title>Tanuki</title>
+       {/* Leaf on the head: in Japanese folklore the tanuki places a leaf on its head to transform. */}
+       <path d="M24 3c-5 1-7 5-6 9 4 0 7-3 6-9z" fill="var(--olive-soft)"/><path d="M24 3l-4 8" stroke="#3b3324" strokeWidth="1" strokeLinecap="round"/>
+       <path d="M10 14l3-6 6 6M38 14l-3-6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round"/>
+       <path d="M8 26c0-9 7-14 16-14s16 5 16 14c0 8-7 15-16 15S8 34 8 26z" fill="none" stroke="currentColor" strokeWidth="2.4"/>
+       {/* The dark eye mask is the tanuki's signature marking. */}
+       <path d="M11 27c2-5 7-6 10-3l3 3 3-3c3-3 8-2 10 3-3 4-8 4-10 1l-3-2-3 2c-2 3-7 3-10-1z" fill="currentColor"/>
+       <circle cx="17" cy="26.5" r="1.6" fill="#1b1712"/><circle cx="31" cy="26.5" r="1.6" fill="#1b1712"/>
+       <ellipse cx="24" cy="33" rx="2.4" ry="1.7" fill="currentColor"/><path d="M21 36.5q3 2 6 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+      </svg>
+      <p className="ll-eyebrow"><span className="ll-dot" aria-hidden="true"/>{c.eyebrow}</p></div>
       <h1 className="ll-title">{c.head.split('\n').map((line, i) => <span className="ll-line" key={i}><span style={{ animationDelay: `${0.15 + i * 0.14}s` }}>{line}</span></span>)}</h1>
       <p className="ll-sub">{c.sub}</p>
       <div className="ll-cta">

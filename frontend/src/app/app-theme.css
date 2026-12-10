@@ -472,3 +472,9 @@ a{color:inherit}
 /* globals.css sets :lang(ko|ja){font-family} on every element; let serif headings' children inherit */
 .ll-title *,.ll-head h2 *,.ll-final h2 *,.ll-stats strong,.ll-tile-cap strong,.ll-card figcaption strong{font-family:inherit}
 .ll-stats strong,.ll-tile-cap strong{font-family:var(--x-serif)}
+/* Tanuki pictogram beside the eyebrow pill: leaf (transformation folklore) + eye mask. */
+.ll-eyebrow-row{display:flex;align-items:center;gap:12px;margin:0 0 22px}
+.ll-eyebrow-row .ll-eyebrow{margin:0}
+.ll-tanuki{width:40px;height:40px;flex:none;color:var(--sand);filter:drop-shadow(0 2px 6px #0006)}
+@media(prefers-reduced-motion:no-preference){.ll-tanuki{animation:ll-sway 4s ease-in-out infinite;transform-origin:50% 90%}}
+@keyframes ll-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
