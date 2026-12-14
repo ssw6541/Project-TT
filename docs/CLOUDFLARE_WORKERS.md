@@ -38,7 +38,8 @@ Cloudflare 빌드에서는 현재 OpenNext에서 응답이 멈추는 Cache Compo
 ## 현재 상태 (2026-12-14)
 
 - Workers Builds는 GitHub와 연결돼 `master` 푸시마다 빌드한다(`Workers Builds: tanukitable` 체크 성공: `49c5f76`, `d231ad9`, `9dc5ec1`). 빌드 설정 화면은 로컬 Wrangler 토큰 권한(Builds 범위 없음)으로 조회할 수 없다.
-- **Workers Builds 빌드 변수가 비어 있다.** `9dc5ec1` 자동 빌드의 클라이언트 번들에 `NEXT_PUBLIC_SUPABASE_*`가 인라인되지 않았다(`env.NEXT_PUBLIC_SUPABASE_URL` 참조만 남음). 브라우저 로그인과 CRUD가 동작하지 않는 상태였다.
+- 2026-12-14 별도 Builds API 토큰으로 트리거를 확인했다(branch `master`, root `frontend`, `npm run cf:build`/`npm run cf:deploy`, 빌드 캐시 사용). 빌드 변수 5개를 등록했다(`NODE_VERSION=22`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`(secret), `NEXT_PUBLIC_AUTH_ORIGINS`). 값은 runtime 변수와 같다. 아래 두 항목은 등록 전의 기록이다.
+- (등록 전) **Workers Builds 빌드 변수가 비어 있었다.** `9dc5ec1` 자동 빌드의 클라이언트 번들에 `NEXT_PUBLIC_SUPABASE_*`가 인라인되지 않았다(`env.NEXT_PUBLIC_SUPABASE_URL` 참조만 남음). 브라우저 로그인과 CRUD가 동작하지 않는 상태였다.
 - Runtime 변수 4개(`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_AUTH_ORIGINS`)를 Worker 설정에 Text 타입으로 등록했다. `NEXT_PUBLIC_API_URL`은 실제 FastAPI 주소가 없어 등록하지 않았다.
 - 임시 조치: 같은 변수로 로컬 `cf:build` 후 버전 `c2ad7593`을 업로드하고 미리보기 URL에서 검증한 뒤 100% 배포했다. **빌드 변수를 대시보드(Settings → Build → Variables and secrets)에 등록하기 전에 `master`를 푸시하면 자동 빌드가 이 배포를 다시 덮어써 클라이언트가 깨진다.**
 - 번들 크기는 gzip 2.4 MiB(Free 한도 3 MiB), 시작 시간은 220 ms다. 실제 요청의 CPU 시간은 P50 약 46 ms, P99 약 390 ms로 Free 플랜의 요청당 10 ms를 넘는다. 측정한 37건에서 오류는 없었지만 부하가 늘면 제한될 수 있다.
