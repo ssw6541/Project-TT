@@ -81,3 +81,10 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
 - **미검증:** 실계정 OAuth, CRUD, 공개→비공개 전환, 삭제 검증은 디렉터 로그인이 필요하다.
 - `vercel link`가 `.env.local`에 추가한 OIDC 토큰 줄은 제거했다.
 
+2026-12-15 Google OAuth 준비:
+- **gcloud:** 595.0.0을 설치했다(디렉터 승인, winget). 디렉터 계정으로 인증했다.
+- **Google Cloud 프로젝트:** 기존 `project-tt-517800`(Project-TT)을 재사용한다. 신규 프로젝트는 만들지 않았고 API도 새로 활성화하지 않았다.
+- **자동화 범위:** Google 공식 문서상 IAP OAuth Admin API는 2026-03-19에 종료됐다. `gcloud iam oauth-clients`는 Workforce Identity Federation 전용이다. 웹 OAuth Client, Branding, Audience, Data Access, Test users는 Console에서만 설정할 수 있다.
+- **Supabase:** CLI `config pull --dry-run`으로 원격 auth 설정을 확인했다(Site URL Vercel, X 활성, Google 미구성, Worker 콜백 등록됨). 앱이 `redirectTo`에 `?next=`를 붙이므로 `https://tanukitable.ssw6541.workers.dev/auth/callback?next=**`만 `config push`로 추가했다. diff는 1건이었고 다른 설정은 변경하지 않았다.
+- **로그인 전 검증:** X 시작은 x.com으로 이동한다(PKCE S256, Supabase callback). 콜백의 취소, 잘못된 코드, 외부 next는 모두 로그인 오류 페이지로 이동한다.
+
