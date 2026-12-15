@@ -102,3 +102,20 @@ X の認可開始は確認済みだが、本人の X 認証、認可コード交
 - **탈퇴 회원(PASS)**: G를 Auth에서 삭제한 뒤 만료 전 JWT로 Storage 업로드·덮어쓰기·삭제와 큐레이션 생성이 모두 거부됐고, `/auth/v1/user`는 403, FastAPI `/account/me`는 401(정상 회원은 200)이었다. 이로써 060240a 이후 남아 있던 Storage 탈퇴 문제를 실환경에서 확인했다. **일반 회원 탈퇴 기능은 여전히 비활성**이며 별도 활성화 승인 전까지 켜지 않는다.
 - **테스트 데이터 정리**: 테스트 회원 B·G와 Storage 객체, 검증용 큐레이션을 삭제했다. 디렉터 검증용 공개 큐레이션 2건과 그 소유 테스트 계정 1개(비밀번호 폐기)만 남겼다(ID는 X_INTEGRATION.md).
 - **미검증(BLOCKED)**: Google·X OAuth 로그인(원격 제공자 비활성). 테스트용 로그인 우회는 운영 코드에 추가하지 않았다.
+
+## 운영 검증 결과 (2026-12-15)
+
+- **Provider:** Google(Web OAuth Client, GCP `project-tt-517800`)과 X(OAuth 2.0, PKCE)가 활성이다. Supabase Redirect URL에는 Vercel, Cloudflare Worker, localhost의 `/auth/callback`과 `?next=**`가 등록돼 있다.
+- **실계정:**
+  - Google과 X 로그인 시 사용자, 프로필, 세션이 생성된다.
+  - 로그아웃하면 서버 세션이 삭제된다.
+  - 콜백의 취소, 잘못된 코드, 외부 next는 모두 로그인 오류 페이지로 이동한다.
+- **계정 연결:**
+  - 다른 이메일 계정의 분리: PASS
+  - 같은 이메일 자동 통합: NOT VERIFIED
+  - 수동 연동 UI: 미구현
+- **큐레이션 접근:**
+  - 공개는 200이다.
+  - 비공개 전환 직후와 삭제 후에는 Cloudflare와 Vercel 모두 404이며, 캐시를 통한 노출은 없다.
+  - 근거: `docs/verification/2026-12-15-auth-watch.log`, DEVELOPMENT_LOG.
+
