@@ -79,3 +79,17 @@ Workers Analytics의 `cpuTime`은 실제 CPU 시간이다. 외부 요청이 없�
 - 디렉터의 관리 토큰(`CLOUDFLARE_BUILDS_API_TOKEN`, 2027-01-13 만료)은 빌드 설정과 변수를 조회·수정할 때만 쓴다. 이 토큰을 폐기하거나 만료돼도 자동 배포에는 영향이 없다.
 - 빌드 변수를 더 바꿀 계획이 없으면 Cloudflare 대시보드의 API Tokens에서 이 토큰을 폐기한다. 이어서 사용자 환경변수를 `[Environment]::SetEnvironmentVariable('CLOUDFLARE_BUILDS_API_TOKEN',$null,'User')`로 지운다.
 
+### 2차 최적화 (2026-12-15, `866fed0`)
+
+- **변경:** catch-all 페이지에 `generateStaticParams`를 추가했다. 고정 섹션 12개와 토픽 10개를 3개 언어로 프리렌더해 Cloudflare 66경로가 캐시 HIT로 응답한다. 공개 프로필 `/profile/{username}`은 요청 시 렌더링한다. 메타데이터의 브랜드 카드는 정적 파일 `public/share-card.png`를 가리키며 Worker를 호출하지 않는다. `/share-card` 경로는 기존 공유 링크를 위해 유지한다.
+- **측정 (P50, 워밍업 후 15건, 1차 후 → 2차 후):**
+  - 토픽 18.3 → **5.2 ms**
+  - 로그인·프로필·큐레이트 16.2 → **5.8 ms**
+  - 공유 카드 56.5 ms → Worker 미호출 (0)
+  - 랜딩 6.6~10.7 ms
+  - 404 3~4 ms
+  - callback 12~19 ms
+  - 공개 큐레이션 35~75 ms (SSR, DB 2회, 콜드 스타트 편차가 큼)
+- **판단:** 공개 큐레이션 상세와 OAuth callback을 뺀 대부분의 요청이 Free 플랜의 10 ms 안에 든다. 큐레이션 상세를 더 줄이려면 렌더링 구조를 바꿔야 한다(미구현).
+- **Vercel:** 같은 경로가 PRERENDER로 응답한다. 없는 섹션이 200과 noindex(PPR soft 404)로 응답하는 동작은 변경 전 배포에도 있었으며 회귀가 아니다.
+

@@ -88,3 +88,8 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
 - **Supabase:** CLI `config pull --dry-run`으로 원격 auth 설정을 확인했다(Site URL Vercel, X 활성, Google 미구성, Worker 콜백 등록됨). 앱이 `redirectTo`에 `?next=`를 붙이므로 `https://tanukitable.ssw6541.workers.dev/auth/callback?next=**`만 `config push`로 추가했다. diff는 1건이었고 다른 설정은 변경하지 않았다.
 - **로그인 전 검증:** X 시작은 x.com으로 이동한다(PKCE S256, Supabase callback). 콜백의 취소, 잘못된 코드, 외부 next는 모두 로그인 오류 페이지로 이동한다.
 
+2026-12-15 인증·성능 후속:
+- **Provider:** Google과 X 모두 Supabase callback으로 302한다(Google scope `email profile`, X는 PKCE S256).
+- **실제 로그인 미완료:** DB 읽기 전용 확인 결과 `auth.users`에는 기존 이메일 사용자 1명만 있다. Google·X identity가 없고, `flow_state`에도 코드가 발급된 흐름이 없다. 디렉터의 로그인이 이 프로젝트에서 완료되지 않았으므로 재시도를 감시하며 검증한다.
+- **배포:** 섹션·토픽 프리렌더와 정적 브랜드 카드를 적용했다(`866fed0`). Cloudflare와 Vercel 자동 배포 모두 성공했다.
+
