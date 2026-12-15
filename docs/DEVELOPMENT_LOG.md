@@ -73,3 +73,11 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
 2026-12-14 Cloudflare 배포 마무리: 실제 Worker 주소는 `https://tanukitable.ssw6541.workers.dev`다. Workers Builds는 Git에 연결돼 있었지만 빌드 변수가 없어 클라이언트 번들에 Supabase 값이 인라인되지 않았고, runtime 변수도 없어 큐레이션 상세가 503(fail-closed)을 반환했다. Runtime 공개 변수 4개를 등록했다. 로컬 `cf:build`(변수 인라인 확인)로 만든 버전 `c2ad7593`을 미리보기 URL에서 검증한 뒤 100% 배포했다. 검증 결과: ko/ja/en 200, 공개 큐레이션 200, 없는 ID와 잘못된 ID 404, 큐레이션 `private, no-store`, HTML `X-Robots-Tag: noindex`, canonical과 og는 Vercel, `/share-card` PNG, 히어로 이미지, robots, OAuth 콜백 오류 경로가 Worker origin 안에서 리디렉션됨. 테스트·ESLint·tsc 통과. BLOCKED 항목은 세 가지다. ① Workers Builds 빌드 변수 등록(토큰에 Builds 권한 없음). ② Supabase Redirect URL에 Worker 콜백 추가(관리 토큰 접근이 자동 승인 검사에서 거부됨). ③ Vercel Production 큐레이션 503 지속(Vercel 환경변수 확인 필요). 실제 브라우저 OAuth와 로그인 CRUD는 ②가 끝난 뒤 검증한다. CPU P50 약 46 ms로 Free 10 ms 한도를 넘으므로 지켜봐야 한다. Vercel은 계속 공식 서비스다.
 
 2026-12-14 Workers Builds 빌드 변수: 디렉터가 발급한 Builds 전용 토큰(사용자 환경변수 `CLOUDFLARE_BUILDS_API_TOKEN`, 값 비노출)으로 403이 해소됐다. 트리거 설정이 맞는지 확인했고 빌드 변수 5개를 등록했다. 이후 `master` 푸시로 자동 빌드와 배포를 검증한다. 결과: `802451b` 푸시 → Workers Builds `d8c8e5c4` 성공, 자동 배포 버전 `4d683864` 100%. 번들에 Supabase 값 인라인 확인, runtime 변수 유지(keep_vars). ko/ja/en·공개 큐레이션 200, 없는 ID 404, 큐레이션 no-store, noindex, canonical Vercel, X 카드·Web Intent, 이미지, 모바일 UA 200. 남은 항목: Supabase Redirect URL(디렉터)과 실제 로그인·CRUD, Vercel 큐레이션 503(Vercel 변수), Free CPU 10 ms 초과 관찰.
+
+2026-12-15 배포 최종 검증:
+- **Vercel 503 원인:** Production에 `NEXT_PUBLIC_SUPABASE_URL`이 없었다. 또 `NEXT_PUBLIC_SITE_URL`에 Supabase URL이 잘못 들어가 있었다. Vercel CLI로 두 값을 등록·수정하고 Production을 재배포했다. 공개 큐레이션 200, 없는 ID 404, no-store, canonical Vercel, 번들 인라인을 확인했다.
+- **Cloudflare CPU:** 정적 자산 incremental cache와 cache interception을 켜서 랜딩 CPU P50을 67 ms에서 6.6 ms로 줄였다. 상세는 CLOUDFLARE_WORKERS.md에 있다.
+- **Supabase 공급자:** Google 공급자가 비활성이다("provider is not enabled"). X(OAuth 2.0)는 활성이다.
+- **미검증:** 실계정 OAuth, CRUD, 공개→비공개 전환, 삭제 검증은 디렉터 로그인이 필요하다.
+- `vercel link`가 `.env.local`에 추가한 OIDC 토큰 줄은 제거했다.
+

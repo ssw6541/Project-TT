@@ -43,3 +43,39 @@ Cloudflare 빌드에서는 현재 OpenNext에서 응답이 멈추는 Cache Compo
 - Runtime 변수 4개(`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_AUTH_ORIGINS`)를 Worker 설정에 Text 타입으로 등록했다. `NEXT_PUBLIC_API_URL`은 실제 FastAPI 주소가 없어 등록하지 않았다.
 - 임시 조치: 같은 변수로 로컬 `cf:build` 후 버전 `c2ad7593`을 업로드하고 미리보기 URL에서 검증한 뒤 100% 배포했다. **빌드 변수를 대시보드(Settings → Build → Variables and secrets)에 등록하기 전에 `master`를 푸시하면 자동 빌드가 이 배포를 다시 덮어써 클라이언트가 깨진다.**
 - 번들 크기는 gzip 2.4 MiB(Free 한도 3 MiB), 시작 시간은 220 ms다. 실제 요청의 CPU 시간은 P50 약 46 ms, P99 약 390 ms로 Free 플랜의 요청당 10 ms를 넘는다. 측정한 37건에서 오류는 없었지만 부하가 늘면 제한될 수 있다.
+
+## Free 플랜 CPU 분석 (2026-12-15)
+
+Workers Analytics의 `cpuTime`은 실제 CPU 시간이다. 외부 요청이 없는 페이지는 wall time과 거의 같고, 큐레이션 wall time은 대부분 Supabase 대기 시간이다. 모든 경로를 한 번 워밍업한 뒤 유형별로 15건씩 측정한 P50 값이다.
+
+| 유형 | 변경 전 | 변경 후 |
+| --- | --- | --- |
+| 랜딩 `/ko` `/ja` `/en` | 67.0 ms | **6.6 ms** |
+| 토픽 | 23.8 ms | 18.3 ms |
+| 공개 큐레이션 (DB 확인 포함) | 33.7 ms | 37.6 ms |
+| 없는 큐레이션 404 (proxy) | 2.9 ms | 2.9 ms |
+| 로그인·프로필 | 22.9 ms | 16.2 ms |
+| 공유 카드 PNG | 69.8 ms | 측정 누락 |
+| OAuth callback | 29.5 ms | 측정 누락 |
+| 정적 이미지 | Worker 미호출 (0) | 0 |
+
+- 변경 전 첫 측정에서 나온 P50 197 ms는 콜드 스타트가 섞인 값이다. 변경 후 시작 시간은 220 ms에서 153 ms로 줄었다.
+- 변경 내용: `open-next.config.ts`에 읽기 전용 `staticAssetsIncrementalCache`와 `enableCacheInterception`을 추가했다. 빌드 시 프리렌더된 랜딩, robots, 오류 페이지만 정적 자산에서 렌더링 없이 응답한다(`x-opennext-cache: HIT`).
+- 큐레이션 상세는 동적 렌더링(`connection()`, no-store)이라 이 캐시에 들어가지 않는다.
+- 남은 비용:
+  - 토픽, 로그인, 프로필, 큐레이트는 하나의 동적 catch-all 경로 `[section]/[[...slug]]`의 SSR이다.
+  - 큐레이션 상세는 SSR과 DB 확인이다.
+  - 공유 카드는 `next/og`의 WASM 렌더링이다.
+  - P99의 100~340 ms는 isolate 콜드 스타트다.
+- 판단: Free의 요청당 10 ms 이하는 랜딩과 404만 해당한다. 나머지는 15~70 ms다. Cloudflare가 짧은 초과를 즉시 차단하지는 않으며 측정 중 오류는 0건이었다. 저트래픽 검증에는 쓸 수 있지만, 공식 서비스로 안정적으로 운영할 수 있다고 보장하지는 못한다.
+- 추가 절감 방안(구조 변경이므로 미구현):
+  - ① 세션과 무관한 토픽 화면을 정적 경로로 분리한다.
+  - ② 공유 카드를 빌드 시 PNG로 생성한다.
+  - ③ Workers Paid로 전환한다(금지 사항이므로 하지 않음).
+
+## 토큰 역할
+
+- 자동 배포는 Workers Builds 내부의 `tanukitable build token`(트리거에 연결된 별도 토큰)을 사용한다.
+- 디렉터의 관리 토큰(`CLOUDFLARE_BUILDS_API_TOKEN`, 2027-01-13 만료)은 빌드 설정과 변수를 조회·수정할 때만 쓴다. 이 토큰을 폐기하거나 만료돼도 자동 배포에는 영향이 없다.
+- 빌드 변수를 더 바꿀 계획이 없으면 Cloudflare 대시보드의 API Tokens에서 이 토큰을 폐기한다. 이어서 사용자 환경변수를 `[Environment]::SetEnvironmentVariable('CLOUDFLARE_BUILDS_API_TOKEN',$null,'User')`로 지운다.
+
