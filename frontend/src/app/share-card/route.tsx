@@ -2,6 +2,8 @@ import { ImageResponse } from 'next/og';
 
 // Default brand card (1200x630, PNG) for content without an image TT may show.
 // It contains no user data, so it is safe for crawlers and cacheable.
+// public/share-card.png is the static render of this card and is what metadata links to (no Worker CPU);
+// regenerate it from this route after changing the design. The route stays for links already shared.
 export async function GET() {
   return new ImageResponse(
     <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f7f4ec', color: '#2b2118' }}>

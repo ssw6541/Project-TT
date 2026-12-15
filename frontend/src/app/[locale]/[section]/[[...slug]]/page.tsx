@@ -26,6 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  return cardMetadata({ locale: l, title: `${label} · TANUKI TABLE`, description: topicBlurb[l], path: `/${l}/topics/${topic}`, image });
 }
 const sections=['community','explore','topics','recipes','x','collection','profile','settings','notifications','status','login','curate'];
+// Prerender every fixed section and topic page. They contain no per-user data (session UI is client-side),
+// so they are served as static HTML instead of being rendered on each request. Public profiles stay on demand.
+export function generateStaticParams() {
+ return [...sections.map(section=>({section,slug:undefined as string[]|undefined})),...topics.map(topic=>({section:'topics',slug:[topic]}))];
+}
 export default async function Section({params}:{params:Promise<{locale:string;section:string;slug?:string[]}>}) {
  const {locale,section,slug}=await params;
  if(!Object.hasOwn(ui,locale)||!sections.includes(section)|| (slug?.length && (slug.length!==1||!((section==='topics'&&topics.includes(slug[0] as typeof topics[number]))||(section==='profile'&&/^[a-z0-9_]{3,30}$/.test(slug[0])))))) notFound();

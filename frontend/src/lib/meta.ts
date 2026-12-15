@@ -5,7 +5,7 @@ import type { Locale } from '@/i18n/locales';
 export type CardImage = { url: string; alt: string; width?: number; height?: number };
 const ogLocale: Record<Locale, string> = { ko: 'ko_KR', ja: 'ja_JP', en: 'en_US' };
 // Brand card: used only when a content item has no image that TT has the right to show.
-export const brandCard = (alt: string): CardImage => ({ url: absoluteUrl('/share-card'), alt, width: 1200, height: 630 });
+export const brandCard = (alt: string): CardImage => ({ url: absoluteUrl('/share-card.png'), alt, width: 1200, height: 630 });
 
 // twitter:site / twitter:creator are intentionally omitted until an official TT X account exists.
 export function cardMetadata(o: { locale: Locale; title: string; description: string; path: string; image: CardImage; type?: 'website' | 'article' }): Metadata {

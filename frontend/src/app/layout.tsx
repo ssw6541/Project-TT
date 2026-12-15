@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: 'TANUKI TABLE',
   description: 'Love, Peace & Good Food',
-  openGraph: { siteName: 'TANUKI TABLE', type: 'website', title: 'TANUKI TABLE', description: 'Love, Peace & Good Food', images: [{ url: '/share-card', width: 1200, height: 630, alt: 'TANUKI TABLE' }] },
-  twitter: { card: 'summary_large_image', title: 'TANUKI TABLE', description: 'Love, Peace & Good Food', images: [{ url: '/share-card', alt: 'TANUKI TABLE' }] },
+  openGraph: { siteName: 'TANUKI TABLE', type: 'website', title: 'TANUKI TABLE', description: 'Love, Peace & Good Food', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'TANUKI TABLE' }] },
+  twitter: { card: 'summary_large_image', title: 'TANUKI TABLE', description: 'Love, Peace & Good Food', images: [{ url: '/share-card.png', alt: 'TANUKI TABLE' }] },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) { return <html lang="en"><body>{children}</body></html>; }
