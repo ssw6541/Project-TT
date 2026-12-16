@@ -114,3 +114,8 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
 - **데이터 상태:** DB 최종값은 `is_public=true`로 복원했다. 트리거 때문에 `updated_at`만 검증 시각으로 바뀌었다.
 - **기타:** 감시 로그는 `docs/verification/2026-12-15-auth-watch.log`에 보존했다. 감시 프로세스와 임시 파일은 정리했다.
 
+2026-12-16 CPU 분석, Soft 404, 공식 인증 확인:
+- **CPU 분석:** 페이지별 실측과 AppFrame 제거 실험(미배포)으로 동적 SSR의 고정 비용(약 25~30 ms)이 병목임을 확인했다. 개선 방안 A~F의 비교와 권장은 CLOUDFLARE_WORKERS.md에 있다. 렌더링 구조 변경은 미착수이며 승인을 기다린다.
+- **Soft 404 수정 (`d429451`):** Cache Components에서는 셸 전송 후 `notFound()`가 200으로 응답한다. 그래서 proxy가 공유 라우트 표(`lib/routes.ts`)로 렌더링 전에 404를 반환한다. Vercel과 Cloudflare 모두에서 정상 페이지 200, 미지 섹션·슬러그·잘못된 인코딩은 첫 요청부터 404(noindex, no-store)이고, canonical과 og는 유지됐다. Cloudflare의 잘못된 인코딩 경로는 500에서 404로 바뀌었다. hreflang과 sitemap은 원래 구성돼 있지 않다.
+- **Vercel 공식 인증:** Google과 X 모두 Supabase callback으로 302한다. Vercel callback의 오류, 취소, 외부 next 처리는 정상이고 no-store다. 로그인 번들에 Supabase 값이 인라인돼 있다.
+
