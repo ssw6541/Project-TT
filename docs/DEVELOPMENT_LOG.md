@@ -119,3 +119,18 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
 - **Soft 404 수정 (`d429451`):** Cache Components에서는 셸 전송 후 `notFound()`가 200으로 응답한다. 그래서 proxy가 공유 라우트 표(`lib/routes.ts`)로 렌더링 전에 404를 반환한다. Vercel과 Cloudflare 모두에서 정상 페이지 200, 미지 섹션·슬러그·잘못된 인코딩은 첫 요청부터 404(noindex, no-store)이고, canonical과 og는 유지됐다. Cloudflare의 잘못된 인코딩 경로는 500에서 404로 바뀌었다. hreflang과 sitemap은 원래 구성돼 있지 않다.
 - **Vercel 공식 인증:** Google과 X 모두 Supabase callback으로 302한다. Vercel callback의 오류, 취소, 외부 next 처리는 정상이고 no-store다. 로그인 번들에 Supabase 값이 인라인돼 있다.
 
+2026-12-16 최적화 A·E·B와 SEO 기반 (`ff33dbd`):
+- **성능:** 수치는 CLOUDFLARE_WORKERS.md에 있다.
+- **SEO:**
+  - 랜딩, 공개 섹션(community, explore, topics, recipes), 토픽, 큐레이션에 canonical과 hreflang(ko, ja, en, x-default=en)을 공식 주소 기준으로 넣었다.
+  - `sitemap.xml`은 공개 페이지 45개와 공개 큐레이션×3언어를 요청마다 새로 조회해 만든다. 큐레이션을 비공개로 바꾸면 즉시 빠지는 것을 확인했다. 로그인, 개인 관리, 저장 목록, 상태, 공개 프로필(검색 메타 없음, 회원 동의 없음)은 제외했다.
+  - `robots.txt`에 Sitemap을 연결했다. Cloudflare도 같은 Allow 정책이라 크롤러가 noindex 헤더를 확인할 수 있다.
+  - Google, Naver, Bing 소유권 태그는 환경변수(`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`)가 있을 때만 출력한다. 기존 등록 흔적(인증 태그·파일)은 없다.
+- **회귀 (자동):**
+  - 양쪽 27경로의 상태 코드를 확인했다. 정상 200, 미지 경로·사용자 404, Cloudflare 큐레이션 302.
+  - 공개→비공개 전환 시 양쪽 즉시 404, 사이트맵에서 즉시 제외, 복원 후 정상이었다(승인 범위의 샘플).
+  - 위조 `x-tt-curation` 헤더는 무시된다. OG와 카드 메타데이터는 같고, hreflang 5개 링크를 확인했다.
+  - PC와 모바일 스크린샷에서 프로필·큐레이션·토픽 화면이 정상이다. 모바일 `account-panel` 우측 잘림은 변경 전 로그인 화면에도 있다.
+  - 양쪽 자동 배포 모두 성공했다.
+- **실계정 필요:** Google·X 재로그인, 로그인 유지와 로그아웃, 회원 CRUD는 이번 변경 범위(proxy, 큐레이션 조회)와 인증 코드가 겹치지 않는다. 회귀 확인은 디렉터 로그인이 필요하다.
+
