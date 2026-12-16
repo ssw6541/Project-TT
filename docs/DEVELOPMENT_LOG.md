@@ -148,3 +148,8 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
   - 로컬 프로덕션 빌드로 확인했다. 프로필 화면은 Supabase 응답만 브라우저 안에서 가짜로 대신해 그렸다(실계정과 운영 데이터 미사용). 1366·390·360px에서 가로 넘침은 없었다.
   - 저장 버튼 클릭 시 "저장했습니다"를 확인했다. 큐레이션의 X 공유 버튼 글자색 대비도 확인했다.
   - 참고: 처음 빌드는 Turbopack 캐시 때문에 `globals.css` 변경이 반영되지 않았다. `.next`를 지우고 다시 빌드해 확인했다.
+
+2026-12-16 검색엔진 소유권 인증 설정:
+- **환경변수 등록:** Vercel Production에 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`과 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`을 등록했다. 둘 다 공개 메타값이며, 등록값이 디렉터가 준 값과 정확히 같음을 확인했다.
+- **출력 방식:** 기존 루트 레이아웃의 `metadata.verification`이 모든 페이지의 초기 HTML `<head>`에 `google-site-verification`과 `naver-site-verification` 메타태그로 출력한다. 값은 빌드 시점에 인라인되므로, 이 커밋의 자동 배포부터 반영된다.
+- **Cloudflare:** 변수를 등록하지 않았다. 병행 주소는 계속 `X-Robots-Tag: noindex, nofollow`를 쓰고 소유권 대상이 아니다.
