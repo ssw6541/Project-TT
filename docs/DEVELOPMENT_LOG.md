@@ -153,3 +153,20 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
 - **환경변수 등록:** Vercel Production에 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`과 `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`을 등록했다. 둘 다 공개 메타값이며, 등록값이 디렉터가 준 값과 정확히 같음을 확인했다.
 - **출력 방식:** 기존 루트 레이아웃의 `metadata.verification`이 모든 페이지의 초기 HTML `<head>`에 `google-site-verification`과 `naver-site-verification` 메타태그로 출력한다. 값은 빌드 시점에 인라인되므로, 이 커밋의 자동 배포부터 반영된다.
 - **Cloudflare:** 변수를 등록하지 않았다. 병행 주소는 계속 `X-Robots-Tag: noindex, nofollow`를 쓰고 소유권 대상이 아니다.
+- **운영 검증 (`ecf5d76` 배포 후, 비로그인):**
+  - 공식 루트 `/`는 307로 `/en`에 리디렉션된다. 목적지 `/en`과 `/ko`, `/ja`, `/ko/community`의 초기 HTML `<head>`에 Google·Naver 메타태그가 각 1개씩 있고, 값이 디렉터가 준 값과 정확히 같다.
+  - 일반 브라우저, Googlebot, Google-Site-Verification, Naver Yeti UA 모두 같은 결과다. Google-Site-Verification과 Yeti UA는 307 응답 본문의 `<head>`에도 태그가 있다.
+  - Google 문서는 태그 방식에서 비로그인 사용자가 리디렉션되는 페이지(`/en`)를 확인한다고 설명한다. Naver는 리디렉션 처리를 공식 문서로 확인하지 못했다. 등록 시 실패하면 `https://project-tt-sage.vercel.app/ko`처럼 리디렉션 없는 주소로 재시도한다.
+- **유지 확인:**
+  - canonical과 hreflang(ko, ja, en, x-default)은 그대로다.
+  - `robots.txt`의 Sitemap 연결과 `/auth/` 차단은 그대로다. `sitemap.xml`은 54개 URL(공개 페이지 45개, 공개 큐레이션 3개×3언어)이다.
+  - Cloudflare는 전 경로에서 `X-Robots-Tag: noindex, nofollow`를 유지하며, 인증 태그는 없다.
+
+2026-12-16 큐레이션 데이터 전달 안정성 (`4538cbb`):
+- **문제:** proxy가 검증한 공개 행을 요청 헤더로 넘길 때 크기 상한이 없었다. 메모는 최대 500자다. 이모지만 쓰면 인코딩 후 약 6KB가 되고, 인증 쿠키와 함께 플랫폼 헤더 한도에 다가갈 수 있었다.
+- **수정:** 4KB를 넘는 행은 넘기지 않는다. 그 경우 페이지가 같은 공개 조건으로 직접 조회한다. 인코딩과 해독은 `lib/curation-row.ts`로 모으고 테스트 3개를 추가했다(유니코드·따옴표·줄바꿈 왕복, 초과 시 생략, 다른 id·손상값 거부).
+- **운영 검증:**
+  - 공개 큐레이션 3개를 3개 언어로 3회씩, 총 27회 렌더링했다. 모두 200이고, 메모와 핸들이 DB 값과 일치하며, `private, no-store`가 붙었다. 최대 응답은 2.7초였다.
+  - Cloudflare는 3개 모두 공식 주소로 302한다.
+  - 위조 헤더는 표시되지 않는다(같은 id는 DB 값 표시, 없는 id는 404). 대문자 id는 200, 형식이 틀린 id는 404, 잘못된 인코딩은 Vercel 플랫폼에서 400이다.
+- **모바일 재확인:** 운영의 큐레이션, 로그인, 프로필 화면에서 360·390px 모두 가로 넘침이 없고 메뉴 버튼이 화면 안에 있다. X 공유 버튼 글자색은 `#fffdf8`이다.
