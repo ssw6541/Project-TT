@@ -1,7 +1,8 @@
 import type { Locale } from '@/i18n/locales';
 export type { Locale } from '@/i18n/locales';
 export type Food = { id: string; country: string; name: Record<Locale,string>; tags: string[]; author: string; originalLanguage: Locale; original: string; translations: Record<Locale,string>; image: string };
-export const topics = ['home','street','tradition','dessert','coffee','noodles','bread','seafood','recipes','travel'] as const;
+import { topics } from './routes';
+export { topics };
 export const labels: Record<Locale, Record<string,string>> = {
  ko:{home:'가정식',street:'길거리 음식',tradition:'전통 음식',dessert:'디저트',coffee:'커피와 차',noodles:'면 요리',bread:'빵과 곡물',seafood:'해산물',recipes:'레시피',travel:'미식 여행',japan:'일본',korea:'한국',china:'중국',taiwan:'대만',italy:'이탈리아',mexico:'멕시코',turkey:'튀르키예',usa:'미국'},
  ja:{home:'家庭料理',street:'屋台グルメ',tradition:'伝統料理',dessert:'デザート',coffee:'コーヒーとお茶',noodles:'麺料理',bread:'パンと穀物',seafood:'海の幸',recipes:'レシピ',travel:'食の旅',japan:'日本',korea:'韓国',china:'中国',taiwan:'台湾',italy:'イタリア',mexico:'メキシコ',turkey:'トルコ',usa:'アメリカ'},

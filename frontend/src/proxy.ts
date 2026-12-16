@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
+import { isKnownSectionPath } from '@/lib/routes';
 
 const CURATION_PATH = /^\/(ko|ja|en)\/curations\/([^/]+)\/?$/;
 const gone = { ko: '콘텐츠를 찾을 수 없습니다', ja: 'コンテンツが見つかりません', en: 'Content not found' } as const;
@@ -26,9 +27,23 @@ async function guardCuration(request: NextRequest): Promise<NextResponse | null>
   } catch { return page(locale, 503, busy[locale]); }
 }
 
+// Unknown /{locale}/{section}/... paths: answer 404 here, before rendering. With Cache Components a page that calls
+// notFound() after the shell has been sent keeps a 200 status (soft 404), so the page check alone is not enough.
+const SECTION_PATH = /^\/(ko|ja|en)\/([^/]+)((?:\/[^/]+)*)\/?$/;
+function unknownSection(pathname: string): keyof typeof gone | null {
+  const m = SECTION_PATH.exec(pathname);
+  if (!m || m[2] === 'curations') return null;
+  const locale = m[1] as keyof typeof gone;
+  try {
+    return isKnownSectionPath(decodeURIComponent(m[2]), m[3].split('/').filter(Boolean).map(decodeURIComponent)) ? null : locale;
+  } catch { return locale; } // malformed percent-encoding
+}
+
 export async function proxy(request: NextRequest) {
   const blocked = await guardCuration(request);
   if (blocked) return blocked;
+  const unknown = unknownSection(request.nextUrl.pathname);
+  if (unknown) return page(unknown, 404, gone[unknown]);
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   let response = NextResponse.next({ request });

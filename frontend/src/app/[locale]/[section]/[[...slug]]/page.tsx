@@ -7,6 +7,7 @@ import { PublicProfile } from '@/components/public-profile';
 import { CommunityApp } from '@/components/community';
 import type { Metadata } from 'next';
 import { feedFoods, labels, topics, type Locale } from '@/lib/prototype';
+import { isKnownSectionPath, sections } from '@/lib/routes';
 import { absoluteUrl } from '@/lib/site';
 import { brandCard, cardMetadata } from '@/lib/meta';
 import { ui } from '@/i18n/ui';
@@ -25,7 +26,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  const image = food ? { url: `${absoluteUrl(food.image)}`, alt: food.name[l], width: dims?.[0], height: dims?.[1] } : brandCard(label);
  return cardMetadata({ locale: l, title: `${label} · TANUKI TABLE`, description: topicBlurb[l], path: `/${l}/topics/${topic}`, image });
 }
-const sections=['community','explore','topics','recipes','x','collection','profile','settings','notifications','status','login','curate'];
 // Prerender every fixed section and topic page. They contain no per-user data (session UI is client-side),
 // so they are served as static HTML instead of being rendered on each request. Public profiles stay on demand.
 export function generateStaticParams() {
@@ -33,7 +33,7 @@ export function generateStaticParams() {
 }
 export default async function Section({params}:{params:Promise<{locale:string;section:string;slug?:string[]}>}) {
  const {locale,section,slug}=await params;
- if(!Object.hasOwn(ui,locale)||!sections.includes(section)|| (slug?.length && (slug.length!==1||!((section==='topics'&&topics.includes(slug[0] as typeof topics[number]))||(section==='profile'&&/^[a-z0-9_]{3,30}$/.test(slug[0])))))) notFound();
+ if(!Object.hasOwn(ui,locale)||!isKnownSectionPath(section,slug)) notFound();
  if(section==='profile'&&slug?.[0])return <PublicProfile locale={locale as Locale} username={slug[0]}/>;
  if(section==='curate')return <Curation locale={locale as Locale}/>;
  if(section==='settings')return <AccountSettings locale={locale as Locale}/>;
