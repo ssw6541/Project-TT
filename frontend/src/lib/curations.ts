@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { headers } from 'next/headers';
 import { connection } from 'next/server';
-import { CURATION_FIELDS, CURATION_HEADER } from './curation-row';
+import { CURATION_FIELDS, CURATION_HEADER, decodeCurationRow } from './curation-row';
 
 export type PublicCuration = { id: string; x_post_id: string; x_url: string; x_handle: string | null; note: string | null; topic: string | null; created_at: string; curator: string | null };
 type Row = Omit<PublicCuration, 'curator'> & { user_id: string };
@@ -12,15 +12,6 @@ async function anonRows(url: string, key: string, path: string): Promise<unknown
   if (!res.ok) return null;
   const rows: unknown = await res.json();
   return Array.isArray(rows) ? rows : null;
-}
-
-// The proxy verifies visibility on this request and passes the public row in a header it always overwrites.
-function verifiedRow(raw: string | null, id: string): Row | null {
-  if (!raw) return null;
-  try {
-    const row = JSON.parse(decodeURIComponent(raw)) as Row;
-    return row && typeof row.id === 'string' && row.id.toLowerCase() === id.toLowerCase() && typeof row.user_id === 'string' ? row : null;
-  } catch { return null; }
 }
 
 // Visibility can change at any moment (public -> private, deletion), so this is never cached across requests:
@@ -34,7 +25,8 @@ export const getPublicCuration = cache(async (id: string): Promise<PublicCuratio
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return null;
   try {
-    let row = verifiedRow((await headers()).get(CURATION_HEADER), id);
+    // The proxy verified visibility on this request and passes the public row in a header it always overwrites.
+    let row = decodeCurationRow<Row>((await headers()).get(CURATION_HEADER), id);
     if (!row) {
       // Fallback when the proxy did not run for this render: query and verify here.
       const rows = await anonRows(url, key, `curations?select=${CURATION_FIELDS}&id=eq.${id}&is_public=eq.true`);

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types tests/share.test.mjs tests/cloudflare.test.mjs",
+    "test": "node --test --experimental-strip-types tests/share.test.mjs tests/cloudflare.test.mjs tests/curation-row.test.mjs",
     "cf:build": "node scripts/cf-build.mjs",
     "cf:preview": "opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare deploy",

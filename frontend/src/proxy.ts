@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { isKnownSectionPath, PROFILE_SHELL, USERNAME } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
-import { CURATION_FIELDS, CURATION_HEADER } from '@/lib/curation-row';
+import { CURATION_FIELDS, CURATION_HEADER, encodeCurationRow } from '@/lib/curation-row';
 
 const CURATION_PATH = /^\/(ko|ja|en)\/curations\/([^/]+)\/?$/;
 const PROFILE_PATH = /^\/(ko|ja|en)\/profile\/([^/]+)\/?$/;
@@ -97,7 +97,8 @@ export async function proxy(request: NextRequest) {
   const forward = () => {
     const headers = new Headers(request.headers);
     headers.delete(CURATION_HEADER); // never accept this header from the client
-    if (curation) headers.set(CURATION_HEADER, encodeURIComponent(JSON.stringify(curation.row)));
+    const handoff = curation ? encodeCurationRow(curation.row) : null;
+    if (handoff) headers.set(CURATION_HEADER, handoff); // too large: the page reads the row itself
     return profile ? NextResponse.rewrite(profile.shell, { request: { headers } }) : NextResponse.next({ request: { headers } });
   };
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
