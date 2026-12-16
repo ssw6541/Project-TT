@@ -140,7 +140,7 @@ body{font-family:Inter,'Noto Sans KR','Noto Sans JP',sans-serif}:lang(ko){font-f
 .app-logo .app-logo-name{color:#2b2118}.app-logo-name span,.mobile-logo>span:last-child span{color:#5c6b2f}
 .app-bg .side-link{min-height:44px;padding:10px 12px;border-radius:10px;color:#6b5b4a;transition:background .2s,color .2s}
 .app-bg .side-link span{color:#6b5b4a}.app-bg .side-link:hover,.app-bg .side-link.active{background:#ffffff;color:#2b2118}
-.app-bg .button.dark,.status-button{background:#2b2118;color:#0f1419;border-radius:999px;box-shadow:0 5px 12px #00000055}
+.app-bg .button.dark,.status-button{background:#2b2118;color:#fffdf8;border-radius:999px;box-shadow:0 5px 12px #00000055}
 .app-bg .button.dark:hover,.status-button:hover{background:#2b2118;box-shadow:0 8px 18px #00000055}
 .app-bg .button.outline{border-color:#ded5c4;border-radius:999px;color:#2b2118}
 .app-bg .feed-main{background:#f7f4ec;border-color:#ded5c4;box-shadow:0 2px 5px #00000055,0 14px 32px -18px #00000055}

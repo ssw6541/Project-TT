@@ -492,3 +492,52 @@ h1,h2,h3,.ll-title,.page-title h1{font-family:var(--x-font)!important;font-weigh
 .auth-buttons .button.dark:hover{background:var(--x-blue-hover)!important}
 .auth-buttons .button.outline{background:#fff!important;border:1.5px solid var(--x-blue)!important;color:var(--x-text)!important}
 .auth-buttons .button:disabled{opacity:.7}
+
+/* ---------- Narrow phones (≤400px): keep brand, language switch and menu inside the top bar ---------- */
+@media(max-width:400px){
+ .topbar-inner{padding:0 12px;gap:8px}
+ .topbar .language-switch button{padding:8px 8px}
+ .xs .account-panel{padding:24px 18px}
+ .auth-buttons{max-width:none}
+}
+@media(max-width:350px){.topbar-name{display:none}}
+
+/* ---------- Own profile ---------- */
+.account-message{margin:8px 0;color:var(--x-muted);font-size:14px}
+.account-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.account-actions .button{display:inline-flex;align-items:center;justify-content:center;padding:0 18px}
+.account-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:20px;border-bottom:1px solid var(--x-line)}
+.xs .account-profile .account-head h1{margin:0}
+.account-public{color:var(--olive-ink);font-weight:700;font-size:15px}.account-public:hover{text-decoration:underline}
+.account-profile h2{font-size:17px;margin:0;color:var(--x-text)}
+.account-profile .account-avatar{display:flex;align-items:center;gap:20px;margin:0;padding:24px 0;border-bottom:1px solid var(--x-line);box-shadow:none}
+.account-profile .account-avatar img,.account-profile .account-avatar .avatar{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--x-raised),0 0 0 5px var(--x-line)}
+.account-profile .account-avatar .avatar{display:grid;place-items:center;background:linear-gradient(145deg,var(--sand),var(--caramel));color:#fff;font:italic 800 30px/1 Georgia,serif}
+.account-avatar-body{display:grid;gap:8px;min-width:0}
+.account-hint{margin:0;color:var(--x-muted);font-size:13px}
+.account-avatar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.account-file{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;min-height:40px;cursor:pointer;overflow:hidden}
+.account-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.account-file.is-busy{opacity:.6;cursor:progress}
+.account-file:focus-within{outline:3px solid var(--olive-soft);outline-offset:2px}
+.account-profile .account-avatar .account-remove{border:0;background:transparent;color:var(--x-muted);font-weight:600;font-size:14px;padding:8px 6px;text-decoration:underline}
+.account-profile .account-avatar .account-remove:hover{color:var(--x-text)}
+.account-profile .account-form{max-width:none;margin:0;padding:24px 0;gap:18px}
+.account-profile .account-form label{color:var(--x-text);font-size:15px}
+.account-profile .account-form input,.account-profile .account-form textarea{width:100%;min-height:46px;border:1px solid var(--x-line);border-radius:12px;padding:11px 14px;background:var(--x-bg);color:var(--x-text);font-weight:400;transition:border-color .15s,box-shadow .15s}
+.account-profile .account-form input:focus,.account-profile .account-form textarea:focus{outline:0;border-color:var(--olive);box-shadow:0 0 0 3px var(--olive-tint);background:var(--x-raised)}
+.account-profile .account-form textarea{min-height:130px}
+.account-profile .account-form small{color:var(--x-muted);font-weight:400;font-size:13px}
+.account-count{justify-self:end}
+.account-prefixed{position:relative;display:block}
+.account-prefixed>span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--x-muted);font-weight:600;pointer-events:none}
+.account-profile .account-prefixed input{padding-left:32px}
+.account-save{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.account-save .button{min-width:120px;padding:0 24px}.account-save .account-message{margin:0}
+.account-session{display:grid;justify-items:start;gap:12px;padding-top:24px;border-top:1px solid var(--x-line)}
+.account-session .account-form{padding:0}
+.account-session>.button{padding:0 20px}
+@media(max-width:400px){
+ .account-profile .account-avatar{gap:16px}
+ .account-profile .account-avatar img,.account-profile .account-avatar .avatar{width:72px;height:72px}
+ .account-save .button{flex:1}
+}

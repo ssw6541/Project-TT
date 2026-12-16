@@ -10,6 +10,11 @@ export function apiBase(): string {
   throw new Error('API unavailable');
 }
 
+// True when an API base can be resolved (always in development, only with NEXT_PUBLIC_API_URL in production).
+export function apiConfigured(): boolean {
+  try { apiBase(); return true; } catch { return false; }
+}
+
 export async function checkHealth() {
   const base = apiBase();
   const response = await fetch(`${base.replace(/\/$/, '')}/api/v1/health`, { signal: AbortSignal.timeout(5000) });
