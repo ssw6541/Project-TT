@@ -602,3 +602,31 @@ h1,h2,h3,.ll-title,.page-title h1{font-family:var(--x-font)!important;font-weigh
 .ad-slot{display:flex;align-items:center;justify-content:center;margin:24px 0 0;min-height:250px;border:1px dashed #9a8c76;border-radius:12px;background:#faf6ee;color:#6b5f50;font-size:13px;text-align:center;contain:layout}
 @media(min-width:901px){.ad-slot{min-height:120px}}
 @media(max-width:700px){.curation-actions{gap:10px}.ll-footer .credits a{display:inline-block;padding:8px 0}.policy-page h1{font-size:24px}}
+
+/* ---- TANUKI TABLE Plus (presentation-only subscription UI) ---- */
+.plus-page{max-width:980px}
+.plus-badge,.plus-soon{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:#3d4a1c;background:#e6edc4;border-radius:999px;padding:3px 10px;margin:0 0 8px;vertical-align:middle}
+.plus-soon{margin:0 0 0 6px}
+.plus-plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 32px}
+.plus-card{border:1px solid #c9bda9;border-radius:16px;padding:20px;background:#fffdf8}
+.plus-card-featured{border-color:#5c6b2f;border-width:2px}
+.plus-card h2{font-size:20px;margin:0 0 4px}
+.plus-sub{margin:0 0 12px;color:#5f5547}
+.plus-price{font-size:22px;font-weight:800;margin:0 0 4px}
+.plus-pricenote{font-size:13px;color:#5f5547;margin:4px 0 12px}
+.plus-card ul{margin:0 0 16px;padding-left:22px;list-style:disc}
+.plus-card li{margin:0 0 6px}
+.plus-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:100%;text-align:center;text-decoration:none}
+.button.plus-btn:disabled{opacity:1;background:#e9e2d3;color:#3b3226;border:1px dashed #8a7d68;cursor:not-allowed}
+.plus-table-wrap{overflow-x:auto;border:1px solid #c9bda9;border-radius:12px}
+.plus-table{width:100%;border-collapse:collapse;min-width:520px;font-size:15px}
+.plus-table th,.plus-table td{padding:12px 14px;text-align:left;border-bottom:1px solid #e3dac8;vertical-align:top}
+.plus-table thead th{background:#f3ecde}
+.plus-table tbody tr:last-child th,.plus-table tbody tr:last-child td{border-bottom:0}
+.plus-benefits{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.plus-benefits li{border:1px solid #e3dac8;border-radius:12px;padding:14px 16px;background:#fffdf8}
+.plus-benefits p{margin:6px 0 0}
+.plus-faq{border-bottom:1px solid #e3dac8}
+.plus-faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.plus-faq p{margin:0 0 12px}
+@media(max-width:700px){.plus-plans{grid-template-columns:1fr}.plus-table{font-size:13px;min-width:0;table-layout:fixed}.plus-table th,.plus-table td{padding:10px 8px;overflow-wrap:anywhere}.plus-table th:first-child{width:38%}.plus-card{padding:16px}}

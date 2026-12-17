@@ -4,7 +4,7 @@ export const topics = ['home','street','tradition','dessert','coffee','noodles',
 // /status is an internal debugging screen: it exists only in development or when TT_DEV_PAGES=1 is set at build and
 // run time. Everywhere else it is an unknown path and the proxy answers a real 404.
 const devPages = process.env.NODE_ENV !== 'production' || process.env.TT_DEV_PAGES === '1';
-export const sections: readonly string[] = ['community','explore','topics','recipes','x','collection','profile','settings','notifications','login','curate','terms','privacy','contact', ...(devPages ? ['status'] : [])];
+export const sections: readonly string[] = ['community','explore','topics','recipes','x','collection','profile','settings','notifications','login','curate','terms','privacy','contact','plus', ...(devPages ? ['status'] : [])];
 export const USERNAME = /^[a-z0-9_]{3,30}$/;
 // Prerendered shell shared by every public profile. Not a valid username, so it is never reachable directly:
 // the proxy rewrites /{locale}/profile/{existing username} to it and the browser reads the username from the URL.

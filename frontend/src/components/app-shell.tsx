@@ -20,6 +20,7 @@ const icons: Record<string, string> = {
  notifications: 'M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6zM10 19a2 2 0 0 0 4 0',
  profile: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0',
  settings: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
+ plus: 'M12 4v16M4 12h16',
  more: 'M5 12h.01M12 12h.01M19 12h.01',
 };
 export function Icon({ name }: { name: string }) {
@@ -43,7 +44,7 @@ export function AppShell({ locale, section, deck = false, actions, children }: {
   window.addEventListener('keydown', close);
   return () => window.removeEventListener('keydown', close);
  }, [drawer, share]);
- const nav: [string, string][] = [['x', t.x], ['community', t.all], ['explore', t.explore], ['topics', t.topics], ['recipes', t.recipes], ['curate', curateLabel[locale]], ['collection', t.saved], ['notifications', t.notifications], ['profile', t.profile], ['settings', t.settings]];
+ const nav: [string, string][] = [['x', t.x], ['community', t.all], ['explore', t.explore], ['topics', t.topics], ['recipes', t.recipes], ['curate', curateLabel[locale]], ['collection', t.saved], ['notifications', t.notifications], ['profile', t.profile], ['settings', t.settings], ['plus', 'Plus']];
  const primary = ['community', 'explore', 'topics', 'curate', 'collection'];
  const mobile = ['community', 'explore', 'curate', 'collection'];
  const more = nav.filter(([href]) => !primary.includes(href));

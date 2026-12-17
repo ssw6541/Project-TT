@@ -20,6 +20,7 @@
 | 공개 큐레이션 (예비) | `/ko/curations/26d2edce-2478-4670-9641-3662f3884f40`, `/ja/curations/c42726af-2160-453b-a423-87e8773fc04b` |
 | 공개 프로필 | https://project-tt-sage.vercel.app/ko/profile/admin , `/ko/profile/tt1` |
 | 존재하지 않는 프로필(404 증명) | https://project-tt-sage.vercel.app/ko/profile/no_such_user_x |
+| Plus 소개(수익화 모델 화면, 판매 안 함) | `/ko/plus` (en, ja 동일). 구독 버튼은 비활성 "출시 예정" |
 | 정책·문의 페이지 | `/ko/privacy`, `/ko/terms`, `/ko/contact` (en, ja 동일) |
 | 사이트맵 | https://project-tt-sage.vercel.app/sitemap.xml |
 | robots | https://project-tt-sage.vercel.app/robots.txt |
