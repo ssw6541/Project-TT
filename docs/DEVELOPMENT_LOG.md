@@ -228,3 +228,5 @@ Storage 객체 삭제 직후 공개 URL에서 캐시된 이미지가 일시적�
 - 검증 기록 정정: 프로필 열람 항목은 디렉터가 운영에서 확인(PASS). 실계정 미검증은 신규 가입 첫 프로필과 소셜 이미지 가져오기만 남음. 상세 `ADS_AND_POLICY_PLAN.md`, `QUALITY_REVIEW.md` 10절.
 
 2026-12-17: 마감 단계 점검. Cloudflare CPU 재측정(랜딩·로그인·sitemap·OAuth 오류 콜백, 각 40회 2회, 오류 0건)에서 중앙값 4~12 ms, 이전의 콜백 107 ms는 재현되지 않아 코드 수정 없음. Vercel Hobby 비상업 조건을 `PRESENTATION_BRIEF.md`·`ADS_AND_POLICY_PLAN.md`에 반영. 문의 이메일·운영자명은 디렉터 제공 대기.
+
+2026-12-17: 문의 정보 반영. 운영자 표시명·문의 이메일을 Vercel Production과 Cloudflare 빌드 변수에 등록(Vercel에 다른 값이 먼저 들어 있어 덮어씀), 개인정보처리방침 10절·이용약관 11절에 이메일 연결 추가. 이후 신규 기능 개발은 종료하고 유지보수(이용 장애, 보안, 데이터 유실, UI/UX, 회귀)만 수행한다.

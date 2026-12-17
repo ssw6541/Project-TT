@@ -24,7 +24,7 @@ const ko: Record<PolicyPage, Doc> = {
   { h: '8. 광고와 결제', p: ['현재 서비스는 광고를 게재하지 않으며 결제 기능도 없습니다. 도입하게 되면 사전에 안내하고 이 약관과 개인정보처리방침을 먼저 개정합니다.'] },
   { h: '9. 책임의 제한', p: ['서비스는 무료로 "있는 그대로" 제공됩니다. 운영자의 고의 또는 중대한 과실이 없는 한, 서비스 이용으로 생긴 손해와 X, Google 등 외부 서비스의 장애에 대해 책임지지 않습니다.'] },
   { h: '10. 약관의 변경', p: ['약관을 바꾸면 이 페이지에 게시하고 시행일을 표시합니다.'] },
-  { h: '11. 문의', p: ['서비스 문의와 신고는 문의 페이지를 이용해 주세요.'] },
+  { h: '11. 문의', p: ['서비스 문의와 신고는 문의 페이지를 이용해 주세요.', E] },
  ] },
  privacy: { title: '개인정보처리방침', lead: '서비스가 실제로 어떤 정보를 어떻게 다루는지 설명합니다. 아직 제공하지 않는 기능은 제공한다고 쓰지 않았습니다.', blocks: [
   { h: '1. 수집하는 정보', li: ['로그인할 때(Google 또는 X에서 받는 정보): 계정 식별자, 이메일(제공되는 경우), 표시 이름, 프로필 이미지 주소, X 계정명(X 로그인). 로그인과 계정 식별에만 쓰며 이메일은 서비스 화면에 표시하지 않습니다.', '프로필(회원이 입력): 닉네임, 계정명, 자기소개, 프로필 이미지. 첫 프로필은 소셜 계정의 이름과 X 계정명을 미리 채워 보여 주지만, 회원이 확인하고 저장한 경우에만 저장되고 공개됩니다.', '개인 설정(비공개): 화면 언어, 번역 언어, 자동 번역 여부. 본인만 볼 수 있습니다.', '큐레이션(회원이 입력): X 게시물 ID·주소·계정명, 코멘트, 토픽, 공개 여부, 작성·수정 시각. X 게시물의 본문은 저장하지 않습니다.', '접속 기록: IP 주소, 브라우저 정보, 요청 시각은 호스팅 사업자(Vercel, Cloudflare)가 운영과 보안을 위해 처리합니다. 서비스는 방문 분석 도구를 사용하지 않습니다.'] },
@@ -36,7 +36,8 @@ const ko: Record<PolicyPage, Doc> = {
   { h: '7. 이용자의 권리', li: ['열람·정정: 프로필 화면에서 직접 확인하고 수정할 수 있습니다.', '삭제: 큐레이션과 프로필 이미지는 직접 삭제할 수 있고, 계정 삭제는 문의 페이지로 요청합니다.', '처리 정지, 동의 철회, 그 밖의 개인정보 관련 요청도 문의 페이지로 접수합니다.'] },
   { h: '8. 안전성 확보 조치', p: ['데이터베이스의 행 단위 접근 정책으로 본인 데이터만 수정할 수 있게 하고, 비공개 항목은 본인에게만 보이게 합니다. 통신은 HTTPS로 암호화되며, 비밀 키는 브라우저나 저장소에 두지 않습니다.'] },
   { h: '9. 광고', p: ['현재 광고를 게재하지 않으며 광고 쿠키도 없습니다. 광고를 도입하기 전에 이 방침을 먼저 개정하고 필요한 동의 절차를 마련합니다.'] },
-  { h: '10. 방침의 변경', p: ['방침을 바꾸면 이 페이지에 게시하고 시행일을 표시합니다.'] },
+  { h: '10. 운영자와 개인정보 문의', p: ['개인정보의 처리와 열람·정정·삭제 요청은 아래 운영자가 접수하고 처리합니다. 운영자명은 이 페이지 상단에 표시됩니다.', E] },
+  { h: '11. 방침의 변경', p: ['방침을 바꾸면 이 페이지에 게시하고 시행일을 표시합니다.'] },
  ] },
  contact: { title: '문의 안내', lead: '서비스 문의, 오류 신고, 콘텐츠 신고, 개인정보와 계정 삭제 요청을 접수합니다.', blocks: [
   { h: '문의 방법', p: [E] },
@@ -58,7 +59,7 @@ const ja: Record<PolicyPage, Doc> = {
   { h: '8. 広告と決済', p: ['現在、本サービスは広告を掲載せず、決済機能もありません。導入する場合は事前にお知らせし、本規約とプライバシーポリシーを先に改定します。'] },
   { h: '9. 責任の制限', p: ['本サービスは無料で「現状のまま」提供されます。運営者の故意または重大な過失がない限り、サービスの利用で生じた損害や、X、Googleなど外部サービスの障害について責任を負いません。'] },
   { h: '10. 規約の変更', p: ['規約を変更した場合は、このページに掲載し施行日を表示します。'] },
-  { h: '11. お問い合わせ', p: ['サービスに関するお問い合わせや通報は、問い合わせページをご利用ください。'] },
+  { h: '11. お問い合わせ', p: ['サービスに関するお問い合わせや通報は、問い合わせページをご利用ください。', E] },
  ] },
  privacy: { title: 'プライバシーポリシー', lead: '本サービスが実際にどの情報をどのように扱うかを説明します。まだ提供していない機能を提供しているとは記載していません。', blocks: [
   { h: '1. 取得する情報', li: ['ログイン時(GoogleまたはXから受け取る情報): アカウント識別子、メールアドレス(提供される場合)、表示名、プロフィール画像のURL、Xのユーザー名(Xログイン)。ログインとアカウントの識別にのみ使用し、メールアドレスは画面に表示しません。', 'プロフィール(会員が入力): ニックネーム、ユーザー名、自己紹介、プロフィール画像。最初のプロフィールではソーシャルアカウントの名前とXのユーザー名を入力済みで表示しますが、会員が確認して保存した場合にのみ保存・公開されます。', '個人設定(非公開): 表示言語、翻訳言語、自動翻訳の設定。本人だけが見られます。', 'キュレーション(会員が入力): Xの投稿ID・URL・アカウント名、コメント、トピック、公開設定、作成・更新日時。Xの投稿本文は保存しません。', 'アクセス記録: IPアドレス、ブラウザ情報、リクエスト日時は、ホスティング事業者(Vercel、Cloudflare)が運営とセキュリティのために処理します。本サービスはアクセス解析ツールを使用しません。'] },
@@ -70,7 +71,8 @@ const ja: Record<PolicyPage, Doc> = {
   { h: '7. 利用者の権利', li: ['閲覧・訂正: プロフィール画面でご自身で確認・修正できます。', '削除: キュレーションとプロフィール画像はご自身で削除でき、アカウントの削除は問い合わせページから依頼できます。', '処理の停止、同意の撤回、その他の個人情報に関するご依頼も問い合わせページで受け付けます。'] },
   { h: '8. 安全管理措置', p: ['データベースの行単位のアクセスポリシーにより本人のデータのみ変更でき、非公開の項目は本人にだけ表示されます。通信はHTTPSで暗号化され、秘密鍵はブラウザやリポジトリに置きません。'] },
   { h: '9. 広告', p: ['現在、広告は掲載しておらず、広告用のCookieもありません。広告を導入する前に、このポリシーを先に改定し、必要な同意手続きを整えます。'] },
-  { h: '10. ポリシーの変更', p: ['ポリシーを変更した場合は、このページに掲載し施行日を表示します。'] },
+  { h: '10. 運営者と個人情報のお問い合わせ', p: ['個人情報の取扱いおよび閲覧・訂正・削除のご依頼は、下記の運営者が受け付けて対応します。運営者名はこのページの上部に表示されます。', E] },
+  { h: '11. ポリシーの変更', p: ['ポリシーを変更した場合は、このページに掲載し施行日を表示します。'] },
  ] },
  contact: { title: 'お問い合わせ', lead: 'サービスに関するお問い合わせ、不具合の報告、コンテンツの通報、個人情報とアカウント削除のご依頼を受け付けます。', blocks: [
   { h: 'お問い合わせ方法', p: [E] },
@@ -92,7 +94,7 @@ const en: Record<PolicyPage, Doc> = {
   { h: '8. Ads and payments', p: ['The Service currently shows no ads and has no payment features. If either is introduced, we will announce it first and update these terms and the Privacy Policy beforehand.'] },
   { h: '9. Limitation of liability', p: ['The Service is provided free of charge and "as is". Unless the operator acts intentionally or with gross negligence, the operator is not liable for damage arising from use of the Service or for outages of external services such as X or Google.'] },
   { h: '10. Changes to these terms', p: ['If we change these terms, we will post them on this page and show the effective date.'] },
-  { h: '11. Contact', p: ['For questions and reports, please use the Contact page.'] },
+  { h: '11. Contact', p: ['For questions and reports, please use the Contact page.', E] },
  ] },
  privacy: { title: 'Privacy Policy', lead: 'This page explains what information the Service actually handles and how. It does not describe features that are not provided yet.', blocks: [
   { h: '1. Information we handle', li: ['When you sign in (received from Google or X): account identifier, e-mail (when provided), display name, profile image URL, and X username (X sign-in). It is used only for sign-in and identifying your account, and your e-mail is not shown anywhere in the Service.', 'Profile (entered by you): nickname, username, bio, profile image. For a first profile we pre-fill your social account’s name and X username, but they are saved and made public only after you confirm and save.', 'Private settings: interface language, translation language and auto-translate. Only you can see them.', 'Curations (entered by you): X post ID, URL and handle, your note, topic, public/private flag, created and updated times. The text of X posts is not stored.', 'Access records: IP address, browser information and request time are processed by the hosting providers (Vercel, Cloudflare) for operation and security. The Service uses no analytics tools.'] },
@@ -104,7 +106,8 @@ const en: Record<PolicyPage, Doc> = {
   { h: '7. Your rights', li: ['Access and correction: you can view and edit your profile yourself.', 'Deletion: you can delete curations and your profile image yourself; to delete your account, ask through the Contact page.', 'Requests to restrict processing, withdraw consent or other privacy requests are also accepted on the Contact page.'] },
   { h: '8. Security measures', p: ['Row-level access policies in the database let only you change your data and show private items only to you. Traffic is encrypted with HTTPS, and secret keys are never placed in the browser or the repository.'] },
   { h: '9. Advertising', p: ['The Service currently shows no ads and sets no advertising cookies. Before introducing ads, we will update this policy and set up any required consent.'] },
-  { h: '10. Changes to this policy', p: ['If we change this policy, we will post it on this page and show the effective date.'] },
+  { h: '10. Operator and privacy inquiries', p: ['Requests about personal information, including access, correction and deletion, are received and handled by the operator below. The operator name is shown at the top of this page.', E] },
+  { h: '11. Changes to this policy', p: ['If we change this policy, we will post it on this page and show the effective date.'] },
  ] },
  contact: { title: 'Contact', lead: 'We accept questions, bug reports, content reports, and privacy and account-deletion requests.', blocks: [
   { h: 'How to contact us', p: [E] },
