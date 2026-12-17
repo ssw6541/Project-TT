@@ -22,7 +22,7 @@ const photoSize: Record<string, [number, number]> = { china: [960, 475], italy: 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; section: string; slug?: string[] }> }): Promise<Metadata> {
  const { locale, section, slug } = await params;
  if (Object.hasOwn(ui, locale) && !slug?.length && (indexableSections as readonly string[]).includes(section)) return { ...((policyPages as readonly string[]).includes(section) ? { title: `${policyTitle(locale as Locale, section as PolicyPage)} · TANUKI TABLE` } : {}), alternates: localeAlternates(locale as Locale, `/${section}`) };
- if (Object.hasOwn(ui, locale) && section === 'plus' && !slug?.length) return { title: `${plusTitle(locale as Locale)}`, description: plusDescription(locale as Locale) };
+ if (Object.hasOwn(ui, locale) && section === 'plus' && !slug?.length) return { title: `${plusTitle(locale as Locale)}`, description: plusDescription(locale as Locale), robots: { index: false, follow: true } };
  if (!Object.hasOwn(ui, locale) || section !== 'topics' || slug?.length !== 1 || !topics.includes(slug[0] as typeof topics[number])) return {};
  const l = locale as Locale; const topic = slug[0]; const label = labels[l][topic];
  const food = feedFoods.find(f => f.tags.includes(topic) && photoSize[f.country] && f.image.startsWith('/food/'));
