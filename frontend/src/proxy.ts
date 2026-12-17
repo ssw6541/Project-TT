@@ -11,8 +11,9 @@ type Locale = 'ko' | 'ja' | 'en';
 const gone = { ko: '콘텐츠를 찾을 수 없습니다', ja: 'コンテンツが見つかりません', en: 'Content not found' } as const;
 const busy = { ko: '잠시 후 다시 시도해 주세요', ja: 'しばらくしてからもう一度お試しください', en: 'Please try again shortly' } as const;
 const noStore = 'private, no-store, max-age=0';
+const home = { ko: '홈으로 돌아가기', ja: 'ホームに戻る', en: 'Back to home' } as const;
 const page = (locale: Locale, status: number, text: string) => new NextResponse(
-  `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TANUKI TABLE</title></head><body style="font-family:sans-serif;background:#f6f1e7;color:#2b2118;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center"><h1>${text}</h1><p><a href="/${locale}/curate" style="color:#4d5a24">TANUKI TABLE</a></p></main></body></html>`,
+  `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TANUKI TABLE</title></head><body style="font-family:sans-serif;background:#f6f1e7;color:#2b2118;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center"><h1>${text}</h1><p><a href="/${locale}" style="color:#4d5a24;display:inline-block;padding:12px 8px">${home[locale]}</a></p></main></body></html>`,
   { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': noStore, 'x-robots-tag': 'noindex, nofollow' } });
 
 async function anonRead(path: string): Promise<unknown[] | 'error'> {

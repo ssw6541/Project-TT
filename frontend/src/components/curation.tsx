@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/browser';
-import { fetchXPostPreview, type XPostPreview } from '@/lib/api';
+import { apiConfigured, fetchXPostPreview, type XPostPreview } from '@/lib/api';
 import { labels, topics, type Locale } from '@/lib/prototype';
 import { XShareActions } from './x-share';
 import { curationShareText } from '@/lib/curation-text';
@@ -112,7 +112,7 @@ export function Curation({ locale }: { locale: Locale }) {
 
  const parsed = parseXUrl(url);
  useEffect(() => {
-  if (!parsed || !userId || editing || Date.now() < previewPausedUntil) { const timer = setTimeout(() => setPreview({ state: 'idle' }), 0); return () => clearTimeout(timer); }
+  if (!parsed || !userId || editing || !apiConfigured() || Date.now() < previewPausedUntil) { const timer = setTimeout(() => setPreview({ state: 'idle' }), 0); return () => clearTimeout(timer); }
   let active = true;
   const timer = setTimeout(async () => {
    setPreview({ state: 'loading' });

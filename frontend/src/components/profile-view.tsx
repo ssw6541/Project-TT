@@ -17,7 +17,7 @@ const dateFormat = (locale: Locale, iso: string) => { try { return new Date(iso)
 
 // Read-only profile, shared by the public profile page and the member's own profile. Only public data is read here
 // (RLS): the profile columns that are public and curations with is_public = true.
-export function ProfileView({ locale, profile, isOwner }: { locale: Locale; profile: ProfileData; isOwner: boolean }) {
+export function ProfileView({ locale, profile, isOwner, footer }: { locale: Locale; profile: ProfileData; isOwner: boolean; footer?: React.ReactNode }) {
  const t = copy[locale];
  const [items, setItems] = useState<Item[] | null>(null), [failed, setFailed] = useState(false);
  useEffect(() => {
@@ -55,5 +55,6 @@ export function ProfileView({ locale, profile, isOwner }: { locale: Locale; prof
       <span className="profile-item-note">{i.note || `${t.post}${i.x_handle ? ` · @${i.x_handle}` : ''}`}</span>
       <span className="profile-item-meta">{i.x_handle ? `@${i.x_handle} · ` : ''}{dateFormat(locale, i.created_at)}</span></Link></li>)}</ul>}
   </section>
+  {footer}
  </main>;
 }

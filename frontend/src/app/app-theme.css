@@ -563,3 +563,12 @@ h1,h2,h3,.ll-title,.page-title h1{font-family:var(--x-font)!important;font-weigh
 .profile-item-meta{color:var(--x-muted);font-size:13px}
 .account-welcome{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--olive-mist);color:var(--olive-ink);font-size:14px}
 @media(max-width:400px){.profile-view .profile-avatar{width:80px;height:80px}.profile-edit{flex:1 1 100%}}
+
+/* ---------- Touch targets and small UX fixes (mobile) ---------- */
+.account-hint{color:var(--x-muted);font-size:13px;margin:0}
+.account-settings-note{margin:0}
+@media(max-width:900px){
+ .xs .app-frame-content a[href*="/topics/"],.curation-meta a,.curation-actions a,.curation-actions button,.curation-login a,.curation-muted a,.page-title p a{display:inline-flex;align-items:center;min-height:40px}
+ .curation-check input,.share-tags input{width:22px;height:22px}
+ .share-tags{min-height:40px}
+}
