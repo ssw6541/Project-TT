@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/browser';
 import { apiConfigured, fetchXPostPreview, type XPostPreview } from '@/lib/api';
 import { labels, topics, type Locale } from '@/lib/prototype';
 import { XShareActions } from './x-share';
+import { onTabKeys } from '@/lib/tab-keys';
 import { curationShareText } from '@/lib/curation-text';
 
 type Curation = { id: string; user_id: string; x_post_id: string; x_url: string; x_handle: string | null; note: string | null; topic: string | null; is_public: boolean; created_at: string };
@@ -183,7 +184,7 @@ export function Curation({ locale }: { locale: Locale }) {
   </form>}
   {message && <p className="curation-message" role="status">{message}</p>}
   {justSaved && <div className="curation-saved"><p className="curation-muted" role="status">{t.savedShare}</p><XShareActions locale={locale} text={justSaved.text} path={`/${locale}/curations/${justSaved.id}`} compact/></div>}
-  <div className="curation-tabs" role="tablist">{userId && <button role="tab" aria-selected={tab === 'mine'} onClick={() => setTab('mine')}>{t.mine}</button>}<button role="tab" aria-selected={tab === 'public'} onClick={() => setTab('public')}>{t.pub}</button></div>
+  <div className="curation-tabs" role="tablist" onKeyDown={onTabKeys}>{userId && <button role="tab" tabIndex={tab === 'mine' ? 0 : -1} aria-selected={tab === 'mine'} onClick={() => setTab('mine')}>{t.mine}</button>}<button role="tab" tabIndex={tab === 'public' ? 0 : -1} aria-selected={tab === 'public'} onClick={() => setTab('public')}>{t.pub}</button></div>
   {loading ? <p className="curation-muted" role="status">{t.loading}</p> : items.length === 0 ? <div className="empty-state"><p>{tab === 'mine' ? t.empty : t.emptyPub}</p></div> :
    <ul className="curation-list">{items.map(item => { const author = authors[item.user_id]; const open = shown.includes(item.id); const own = item.user_id === userId; return <li key={item.id} className="curation-item">
     <div className="curation-meta"><strong>@{item.x_handle ?? 'x'}</strong><span>· {date(item.created_at)}</span>{item.topic && <Link href={`/${locale}/topics/${item.topic}`}>#{labels[locale][item.topic]}</Link>}{own && <span className="curation-badge">{item.is_public ? t.public : t.private}</span>}</div>

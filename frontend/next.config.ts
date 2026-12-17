@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Lets the proxy know which deployment it runs in (Cloudflare redirects curation pages to the official host).
-  env: { TT_DEPLOY_TARGET: process.env.TT_CLOUDFLARE_PREVIEW === '1' ? 'cloudflare' : 'vercel' },
+  env: { TT_DEPLOY_TARGET: process.env.TT_CLOUDFLARE_PREVIEW === '1' ? 'cloudflare' : 'vercel', TT_VERCEL_ENV: process.env.VERCEL_ENV ?? '' },
   /* config options here */
   // OpenNext currently cannot reliably resume Cache Components/PPR. Keep Vercel unchanged.
   cacheComponents: process.env.TT_CLOUDFLARE_PREVIEW !== '1',

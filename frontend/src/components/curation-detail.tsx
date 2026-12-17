@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Embed } from './curation';
 import { XShareActions } from './x-share';
+import { AdSlot } from './ad-slot';
 import { labels, type Locale } from '@/lib/prototype';
 import type { PublicCuration } from '@/lib/curations';
 
@@ -27,5 +28,6 @@ export function CurationDetail({ locale, curation, shareText, title }: { locale:
    <p className="curation-muted">{t.note}</p>
   </article>
   <XShareActions locale={locale} text={shareText} path={`/${locale}/curations/${curation.id}`} preview={{ title: shareText.split('\n')[0], description: title }}/>
+  <AdSlot placement="curation-detail" locale={locale}/>
  </main>;
 }

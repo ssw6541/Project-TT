@@ -11,6 +11,7 @@ import { indexableSections, isKnownSectionPath, PROFILE_SHELL, sections } from '
 import { absoluteUrl } from '@/lib/site';
 import { brandCard, cardMetadata, localeAlternates } from '@/lib/meta';
 import { ui } from '@/i18n/ui';
+import { PolicyView, policyTitle, policyPages, type PolicyPage } from '@/components/policy-page';
 import { HealthCheck } from '../../status';
 import { messages } from '@/i18n/messages';
 
@@ -19,7 +20,7 @@ const photoSize: Record<string, [number, number]> = { china: [960, 475], italy: 
 // Topic pages are public: the card uses a bundled sample food photo of that topic, or the brand card.
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; section: string; slug?: string[] }> }): Promise<Metadata> {
  const { locale, section, slug } = await params;
- if (Object.hasOwn(ui, locale) && !slug?.length && (indexableSections as readonly string[]).includes(section)) return { alternates: localeAlternates(locale as Locale, `/${section}`) };
+ if (Object.hasOwn(ui, locale) && !slug?.length && (indexableSections as readonly string[]).includes(section)) return { ...((policyPages as readonly string[]).includes(section) ? { title: `${policyTitle(locale as Locale, section as PolicyPage)} · TANUKI TABLE` } : {}), alternates: localeAlternates(locale as Locale, `/${section}`) };
  if (!Object.hasOwn(ui, locale) || section !== 'topics' || slug?.length !== 1 || !topics.includes(slug[0] as typeof topics[number])) return {};
  const l = locale as Locale; const topic = slug[0]; const label = labels[l][topic];
  const food = feedFoods.find(f => f.tags.includes(topic) && photoSize[f.country] && f.image.startsWith('/food/'));
@@ -40,6 +41,7 @@ export default async function Section({params}:{params:Promise<{locale:string;se
  if(section==='curate')return <Curation locale={locale as Locale}/>;
  if(section==='settings')return <AccountSettings locale={locale as Locale}/>;
  if(section==='login'||section==='profile')return <Suspense fallback={<div role="status">Loading…</div>}><Account locale={locale as Locale} view={section}/></Suspense>;
+ if((policyPages as readonly string[]).includes(section))return <PolicyView locale={locale as Locale} page={section as PolicyPage}/>;
  if(section==='status')return <main className="status-page"><div className="status-panel"><span className="status-brand">TANUKI TABLE.</span><h1>{ui[locale as Locale].health}</h1><HealthCheck text={messages[locale as Locale]}/></div></main>;
  return <Suspense fallback={<div className="page-skeleton" role="status">Loading…</div>}><CommunityApp locale={locale as Locale} section={section} slug={slug?.[0]}/></Suspense>;
 }

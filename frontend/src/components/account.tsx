@@ -9,6 +9,7 @@ import { AvatarSettings } from './avatar-settings';
 import { ProfileView } from './profile-view';
 import { socialSuggestion, type SocialSuggestion } from '@/lib/social-profile';
 import { DeleteAccount } from './delete-account';
+import { ConsentNote } from './legal-links';
 import type { Locale } from '@/lib/prototype';
 const words={
  ko:{title:'로그인',intro:'X 또는 Google 계정으로 시작하세요.',google:'Google로 계속하기',button:'X 계정으로 시작하기',working:'연결 중…',error:'로그인에 실패했습니다. 다시 시도해 주세요.',profile:'내 프로필',guest:'프로필을 관리하려면 로그인하세요.',name:'표시 이름',username:'계정명',usernameHint:'영문 소문자·숫자·밑줄 3~30자',view:'공개 프로필 보기',back:'프로필로 돌아가기',welcomeTitle:'프로필을 확인하세요',welcome:'연결한 계정에서 가져온 이름과 이미지를 미리 채워 두었습니다. 저장하기 전에는 공개되지 않으며, 자유롭게 바꿀 수 있습니다.',useSocial:'계정 이미지 사용',details:'기본 정보',session:'계정',usernameError:'계정명이 중복되었거나 형식이 올바르지 않습니다.',bio:'자기소개',save:'저장',saving:'저장 중…',saved:'저장했습니다.',fail:'저장하지 못했습니다. 다시 시도해 주세요.',logout:'로그아웃',loading:'불러오는 중…'},
@@ -23,7 +24,7 @@ export function Account({locale,view}:{locale:Locale;view:'login'|'profile'}) {
  async function logout(){setBusy(true);try{const {error}=await createClient().auth.signOut();if(error)throw error;router.push(`/${locale}`);router.refresh();}catch{setMessage(t.fail);setBusy(false);}}
  if(!loaded)return <main className="account-panel" role="status">{t.loading}</main>;
  const status=message&&<p role="status" className="account-message">{message}</p>;
- if(!userId)return <main className="account-panel"><h1>{view==='login'?t.title:t.profile}</h1>{status}<p>{view==='login'?t.intro:t.guest}</p><div className="auth-buttons"><button className="button dark" disabled={busy} onClick={()=>signIn('google')}>{busy?t.working:t.google}</button><button className="button outline" disabled={busy} onClick={()=>signIn('x')}>{busy?t.working:t.button}</button></div></main>;
+ if(!userId)return <main className="account-panel"><h1>{view==='login'?t.title:t.profile}</h1>{status}<p>{view==='login'?t.intro:t.guest}</p><div className="auth-buttons"><button className="button dark" disabled={busy} onClick={()=>signIn('google')}>{busy?t.working:t.google}</button><button className="button outline" disabled={busy} onClick={()=>signIn('x')}>{busy?t.working:t.button}</button></div>{view==='login'&&<ConsentNote locale={locale} className="consent-note"/>}</main>;
  if(view==='login')return <main className="account-panel"><h1>{t.title}</h1>{status}<div className="account-actions"><Link className="button dark" href={`/${locale}/profile`}>{t.profile}</Link><button className="button outline" disabled={busy} onClick={logout}>{t.logout}</button></div></main>;
  const editing=fresh||params.get('edit')==='1';
  if(!editing)return <ProfileView locale={locale} isOwner profile={{id:userId,username:savedUsername||null,nickname:snap.nickname,bio:snap.bio,avatar_url:avatar}} footer={<section className="account-session" aria-label={t.session}>{message&&<p role="status" className="account-message">{message}</p>}<button className="button outline" disabled={busy} onClick={logout}>{t.logout}</button></section>}/>;
