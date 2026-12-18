@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Language } from './controls';
 import { Icon } from './app-shell';
 import { LandingFx } from './landing-fx';
-import { foods, labels, topics, type Locale } from '@/lib/prototype';
+import { foods, countries, labels, topics, type Locale } from '@/lib/prototype';
 import { locales } from '@/i18n/locales';
 import { ui } from '@/i18n/ui';
 import { ConsentNote, LegalLinks } from './legal-links';
@@ -35,7 +35,7 @@ const google = <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" 
 export function Landing({ locale }: { locale: Locale }) {
  const c = copy[locale];
  const t = ui[locale];
- const counts: Record<string, number> = { countries: new Set(foods.map(f => f.country)).size, topics: topics.length, languages: locales.length };
+ const counts: Record<string, number> = { countries: countries.length, topics: topics.length, languages: locales.length };
  const marquee = foods.flatMap(f => [f.name[locale], labels[locale][f.country]]);
  const tags = topics.map(id => `#${labels[locale][id]}`);
  return <div className="landing-page ll">
@@ -135,7 +135,7 @@ export function Landing({ locale }: { locale: Locale }) {
   </main>
   <footer className="ll-footer">
    <div className="ll-footer-top"><span className="ll-brand"><span className="xs-logo" aria-hidden="true">tt</span>TANUKI TABLE</span><nav aria-label="Footer"><LegalLinks locale={locale} className="ll-legal"/></nav><Language locale={locale}/></div>
-   <details className="credits"><summary>{t.sampleNotice} · Photo credits</summary><ul>{credits.map(x => <li key={x.id}><a href={x.source} target="_blank" rel="noreferrer">{x.title}</a> — {x.author}, <a href={x.license_url || x.source}>{x.license}</a></li>)}</ul></details>
+   <details className="credits"><summary>{t.sampleNotice} · Photo credits</summary><ul>{credits.map(x => <li key={x.id}><a href={x.source} target="_blank" rel="noreferrer">{x.title}</a> — {x.author}, <a href={x.license_url || x.source}>{x.license}</a>{'changes' in x && x.changes ? ` (${x.changes})` : ''}</li>)}</ul></details>
    <p>© TANUKI TABLE · LOVE, PEACE &amp; GOOD FOOD</p>
   </footer>
  </div>;

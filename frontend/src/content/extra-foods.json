@@ -1,0 +1,948 @@
+[
+ {
+  "id": "vietnam-pho",
+  "country": "vietnam",
+  "name": {
+   "ko": "쌀국수 퍼",
+   "ja": "フォー",
+   "en": "Phở"
+  },
+  "tags": [
+   "noodles",
+   "street"
+  ],
+  "originalLanguage": "en",
+  "original": "Rice noodles in a clear beef broth, finished at the table with herbs and lime. In Vietnam it is a common breakfast.",
+  "translations": {
+   "ko": "맑은 소고기 육수에 쌀국수를 넣고 허브와 라임을 곁들여 먹는 베트남의 국수입니다. 아침 식사로도 자주 먹습니다.",
+   "ja": "澄んだ牛骨スープに米麺を入れ、ハーブとライムを添えて食べるベトナムの麺料理。朝ごはんとしても親しまれています。",
+   "en": "Rice noodles in a clear beef broth, finished at the table with herbs and lime. In Vietnam it is a common breakfast."
+  },
+  "image": "/food/x/vietnam-pho.webp",
+  "size": [
+   800,
+   1067
+  ]
+ },
+ {
+  "id": "vietnam-banhmi",
+  "country": "vietnam",
+  "name": {
+   "ko": "반미",
+   "ja": "バインミー",
+   "en": "Bánh mì"
+  },
+  "tags": [
+   "street",
+   "bread"
+  ],
+  "originalLanguage": "ko",
+  "original": "바삭한 바게트에 고기, 절인 채소, 고수를 넣은 베트남식 샌드위치. 프랑스 빵 문화와 현지 재료가 만난 음식입니다.",
+  "translations": {
+   "ko": "바삭한 바게트에 고기, 절인 채소, 고수를 넣은 베트남식 샌드위치. 프랑스 빵 문화와 현지 재료가 만난 음식입니다.",
+   "ja": "パリッとしたバゲットに肉、なますのような漬け野菜、パクチーを挟んだベトナムのサンドイッチ。フランスのパン文化と現地の食材が出会った料理です。",
+   "en": "A crisp baguette filled with meat, pickled vegetables and coriander: French bread culture meeting Vietnamese ingredients."
+  },
+  "image": "/food/x/vietnam-banhmi.webp",
+  "size": [
+   800,
+   771
+  ]
+ },
+ {
+  "id": "thailand-padthai",
+  "country": "thailand",
+  "name": {
+   "ko": "팟타이",
+   "ja": "パッタイ",
+   "en": "Pad thai"
+  },
+  "tags": [
+   "noodles",
+   "street"
+  ],
+  "originalLanguage": "ja",
+  "original": "米麺をタマリンドのたれ、卵、もやしと炒めたタイ料理。ピーナッツとライムを添えて、甘味・酸味・塩味のバランスを楽しみます。",
+  "translations": {
+   "ko": "쌀국수를 타마린드 소스, 달걀, 숙주와 함께 볶은 태국 요리. 땅콩과 라임을 곁들여 단맛·신맛·짠맛을 함께 즐깁니다.",
+   "ja": "米麺をタマリンドのたれ、卵、もやしと炒めたタイ料理。ピーナッツとライムを添えて、甘味・酸味・塩味のバランスを楽しみます。",
+   "en": "Rice noodles stir-fried with tamarind sauce, egg and bean sprouts, served with peanuts and lime for a balance of sweet, sour and salty."
+  },
+  "image": "/food/x/thailand-padthai.webp",
+  "size": [
+   800,
+   533
+  ]
+ },
+ {
+  "id": "thailand-mango",
+  "country": "thailand",
+  "name": {
+   "ko": "망고 찹쌀밥",
+   "ja": "マンゴーともち米",
+   "en": "Mango sticky rice"
+  },
+  "tags": [
+   "dessert",
+   "street"
+  ],
+  "originalLanguage": "en",
+  "original": "Sticky rice soaked in coconut milk with ripe mango: a Thai dessert that is most loved in mango season.",
+  "translations": {
+   "ko": "코코넛 밀크를 머금은 찹쌀에 잘 익은 망고를 곁들인 태국 디저트. 망고 철에 특히 많이 먹습니다.",
+   "ja": "ココナッツミルクを含ませたもち米に、完熟マンゴーを添えたタイのデザート。マンゴーの季節に特に人気です。",
+   "en": "Sticky rice soaked in coconut milk with ripe mango: a Thai dessert that is most loved in mango season."
+  },
+  "image": "/food/x/thailand-mango.webp",
+  "size": [
+   800,
+   533
+  ]
+ },
+ {
+  "id": "india-thali",
+  "country": "india",
+  "name": {
+   "ko": "탈리",
+   "ja": "ターリー",
+   "en": "Thali"
+  },
+  "tags": [
+   "tradition",
+   "home"
+  ],
+  "originalLanguage": "ko",
+  "original": "큰 쟁반에 밥이나 빵, 여러 가지 커리와 반찬을 작은 그릇에 담아 내는 인도의 한 상 차림. 지역마다 구성이 다릅니다.",
+  "translations": {
+   "ko": "큰 쟁반에 밥이나 빵, 여러 가지 커리와 반찬을 작은 그릇에 담아 내는 인도의 한 상 차림. 지역마다 구성이 다릅니다.",
+   "ja": "大きな皿に、ご飯やパン、数種類のカレーやおかずを小さな器で並べるインドの定食。地域によって内容が変わります。",
+   "en": "A large platter with rice or bread and several small bowls of curries and sides. What goes on it changes from region to region in India."
+  },
+  "image": "/food/x/india-thali.webp",
+  "size": [
+   800,
+   533
+  ]
+ },
+ {
+  "id": "india-chai",
+  "country": "india",
+  "name": {
+   "ko": "마살라 차이",
+   "ja": "マサラチャイ",
+   "en": "Masala chai"
+  },
+  "tags": [
+   "coffee",
+   "street"
+  ],
+  "originalLanguage": "en",
+  "original": "Black tea simmered with milk and spices such as ginger and cardamom, often sipped from small cups at street tea stalls in India.",
+  "translations": {
+   "ko": "홍차를 우유와 함께 끓이고 생강, 카다멈 같은 향신료를 더한 인도의 차. 길거리 찻집에서 작은 컵에 마시기도 합니다.",
+   "ja": "紅茶をミルクで煮出し、ショウガやカルダモンなどのスパイスを加えたインドのお茶。路上の茶屋で小さなカップで飲まれます。",
+   "en": "Black tea simmered with milk and spices such as ginger and cardamom, often sipped from small cups at street tea stalls in India."
+  },
+  "image": "/food/x/india-chai.webp",
+  "size": [
+   800,
+   1067
+  ]
+ },
+ {
+  "id": "india-dosa",
+  "country": "india",
+  "name": {
+   "ko": "도사",
+   "ja": "ドーサ",
+   "en": "Dosa"
+  },
+  "tags": [
+   "tradition",
+   "bread"
+  ],
+  "originalLanguage": "ja",
+  "original": "発酵させた米と豆の生地を薄く焼いた南インドの料理。ジャガイモの具を包み、サンバルやチャツネと一緒に食べます。",
+  "translations": {
+   "ko": "발효한 쌀과 콩 반죽을 얇게 부친 남인도 음식. 감자 속을 넣고 삼바르, 처트니와 함께 먹습니다.",
+   "ja": "発酵させた米と豆の生地を薄く焼いた南インドの料理。ジャガイモの具を包み、サンバルやチャツネと一緒に食べます。",
+   "en": "A thin crêpe of fermented rice and lentil batter from South India, often filled with spiced potato and served with sambar and chutney."
+  },
+  "image": "/food/x/india-dosa.webp",
+  "size": [
+   800,
+   624
+  ]
+ },
+ {
+  "id": "indonesia-nasigoreng",
+  "country": "indonesia",
+  "name": {
+   "ko": "나시고렝",
+   "ja": "ナシゴレン",
+   "en": "Nasi goreng"
+  },
+  "tags": [
+   "home",
+   "street"
+  ],
+  "originalLanguage": "ko",
+  "original": "달콤한 간장 케찹 마니스로 맛을 낸 인도네시아식 볶음밥. 달걀프라이와 새우 과자를 곁들이는 경우가 많습니다.",
+  "translations": {
+   "ko": "달콤한 간장 케찹 마니스로 맛을 낸 인도네시아식 볶음밥. 달걀프라이와 새우 과자를 곁들이는 경우가 많습니다.",
+   "ja": "甘い醤油ケチャップマニスで味付けしたインドネシアの焼き飯。目玉焼きやえびせんを添えることが多い料理です。",
+   "en": "Indonesian fried rice seasoned with sweet soy sauce (kecap manis), often topped with a fried egg and served with prawn crackers."
+  },
+  "image": "/food/x/indonesia-nasigoreng.webp",
+  "size": [
+   800,
+   533
+  ]
+ },
+ {
+  "id": "japan-onigiri",
+  "country": "japan",
+  "name": {
+   "ko": "오니기리",
+   "ja": "おにぎり",
+   "en": "Onigiri"
+  },
+  "tags": [
+   "home",
+   "recipes"
+  ],
+  "originalLanguage": "ja",
+  "original": "塩をつけた手でご飯を握り、のりを巻いた日本のおにぎり。梅干し、鮭、昆布など具の種類はさまざまです。",
+  "translations": {
+   "ko": "밥에 소금을 묻혀 손으로 쥐고 김을 두른 일본의 주먹밥. 우메보시, 연어, 다시마 조림 등 속재료가 다양합니다.",
+   "ja": "塩をつけた手でご飯を握り、のりを巻いた日本のおにぎり。梅干し、鮭、昆布など具の種類はさまざまです。",
+   "en": "Rice shaped by salted hands and wrapped in nori. Fillings range from pickled plum to salmon and simmered kelp."
+  },
+  "image": "/food/x/japan-onigiri.webp",
+  "size": [
+   800,
+   1204
+  ]
+ },
+ {
+  "id": "japan-matcha",
+  "country": "japan",
+  "name": {
+   "ko": "말차와 화과자",
+   "ja": "抹茶と和菓子",
+   "en": "Matcha and wagashi"
+  },
+  "tags": [
+   "coffee",
+   "dessert",
+   "tradition"
+  ],
+  "originalLanguage": "en",
+  "original": "Finely ground green tea is whisked into matcha and, in the tea ceremony tradition, served with a seasonal wagashi sweet.",
+  "translations": {
+   "ko": "곱게 간 녹차를 저어 거품을 낸 말차는 계절을 표현한 화과자와 함께 내는 것이 일본 다도의 전통입니다.",
+   "ja": "細かく挽いた緑茶を点てた抹茶は、季節を映した和菓子とともに出すのが茶道の伝統です。",
+   "en": "Finely ground green tea is whisked into matcha and, in the tea ceremony tradition, served with a seasonal wagashi sweet."
+  },
+  "image": "/food/x/japan-matcha.webp",
+  "size": [
+   800,
+   503
+  ]
+ },
+ {
+  "id": "korea-bibimbap",
+  "country": "korea",
+  "name": {
+   "ko": "비빔밥",
+   "ja": "ビビンバ",
+   "en": "Bibimbap"
+  },
+  "tags": [
+   "home",
+   "recipes"
+  ],
+  "originalLanguage": "ko",
+  "original": "밥 위에 나물과 고기, 달걀을 올리고 고추장으로 비벼 먹는 한국 음식. 남은 반찬을 활용하는 가정식이기도 합니다.",
+  "translations": {
+   "ko": "밥 위에 나물과 고기, 달걀을 올리고 고추장으로 비벼 먹는 한국 음식. 남은 반찬을 활용하는 가정식이기도 합니다.",
+   "ja": "ご飯の上にナムルや肉、卵をのせ、コチュジャンで混ぜて食べる韓国料理。残ったおかずを活かす家庭料理でもあります。",
+   "en": "Rice topped with seasoned vegetables, meat and egg, mixed with gochujang. At home it is also a good way to use leftover side dishes."
+  },
+  "image": "/food/x/korea-bibimbap.webp",
+  "size": [
+   800,
+   600
+  ]
+ },
+ {
+  "id": "korea-tteokbokki",
+  "country": "korea",
+  "name": {
+   "ko": "떡볶이",
+   "ja": "トッポッキ",
+   "en": "Tteokbokki"
+  },
+  "tags": [
+   "street"
+  ],
+  "originalLanguage": "ja",
+  "original": "もちもちの棒餅をコチュジャンだれで煮詰めた、韓国の定番屋台料理。おでんやゆで卵を入れることもあります。",
+  "translations": {
+   "ko": "쫄깃한 가래떡을 고추장 양념에 졸인 한국의 대표 분식. 어묵과 삶은 달걀을 함께 넣기도 합니다.",
+   "ja": "もちもちの棒餅をコチュジャンだれで煮詰めた、韓国の定番屋台料理。おでんやゆで卵を入れることもあります。",
+   "en": "Chewy rice cakes simmered in a gochujang sauce, a Korean street-food staple often cooked with fish cakes and boiled eggs."
+  },
+  "image": "/food/x/korea-tteokbokki.webp",
+  "size": [
+   800,
+   600
+  ]
+ },
+ {
+  "id": "korea-kimjang",
+  "country": "korea",
+  "name": {
+   "ko": "김치",
+   "ja": "キムチ",
+   "en": "Kimchi"
+  },
+  "tags": [
+   "tradition",
+   "home"
+  ],
+  "originalLanguage": "en",
+  "original": "Kimjang, making the winter’s kimchi together with neighbours in late autumn, is inscribed on UNESCO’s intangible cultural heritage list.",
+  "translations": {
+   "ko": "늦가을에 겨울 동안 먹을 김치를 이웃과 함께 담그는 김장 문화는 유네스코 인류무형문화유산에 등재되어 있습니다.",
+   "ja": "晩秋に冬の分のキムチを近所の人と一緒に漬ける「キムジャン」の文化は、ユネスコ無形文化遺産に登録されています。",
+   "en": "Kimjang, making the winter’s kimchi together with neighbours in late autumn, is inscribed on UNESCO’s intangible cultural heritage list."
+  },
+  "image": "/food/x/korea-kimjang.webp",
+  "size": [
+   800,
+   505
+  ]
+ },
+ {
+  "id": "china-jiaozi",
+  "country": "china",
+  "name": {
+   "ko": "자오쯔",
+   "ja": "餃子（水餃子）",
+   "en": "Jiaozi"
+  },
+  "tags": [
+   "home",
+   "tradition",
+   "recipes"
+  ],
+  "originalLanguage": "en",
+  "original": "Boiled dumplings of wheat wrappers and meat-and-vegetable filling. Families in northern China make them together for the Lunar New Year.",
+  "translations": {
+   "ko": "밀가루 피에 고기와 채소 소를 넣어 삶은 중국의 만두. 춘절에 가족이 모여 함께 빚는 풍습이 있습니다.",
+   "ja": "小麦粉の皮に肉と野菜のあんを包んでゆでた中国の餃子。春節に家族が集まって一緒に包む習慣があります。",
+   "en": "Boiled dumplings of wheat wrappers and meat-and-vegetable filling. Families in northern China make them together for the Lunar New Year."
+  },
+  "image": "/food/x/china-jiaozi.webp",
+  "size": [
+   800,
+   600
+  ]
+ },
+ {
+  "id": "china-lamian",
+  "country": "china",
+  "name": {
+   "ko": "란저우 우육면",
+   "ja": "蘭州牛肉麺",
+   "en": "Lanzhou beef noodles"
+  },
+  "tags": [
+   "noodles"
+  ],
+  "originalLanguage": "ko",
+  "original": "반죽을 손으로 늘려 뽑은 면을 맑은 소고기 국물에 말아 낸 란저우의 국수. 무, 고수, 고추기름을 올립니다.",
+  "translations": {
+   "ko": "반죽을 손으로 늘려 뽑은 면을 맑은 소고기 국물에 말아 낸 란저우의 국수. 무, 고수, 고추기름을 올립니다.",
+   "ja": "生地を手で引き伸ばした麺を澄んだ牛肉スープに入れた蘭州の麺料理。大根、パクチー、ラー油をのせます。",
+   "en": "Hand-pulled noodles in a clear beef broth from Lanzhou, topped with radish, coriander and chili oil."
+  },
+  "image": "/food/x/china-lamian.webp",
+  "size": [
+   800,
+   878
+  ]
+ },
+ {
+  "id": "taiwan-bubbletea",
+  "country": "taiwan",
+  "name": {
+   "ko": "버블티",
+   "ja": "タピオカミルクティー",
+   "en": "Bubble tea"
+  },
+  "tags": [
+   "coffee",
+   "street"
+  ],
+  "originalLanguage": "ja",
+  "original": "ミルクティーにもちもちのタピオカを入れた台湾の飲み物。1980年代の台湾の茶店から世界へ広がりました。",
+  "translations": {
+   "ko": "밀크티에 쫀득한 타피오카 펄을 넣은 대만의 음료. 1980년대 대만 찻집에서 시작해 전 세계로 퍼졌습니다.",
+   "ja": "ミルクティーにもちもちのタピオカを入れた台湾の飲み物。1980年代の台湾の茶店から世界へ広がりました。",
+   "en": "Milk tea with chewy tapioca pearls, born in Taiwanese tea shops in the 1980s and now found around the world."
+  },
+  "image": "/food/x/taiwan-bubbletea.webp",
+  "size": [
+   800,
+   1067
+  ]
+ },
+ {
+  "id": "taiwan-beefnoodle",
+  "country": "taiwan",
+  "name": {
+   "ko": "대만 우육면",
+   "ja": "台湾牛肉麺",
+   "en": "Taiwanese beef noodle soup"
+  },
+  "tags": [
+   "noodles",
+   "home"
+  ],
+  "originalLanguage": "en",
+  "original": "Thick noodles in a broth of beef braised with soy sauce and spices. Every family and shop in Taiwan has its own version.",
+  "translations": {
+   "ko": "간장과 향신료로 오래 끓인 소고기와 국물에 굵은 면을 넣은 대만의 국수. 집집마다, 가게마다 맛이 다릅니다.",
+   "ja": "醤油と香辛料でじっくり煮込んだ牛肉とスープに太麺を合わせた台湾の麺料理。家庭や店ごとに味が違います。",
+   "en": "Thick noodles in a broth of beef braised with soy sauce and spices. Every family and shop in Taiwan has its own version."
+  },
+  "image": "/food/x/taiwan-beefnoodle.webp",
+  "size": [
+   800,
+   1067
+  ]
+ },
+ {
+  "id": "turkey-baklava",
+  "country": "turkey",
+  "name": {
+   "ko": "바클라바",
+   "ja": "バクラヴァ",
+   "en": "Baklava"
+  },
+  "tags": [
+   "dessert",
+   "tradition"
+  ],
+  "originalLanguage": "ko",
+  "original": "얇은 필로 반죽 사이에 견과류를 넣고 구운 뒤 시럽을 부은 디저트. 튀르키예에서는 피스타치오를 많이 씁니다.",
+  "translations": {
+   "ko": "얇은 필로 반죽 사이에 견과류를 넣고 구운 뒤 시럽을 부은 디저트. 튀르키예에서는 피스타치오를 많이 씁니다.",
+   "ja": "薄いフィロ生地の間にナッツを挟んで焼き、シロップをかけたデザート。トルコではピスタチオがよく使われます。",
+   "en": "Layers of thin filo and nuts, baked and soaked in syrup. In Türkiye pistachios are the classic choice."
+  },
+  "image": "/food/x/turkey-baklava.webp",
+  "size": [
+   800,
+   531
+  ]
+ },
+ {
+  "id": "turkey-simit",
+  "country": "turkey",
+  "name": {
+   "ko": "시미트",
+   "ja": "シミット",
+   "en": "Simit"
+  },
+  "tags": [
+   "bread",
+   "street"
+  ],
+  "originalLanguage": "en",
+  "original": "A ring of bread crusted with sesame seeds, eaten in Türkiye for breakfast or as a snack with a glass of tea.",
+  "translations": {
+   "ko": "깨를 듬뿍 묻혀 구운 고리 모양의 빵. 튀르키예에서는 차 한 잔과 함께 아침이나 간식으로 먹습니다.",
+   "ja": "ごまをたっぷりまぶして焼いたリング形のパン。トルコでは紅茶と一緒に朝食や軽食として食べられます。",
+   "en": "A ring of bread crusted with sesame seeds, eaten in Türkiye for breakfast or as a snack with a glass of tea."
+  },
+  "image": "/food/x/turkey-simit.webp",
+  "size": [
+   800,
+   600
+  ]
+ },
+ {
+  "id": "lebanon-mezze",
+  "country": "lebanon",
+  "name": {
+   "ko": "레바논 메제",
+   "ja": "レバノンのメゼ",
+   "en": "Lebanese mezze"
+  },
+  "tags": [
+   "tradition",
+   "home"
+  ],
+  "originalLanguage": "ja",
+  "original": "フムス、タブーレ、ババガヌーシュなどの小皿を並べ、パンと一緒に分け合うレバノンの食事のスタイルです。",
+  "translations": {
+   "ko": "후무스, 타불레, 바바가누시 같은 작은 요리를 여러 개 차려 놓고 빵과 함께 나눠 먹는 레바논의 식사 방식입니다.",
+   "ja": "フムス、タブーレ、ババガヌーシュなどの小皿を並べ、パンと一緒に分け合うレバノンの食事のスタイルです。",
+   "en": "Small dishes such as hummus, tabbouleh and baba ghanoush, set out together and shared with bread."
+  },
+  "image": "/food/x/lebanon-mezze.webp",
+  "size": [
+   800,
+   592
+  ]
+ },
+ {
+  "id": "morocco-tagine",
+  "country": "morocco",
+  "name": {
+   "ko": "타진",
+   "ja": "タジン",
+   "en": "Tagine"
+  },
+  "tags": [
+   "tradition",
+   "home"
+  ],
+  "originalLanguage": "ko",
+  "original": "원뿔 모양 뚜껑이 있는 질그릇에 고기와 채소, 말린 과일을 천천히 익히는 모로코 요리. 냄비 이름이 곧 요리 이름입니다.",
+  "translations": {
+   "ko": "원뿔 모양 뚜껑이 있는 질그릇에 고기와 채소, 말린 과일을 천천히 익히는 모로코 요리. 냄비 이름이 곧 요리 이름입니다.",
+   "ja": "円錐形のふたの土鍋で肉や野菜、ドライフルーツをじっくり煮込むモロッコ料理。鍋の名前がそのまま料理名です。",
+   "en": "Meat, vegetables and dried fruit cooked slowly in a clay pot with a conical lid. In Morocco the pot gives the dish its name."
+  },
+  "image": "/food/x/morocco-tagine.webp",
+  "size": [
+   800,
+   534
+  ]
+ },
+ {
+  "id": "morocco-tea",
+  "country": "morocco",
+  "name": {
+   "ko": "모로코 민트티",
+   "ja": "モロッコのミントティー",
+   "en": "Moroccan mint tea"
+  },
+  "tags": [
+   "coffee",
+   "tradition"
+  ],
+  "originalLanguage": "en",
+  "original": "Green tea with fresh mint and sugar, poured from a height to raise a foam. Serving it is a sign of welcome.",
+  "translations": {
+   "ko": "녹차에 신선한 민트와 설탕을 넣은 차. 높은 곳에서 따라 거품을 내며, 손님을 맞이하는 환대의 상징입니다.",
+   "ja": "緑茶に生のミントと砂糖を入れたお茶。高い位置から注いで泡立て、客をもてなす象徴とされています。",
+   "en": "Green tea with fresh mint and sugar, poured from a height to raise a foam. Serving it is a sign of welcome."
+  },
+  "image": "/food/x/morocco-tea.webp",
+  "size": [
+   800,
+   533
+  ]
+ },
+ {
+  "id": "ethiopia-injera",
+  "country": "ethiopia",
+  "name": {
+   "ko": "인제라",
+   "ja": "インジェラ",
+   "en": "Injera"
+  },
+  "tags": [
+   "bread",
+   "tradition"
+  ],
+  "originalLanguage": "ja",
+  "original": "テフ粉を発酵させて焼いたスポンジ状のパン。上にいろいろな煮込みをのせ、手でちぎって包んで食べます。",
+  "translations": {
+   "ko": "테프 가루를 발효해 부친 스펀지 같은 빵. 그 위에 여러 가지 스튜를 올리고 손으로 찢어 싸 먹습니다.",
+   "ja": "テフ粉を発酵させて焼いたスポンジ状のパン。上にいろいろな煮込みをのせ、手でちぎって包んで食べます。",
+   "en": "A spongy flatbread of fermented teff. Stews are spooned on top and eaten by tearing off pieces by hand."
+  },
+  "image": "/food/x/ethiopia-injera.webp",
+  "size": [
+   800,
+   1067
+  ]
+ },
+ {
+  "id": "egypt-koshari",
+  "country": "egypt",
+  "name": {
+   "ko": "코샤리",
+   "ja": "コシャリ",
+   "en": "Koshari"
+  },
+  "tags": [
+   "street",
+   "home"
+  ],
+  "originalLanguage": "ko",
+  "original": "밥, 렌틸콩, 마카로니를 섞고 토마토 소스와 튀긴 양파를 올린 이집트의 서민 음식입니다.",
+  "translations": {
+   "ko": "밥, 렌틸콩, 마카로니를 섞고 토마토 소스와 튀긴 양파를 올린 이집트의 서민 음식입니다.",
+   "ja": "ご飯、レンズ豆、マカロニを混ぜ、トマトソースと揚げ玉ねぎをのせたエジプトの庶民の料理です。",
+   "en": "Rice, lentils and macaroni topped with tomato sauce and crispy onions: everyday comfort food in Egypt."
+  },
+  "image": "/food/x/egypt-koshari.webp",
+  "size": [
+   800,
+   554
+  ]
+ },
+ {
+  "id": "italy-pizza",
+  "country": "italy",
+  "name": {
+   "ko": "피자 마르게리타",
+   "ja": "ピッツァ・マルゲリータ",
+   "en": "Pizza Margherita"
+  },
+  "tags": [
+   "bread",
+   "tradition"
+  ],
+  "originalLanguage": "en",
+  "original": "Neapolitan pizza with just tomato, mozzarella and basil. The art of the Neapolitan pizzaiuolo is on UNESCO’s intangible heritage list.",
+  "translations": {
+   "ko": "토마토, 모차렐라, 바질만 올린 나폴리 피자. 나폴리 피자 장인의 기술은 유네스코 인류무형문화유산입니다.",
+   "ja": "トマト、モッツァレラ、バジルだけをのせたナポリのピッツァ。ナポリのピッツァ職人の技はユネスコ無形文化遺産です。",
+   "en": "Neapolitan pizza with just tomato, mozzarella and basil. The art of the Neapolitan pizzaiuolo is on UNESCO’s intangible heritage list."
+  },
+  "image": "/food/x/italy-pizza.webp",
+  "size": [
+   800,
+   600
+  ]
+ },
+ {
+  "id": "italy-espresso",
+  "country": "italy",
+  "name": {
+   "ko": "에스프레소",
+   "ja": "エスプレッソ",
+   "en": "Espresso"
+  },
+  "tags": [
+   "coffee"
+  ],
+  "originalLanguage": "ja",
+  "original": "イタリアのバールでは、濃いエスプレッソをカウンターで立ったままさっと飲むのが日常です。",
+  "translations": {
+   "ko": "이탈리아의 바에서는 진한 에스프레소를 카운터에 서서 짧게 마시고 가는 것이 일상입니다.",
+   "ja": "イタリアのバールでは、濃いエスプレッソをカウンターで立ったままさっと飲むのが日常です。",
+   "en": "In an Italian bar, a short, strong espresso is usually drunk standing at the counter."
+  },
+  "image": "/food/x/italy-espresso.webp",
+  "size": [
+   800,
+   754
+  ]
+ },
+ {
+  "id": "france-croissant",
+  "country": "france",
+  "name": {
+   "ko": "크루아상",
+   "ja": "クロワッサン",
+   "en": "Croissant"
+  },
+  "tags": [
+   "bread",
+   "coffee"
+  ],
+  "originalLanguage": "ko",
+  "original": "버터를 넣어 여러 겹으로 접은 반죽을 구운 빵. 프랑스에서는 커피와 함께 아침으로 즐겨 먹습니다.",
+  "translations": {
+   "ko": "버터를 넣어 여러 겹으로 접은 반죽을 구운 빵. 프랑스에서는 커피와 함께 아침으로 즐겨 먹습니다.",
+   "ja": "バターを折り込んだ生地を焼いた層状のパン。フランスではコーヒーと一緒に朝食で親しまれています。",
+   "en": "Layers of butter folded into dough and baked until flaky, a French breakfast favourite with coffee."
+  },
+  "image": "/food/x/france-croissant.webp",
+  "size": [
+   800,
+   1067
+  ]
+ },
+ {
+  "id": "france-ratatouille",
+  "country": "france",
+  "name": {
+   "ko": "라타투이",
+   "ja": "ラタトゥイユ",
+   "en": "Ratatouille"
+  },
+  "tags": [
+   "home",
+   "recipes"
+  ],
+  "originalLanguage": "en",
+  "original": "Aubergine, courgette, peppers and tomato cooked slowly in olive oil: a vegetable dish from Provence.",
+  "translations": {
+   "ko": "가지, 호박, 피망, 토마토를 올리브유로 천천히 익힌 프로방스 지방의 채소 요리입니다.",
+   "ja": "ナス、ズッキーニ、ピーマン、トマトをオリーブオイルでじっくり煮込んだプロヴァンス地方の野菜料理です。",
+   "en": "Aubergine, courgette, peppers and tomato cooked slowly in olive oil: a vegetable dish from Provence."
+  },
+  "image": "/food/x/france-ratatouille.webp",
+  "size": [
+   800,
+   673
+  ]
+ },
+ {
+  "id": "spain-paella",
+  "country": "spain",
+  "name": {
+   "ko": "파에야",
+   "ja": "パエリア",
+   "en": "Paella"
+  },
+  "tags": [
+   "seafood",
+   "tradition"
+  ],
+  "originalLanguage": "ja",
+  "original": "平たい浅鍋で米と魚介や肉を炊き、サフランで色づけしたバレンシア地方の米料理です。",
+  "translations": {
+   "ko": "넓고 얕은 팬에 쌀과 해산물 또는 고기를 넣고 사프란으로 색을 낸 발렌시아 지방의 쌀 요리입니다.",
+   "ja": "平たい浅鍋で米と魚介や肉を炊き、サフランで色づけしたバレンシア地方の米料理です。",
+   "en": "A Valencian rice dish cooked in a wide, shallow pan with seafood or meat and coloured with saffron."
+  },
+  "image": "/food/x/spain-paella.webp",
+  "size": [
+   800,
+   560
+  ]
+ },
+ {
+  "id": "greece-salad",
+  "country": "greece",
+  "name": {
+   "ko": "그리스 샐러드",
+   "ja": "ギリシャサラダ",
+   "en": "Greek salad"
+  },
+  "tags": [
+   "home"
+  ],
+  "originalLanguage": "ko",
+  "original": "토마토, 오이, 양파, 올리브에 페타 치즈를 크게 올린 호리아티키. 올리브유와 오레가노로 간단히 맛을 냅니다.",
+  "translations": {
+   "ko": "토마토, 오이, 양파, 올리브에 페타 치즈를 크게 올린 호리아티키. 올리브유와 오레가노로 간단히 맛을 냅니다.",
+   "ja": "トマト、キュウリ、玉ねぎ、オリーブに大きなフェタチーズをのせたホリアティキ。オリーブオイルとオレガノで味付けします。",
+   "en": "Horiatiki: tomato, cucumber, onion and olives under a slab of feta, dressed simply with olive oil and oregano."
+  },
+  "image": "/food/x/greece-salad.webp",
+  "size": [
+   800,
+   600
+  ]
+ },
+ {
+  "id": "mexico-mole",
+  "country": "mexico",
+  "name": {
+   "ko": "몰레 포블라노",
+   "ja": "モレ・ポブラノ",
+   "en": "Mole poblano"
+  },
+  "tags": [
+   "tradition"
+  ],
+  "originalLanguage": "ko",
+  "original": "여러 종류의 고추, 향신료, 견과류, 초콜릿을 갈아 만든 진한 소스를 닭고기 등에 곁들이는 멕시코 푸에블라의 요리입니다.",
+  "translations": {
+   "ko": "여러 종류의 고추, 향신료, 견과류, 초콜릿을 갈아 만든 진한 소스를 닭고기 등에 곁들이는 멕시코 푸에블라의 요리입니다.",
+   "ja": "数種類の唐辛子、スパイス、ナッツ、チョコレートをすりつぶした濃厚なソースを、鶏肉などにかけるメキシコ・プエブラの料理です。",
+   "en": "A rich sauce of several chillies, spices, nuts and chocolate, served over chicken: a celebration dish from Puebla, Mexico."
+  },
+  "image": "/food/x/mexico-mole.webp",
+  "size": [
+   800,
+   600
+  ]
+ },
+ {
+  "id": "mexico-elote",
+  "country": "mexico",
+  "name": {
+   "ko": "엘로테",
+   "ja": "エローテ",
+   "en": "Elote"
+  },
+  "tags": [
+   "street"
+  ],
+  "originalLanguage": "en",
+  "original": "Grilled corn spread with mayonnaise, cheese, chilli powder and lime: a Mexican street snack.",
+  "translations": {
+   "ko": "구운 옥수수에 마요네즈, 치즈, 칠리 가루, 라임을 바른 멕시코의 길거리 간식입니다.",
+   "ja": "焼いたトウモロコシにマヨネーズ、チーズ、チリパウダー、ライムを塗ったメキシコの屋台のおやつです。",
+   "en": "Grilled corn spread with mayonnaise, cheese, chilli powder and lime: a Mexican street snack."
+  },
+  "image": "/food/x/mexico-elote.webp",
+  "size": [
+   800,
+   536
+  ]
+ },
+ {
+  "id": "peru-ceviche",
+  "country": "peru",
+  "name": {
+   "ko": "세비체",
+   "ja": "セビーチェ",
+   "en": "Ceviche"
+  },
+  "tags": [
+   "seafood",
+   "tradition"
+  ],
+  "originalLanguage": "ja",
+  "original": "新鮮な魚をライム果汁でマリネし、玉ねぎや唐辛子を合わせたペルーの代表料理。サツマイモやトウモロコシを添えます。",
+  "translations": {
+   "ko": "신선한 생선을 라임즙으로 재우고 양파, 고추를 곁들인 페루의 대표 요리. 고구마와 옥수수를 함께 냅니다.",
+   "ja": "新鮮な魚をライム果汁でマリネし、玉ねぎや唐辛子を合わせたペルーの代表料理。サツマイモやトウモロコシを添えます。",
+   "en": "Fresh fish cured in lime juice with onion and chilli, Peru’s signature dish, served with sweet potato and corn."
+  },
+  "image": "/food/x/peru-ceviche.webp",
+  "size": [
+   800,
+   581
+  ]
+ },
+ {
+  "id": "brazil-feijoada",
+  "country": "brazil",
+  "name": {
+   "ko": "페이조아다",
+   "ja": "フェイジョアーダ",
+   "en": "Feijoada"
+  },
+  "tags": [
+   "home",
+   "tradition"
+  ],
+  "originalLanguage": "ko",
+  "original": "검은콩과 여러 부위의 돼지고기를 오래 끓인 브라질의 스튜. 밥, 케일 볶음, 오렌지와 함께 먹습니다.",
+  "translations": {
+   "ko": "검은콩과 여러 부위의 돼지고기를 오래 끓인 브라질의 스튜. 밥, 케일 볶음, 오렌지와 함께 먹습니다.",
+   "ja": "黒豆とさまざまな部位の豚肉をじっくり煮込んだブラジルのシチュー。ご飯、ケールの炒め物、オレンジと一緒に食べます。",
+   "en": "A slow-cooked stew of black beans and pork from Brazil, served with rice, sautéed collard greens and orange slices."
+  },
+  "image": "/food/x/brazil-feijoada.webp",
+  "size": [
+   800,
+   684
+  ]
+ },
+ {
+  "id": "usa-chowder",
+  "country": "usa",
+  "name": {
+   "ko": "클램 차우더",
+   "ja": "クラムチャウダー",
+   "en": "Clam chowder"
+  },
+  "tags": [
+   "seafood",
+   "home"
+  ],
+  "originalLanguage": "ja",
+  "original": "アサリ、ジャガイモ、玉ねぎをミルクとクリームで煮込んだ、アメリカ・ニューイングランド地方のスープです。",
+  "translations": {
+   "ko": "조개, 감자, 양파를 우유와 크림으로 끓인 미국 뉴잉글랜드 지방의 수프입니다.",
+   "ja": "アサリ、ジャガイモ、玉ねぎをミルクとクリームで煮込んだ、アメリカ・ニューイングランド地方のスープです。",
+   "en": "Clams, potatoes and onion simmered in milk and cream: the chowder of New England."
+  },
+  "image": "/food/x/usa-chowder.webp",
+  "size": [
+   800,
+   640
+  ]
+ },
+ {
+  "id": "argentina-empanadas",
+  "country": "argentina",
+  "name": {
+   "ko": "엠파나다",
+   "ja": "エンパナーダ",
+   "en": "Empanadas"
+  },
+  "tags": [
+   "street",
+   "bread"
+  ],
+  "originalLanguage": "ko",
+  "original": "반죽에 고기나 치즈, 채소 소를 넣어 굽거나 튀긴 아르헨티나의 만두 같은 음식. 지역마다 접는 모양이 다릅니다.",
+  "translations": {
+   "ko": "반죽에 고기나 치즈, 채소 소를 넣어 굽거나 튀긴 아르헨티나의 만두 같은 음식. 지역마다 접는 모양이 다릅니다.",
+   "ja": "生地に肉やチーズ、野菜の具を包んで焼いたり揚げたりしたアルゼンチンの料理。地域ごとに包み方が違います。",
+   "en": "Pastry filled with meat, cheese or vegetables, baked or fried. Each region of Argentina folds them its own way."
+  },
+  "image": "/food/x/argentina-empanadas.webp",
+  "size": [
+   800,
+   532
+  ]
+ },
+ {
+  "id": "georgia-khachapuri",
+  "country": "georgia",
+  "name": {
+   "ko": "하차푸리",
+   "ja": "ハチャプリ",
+   "en": "Khachapuri"
+  },
+  "tags": [
+   "bread",
+   "tradition"
+  ],
+  "originalLanguage": "en",
+  "original": "Georgia’s cheese-filled bread. The Adjarian style is boat-shaped, with an egg and butter in the middle.",
+  "translations": {
+   "ko": "치즈를 가득 채운 조지아의 빵. 아자리아식은 배 모양 빵 가운데에 달걀과 버터를 올립니다.",
+   "ja": "チーズをたっぷり詰めたジョージアのパン。アジャリア風は舟形のパンの中央に卵とバターをのせます。",
+   "en": "Georgia’s cheese-filled bread. The Adjarian style is boat-shaped, with an egg and butter in the middle."
+  },
+  "image": "/food/x/georgia-khachapuri.webp",
+  "size": [
+   800,
+   600
+  ]
+ },
+ {
+  "id": "uk-fishandchips",
+  "country": "uk",
+  "name": {
+   "ko": "피시 앤드 칩스",
+   "ja": "フィッシュ・アンド・チップス",
+   "en": "Fish and chips"
+  },
+  "tags": [
+   "seafood",
+   "street"
+  ],
+  "originalLanguage": "ja",
+  "original": "白身魚のフライと太めのフライドポテトに、塩とモルトビネガーをかけて食べるイギリスの定番料理です。",
+  "translations": {
+   "ko": "흰살생선 튀김과 두툼한 감자튀김에 소금과 맥아 식초를 뿌려 먹는 영국의 대표 음식입니다.",
+   "ja": "白身魚のフライと太めのフライドポテトに、塩とモルトビネガーをかけて食べるイギリスの定番料理です。",
+   "en": "Battered white fish and thick-cut chips with salt and malt vinegar, a British classic."
+  },
+  "image": "/food/x/uk-fishandchips.webp",
+  "size": [
+   800,
+   600
+  ]
+ }
+]

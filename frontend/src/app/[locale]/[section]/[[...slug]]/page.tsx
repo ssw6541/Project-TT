@@ -17,7 +17,6 @@ import { HealthCheck } from '../../status';
 import { messages } from '@/i18n/messages';
 
 const topicBlurb: Record<Locale, string> = { ko: '세계 곳곳의 식탁 이야기를 토픽으로 모아 보세요. TANUKI TABLE', ja: '世界の食卓の話をトピックで集めて楽しもう。TANUKI TABLE', en: 'Stories from tables around the world, gathered by topic. TANUKI TABLE' };
-const photoSize: Record<string, [number, number]> = { china: [960, 475], italy: [960, 960], japan: [879, 659], korea: [800, 600], mexico: [960, 720], taiwan: [960, 636], turkey: [960, 962], usa: [960, 720] };
 // Topic pages are public: the card uses a bundled sample food photo of that topic, or the brand card.
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; section: string; slug?: string[] }> }): Promise<Metadata> {
  const { locale, section, slug } = await params;
@@ -25,8 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  if (Object.hasOwn(ui, locale) && section === 'plus' && !slug?.length) return { title: `${plusTitle(locale as Locale)}`, description: plusDescription(locale as Locale), robots: { index: false, follow: true } };
  if (!Object.hasOwn(ui, locale) || section !== 'topics' || slug?.length !== 1 || !topics.includes(slug[0] as typeof topics[number])) return {};
  const l = locale as Locale; const topic = slug[0]; const label = labels[l][topic];
- const food = feedFoods.find(f => f.tags.includes(topic) && photoSize[f.country] && f.image.startsWith('/food/'));
- const dims = food ? photoSize[food.country] : undefined;
+ const food = feedFoods.find(f => f.tags.includes(topic) && f.size && f.image.startsWith('/food/'));
+ const dims = food?.size;
  const image = food ? { url: `${absoluteUrl(food.image)}`, alt: food.name[l], width: dims?.[0], height: dims?.[1] } : brandCard(label);
  return cardMetadata({ locale: l, title: `${label} · TANUKI TABLE`, description: topicBlurb[l], path: `/${l}/topics/${topic}`, image });
 }

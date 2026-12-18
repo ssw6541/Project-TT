@@ -1,16 +1,51 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/browser';
-import { locales } from '@/i18n/locales';
+import { Language } from './controls';
 import type { Locale } from '@/lib/prototype';
-const copy={ko:{title:'개인 설정',login:'설정을 보려면 로그인하세요.',signin:'로그인',interface:'화면 언어',translation:'번역 언어',auto:'자동 번역 설정',save:'저장',loading:'불러오는 중…',saving:'저장 중…',saved:'설정을 저장했습니다.',failed:'설정을 불러오거나 저장하지 못했습니다.',unsupported:'지원되지 않는 기존 값',soon:'번역 기능은 준비 중입니다. 선택한 설정은 저장되며, 기능이 열리면 적용됩니다.'},ja:{title:'個人設定',login:'設定を見るにはログインしてください。',signin:'ログイン',interface:'表示言語',translation:'翻訳言語',auto:'自動翻訳設定',save:'保存',loading:'読み込み中…',saving:'保存中…',saved:'設定を保存しました。',failed:'設定の読み込みまたは保存に失敗しました。',unsupported:'未対応の既存値',soon:'翻訳機能は準備中です。選択した設定は保存され、機能の公開後に適用されます。'},en:{title:'Personal settings',login:'Sign in to view your settings.',signin:'Sign in',interface:'Interface language',translation:'Translation language',auto:'Automatic translation setting',save:'Save',loading:'Loading…',saving:'Saving…',saved:'Settings saved.',failed:'Could not load or save settings.',unsupported:'Unsupported existing value',soon:'Translation is coming soon. Your choices are saved and will apply once it launches.'}} as const;
-type Preferences={interface_language:string;translation_language:string;auto_translate:boolean};
-export function AccountSettings({locale}:{locale:Locale}) {
- const t=copy[locale], [userId,setUserId]=useState<string|null>(null), [data,setData]=useState<Preferences|null>(null), [loaded,setLoaded]=useState(false), [busy,setBusy]=useState(false), [message,setMessage]=useState('');
- useEffect(()=>{let alive=true; async function load(){try{const client=createClient();const {data:{user},error}=await client.auth.getUser();if(error||!user){if(alive)setLoaded(true);return;}const result=await client.from('account_settings').select('interface_language,translation_language,auto_translate').eq('user_id',user.id).maybeSingle();if(alive){setUserId(user.id);if(result.error||!result.data)setMessage(t.failed);else setData(result.data);setLoaded(true);}}catch{if(alive){setMessage(t.failed);setLoaded(true);}}}void load();return()=>{alive=false};},[t]);
- async function save(){if(!data||!userId)return;setBusy(true);setMessage('');try{const client=createClient();const {data:{user},error}=await client.auth.getUser();if(error||!user||user.id!==userId)throw new Error();const result=await client.from('account_settings').update(data).eq('user_id',user.id).select('user_id');if(result.error||!result.data?.length)throw new Error();setMessage(t.saved);}catch{setMessage(t.failed);}setBusy(false);}
- const options=(value:string)=><>{!locales.some(x=>x.id===value)&&<option value={value}>{t.unsupported}: {value}</option>}{locales.map(x=><option key={x.id} value={x.id}>{x.label}</option>)}</>;
- if(!loaded)return <main className="account-panel" role="status">{t.loading}</main>;
- return <main className="account-panel"><h1>{t.title}</h1>{message&&<p role="status">{message}</p>}{!userId&&!message&&<><p>{t.login}</p><Link className="button dark" href={`/${locale}/login?next=/${locale}/settings`}>{t.signin}</Link></>}{data&&<div className="account-form"><label>{t.interface}<select value={data.interface_language} onChange={e=>setData({...data,interface_language:e.target.value})}>{options(data.interface_language)}</select></label><label>{t.translation}<select value={data.translation_language} onChange={e=>setData({...data,translation_language:e.target.value})}>{options(data.translation_language)}</select></label><label><input type="checkbox" checked={data.auto_translate} onChange={e=>setData({...data,auto_translate:e.target.checked})}/>{t.auto}</label><p className="account-hint">{t.soon}</p><button className="button dark" disabled={busy} onClick={save}>{busy?t.saving:t.save}</button></div>}</main>;
+
+// Compact settings list. It only shows things that work today and links to the screens that already own each task.
+// The stored translation preferences (account_settings) are left untouched: content translation is not live, so the
+// choice is not offered here; it is described on the Plus page as a coming-soon feature.
+const copy = {
+ ko: { title: '설정', loading: '불러오는 중…', language: '화면 언어', languageHint: '선택하면 바로 바뀝니다.', account: '계정', provider: '로그인 방법', profile: '프로필 보기', edit: '프로필 수정', privacy: '개인정보와 문의', privacyLink: '개인정보처리방침', contact: '문의 · 계정 삭제 요청', terms: '이용약관', plus: 'TANUKI TABLE Plus', plusHint: '콘텐츠 번역 등 출시 예정 기능 소개', logout: '로그아웃', working: '처리 중…', fail: '로그아웃하지 못했습니다. 다시 시도해 주세요.', guest: '로그인하면 프로필과 계정 항목이 표시됩니다.', signin: '로그인', more: '서비스 안내' },
+ ja: { title: '設定', loading: '読み込み中…', language: '表示言語', languageHint: '選ぶとすぐに切り替わります。', account: 'アカウント', provider: 'ログイン方法', profile: 'プロフィールを見る', edit: 'プロフィールを編集', privacy: '個人情報とお問い合わせ', privacyLink: 'プライバシーポリシー', contact: 'お問い合わせ・アカウント削除の依頼', terms: '利用規約', plus: 'TANUKI TABLE Plus', plusHint: 'コンテンツ翻訳など近日公開予定の機能紹介', logout: 'ログアウト', working: '処理中…', fail: 'ログアウトできませんでした。もう一度お試しください。', guest: 'ログインすると、プロフィールとアカウントの項目が表示されます。', signin: 'ログイン', more: 'サービス案内' },
+ en: { title: 'Settings', loading: 'Loading…', language: 'Interface language', languageHint: 'Changes right away.', account: 'Account', provider: 'Signed in with', profile: 'View profile', edit: 'Edit profile', privacy: 'Privacy and contact', privacyLink: 'Privacy Policy', contact: 'Contact · request account deletion', terms: 'Terms', plus: 'TANUKI TABLE Plus', plusHint: 'Coming-soon features such as content translation', logout: 'Sign out', working: 'Working…', fail: 'Could not sign out. Please try again.', guest: 'Sign in to see your profile and account items.', signin: 'Sign in', more: 'About the service' },
+} as const;
+const providerName = (p?: string) => p === 'google' ? 'Google' : p === 'twitter' || p === 'x' ? 'X' : p || '—';
+
+export function AccountSettings({ locale }: { locale: Locale }) {
+ const t = copy[locale], router = useRouter();
+ const [state, setState] = useState<{ loaded: boolean; signedIn: boolean; provider?: string }>({ loaded: false, signedIn: false });
+ const [busy, setBusy] = useState(false), [message, setMessage] = useState('');
+ useEffect(() => {
+  let alive = true;
+  createClient().auth.getUser().then(({ data: { user } }) => { if (alive) setState({ loaded: true, signedIn: !!user, provider: user?.app_metadata?.provider }); }).catch(() => { if (alive) setState({ loaded: true, signedIn: false }); });
+  return () => { alive = false; };
+ }, []);
+ async function logout() { setBusy(true); setMessage(''); try { const { error } = await createClient().auth.signOut(); if (error) throw error; router.push(`/${locale}`); router.refresh(); } catch { setMessage(t.fail); setBusy(false); } }
+ if (!state.loaded) return <main className="account-panel settings-list" role="status">{t.loading}</main>;
+ return <main className="account-panel settings-list">
+  <h1>{t.title}</h1>
+  {message && <p role="alert">{message}</p>}
+  <section aria-labelledby="set-lang"><h2 id="set-lang">{t.language}</h2><div className="settings-row"><Language locale={locale}/><span className="settings-hint">{t.languageHint}</span></div></section>
+  <section aria-labelledby="set-account"><h2 id="set-account">{t.account}</h2>
+   {state.signedIn ? <ul>
+    <li className="settings-row"><span>{t.provider}</span><strong>{providerName(state.provider)}</strong></li>
+    <li><Link href={`/${locale}/profile`}>{t.profile}</Link></li>
+    <li><Link href={`/${locale}/profile?edit=1`}>{t.edit}</Link></li>
+   </ul> : <div className="settings-row"><span className="settings-hint">{t.guest}</span><Link className="button dark" href={`/${locale}/login?next=/${locale}/settings`}>{t.signin}</Link></div>}
+  </section>
+  <section aria-labelledby="set-privacy"><h2 id="set-privacy">{t.privacy}</h2><ul>
+   <li><Link href={`/${locale}/contact`}>{t.contact}</Link></li>
+   <li><Link href={`/${locale}/privacy`}>{t.privacyLink}</Link></li>
+   <li><Link href={`/${locale}/terms`}>{t.terms}</Link></li>
+  </ul></section>
+  <section aria-labelledby="set-more"><h2 id="set-more">{t.more}</h2><ul>
+   <li><Link href={`/${locale}/plus`}><span className="settings-stack"><span>{t.plus}</span><span className="settings-hint">{t.plusHint}</span></span></Link></li>
+  </ul></section>
+  {state.signedIn && <button type="button" className="button outline settings-logout" disabled={busy} onClick={logout}>{busy ? t.working : t.logout}</button>}
+ </main>;
 }
