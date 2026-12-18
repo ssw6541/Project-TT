@@ -646,11 +646,11 @@ h1,h2,h3,.ll-title,.page-title h1{font-family:var(--x-font)!important;font-weigh
 .plus-yes{display:inline-flex}.plus-no{color:#a89a83}
 .plus-faq-list{border-top:1px solid #e3dac8}
 .plus-faq{border-bottom:1px solid #e3dac8}
-.plus-faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;gap:12px;list-style:none}
+.plus-faq summary{cursor:pointer;min-height:52px;padding:12px 0;line-height:1.45;display:flex;align-items:center;font-weight:700;gap:12px;list-style:none}
 .plus-faq summary::-webkit-details-marker{display:none}
 .plus-faq summary::after{content:'+';margin-left:auto;font-size:20px;color:#5c6b2f}
 .plus-faq[open] summary::after{content:'−'}
-.plus-faq p{margin:0 0 16px;line-height:1.7;color:#4a4034}
+.plus-faq p{margin:2px 0 18px;line-height:1.7;color:#4a4034}
 @media(max-width:900px){.plus-benefits{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.plus-plans{grid-template-columns:1fr;gap:26px}.plus-card{padding:24px 20px}.plus-sub{min-height:0}.plus-benefits{grid-template-columns:1fr}.plus-table{font-size:14px}.plus-table th,.plus-table td{padding:11px 10px}.plus-lead{font-size:16px}}
 
