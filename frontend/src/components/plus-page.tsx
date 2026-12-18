@@ -1,123 +1,98 @@
 import Link from 'next/link';
+import { Icon } from './app-shell';
 import type { Locale } from '@/lib/prototype';
 
-// TANUKI TABLE Plus: a presentation-only introduction of a possible subscription. Nothing here can be bought, nothing is
-// stored, the shown price is a planned launch price (fixed per language), no usage limit is decided, and every free feature stays free. The page is static text.
-type Feature = { name: string; desc: string };
+// TANUKI TABLE Plus membership page. Presentation of the plans only: the subscribe button is disabled, nothing links
+// to a payment flow, nothing is collected or stored, and free features stay free. Development status belongs in docs.
 type Copy = {
- title: string; lead: string; notice: string; badge: string; soon: string; now: string; planned: string;
- freeName: string; freeDesc: string; freeItems: string[]; plusName: string; plusDesc: string; plusItems: string[]; price: string; priceNote: string; cta: string; ctaNote: string; startFree: string;
- compareH: string; feature: string; free: string; plus: string; rows: [string, string, string][];
- benefitsH: string; benefits: Feature[]; roadmapH: string; roadmap: string;
- faqH: string; faq: [string, string][]; tableCaption: string;
+ title: string; tagline: string; lead: string;
+ freeName: string; freeDesc: string; freePrice: string; freeItems: string[]; freeCta: string;
+ plusName: string; plusDesc: string; plusPrice: string; plusItems: string[]; popular: string; cta: string; ctaNote: string;
+ compareH: string; feature: string; rows: [string, boolean][]; included: string; notIncluded: string;
+ benefitsH: string; benefits: [string, string, string][];
+ faqH: string; faq: [string, string][];
 };
-
+const plusItems = { ko: ['Free의 모든 혜택', '광고 제거', 'X 미식 콘텐츠 통합 탐색', '고급 콘텐츠 번역', '확장형 컬렉션 관리', '개인화 미식 추천'], ja: ['Freeのすべての特典', '広告の非表示', 'Xのグルメ投稿の統合検索', '高度なコンテンツ翻訳', '拡張コレクション管理', 'パーソナライズおすすめ'], en: ['Everything in Free', 'Ad-free', 'Unified food discovery on X', 'Advanced content translation', 'Extended collections', 'Personalized recommendations'] };
 const ko: Copy = {
- title: 'TANUKI TABLE Plus', lead: '지금의 TANUKI TABLE을 더 깊이 즐기기 위한 월정액 서비스 구상을 소개합니다.',
- notice: '소개용 화면입니다. 현재 Plus는 판매하지 않으며, 결제와 구독은 불가능합니다. 지금 있는 기능은 모두 계속 무료입니다.',
- badge: '출시 예정', soon: '출시 예정', now: '제공 중', planned: '출시 예정',
- freeName: '무료 회원', freeDesc: '지금 바로 이용할 수 있는 기본 서비스', freeItems: ['X 게시물 큐레이션 작성·수정·삭제', '큐레이션 공개/비공개 선택과 공유', '프로필과 공개 프로필', '한국어·일본어·영어 화면', '공개 큐레이션 열람'],
- plusName: 'Plus 회원', plusDesc: '사업화 단계에서 제공할 예정인 확장 기능', plusItems: ['광고 제거', 'X 미식 콘텐츠 통합 탐색', '고급 콘텐츠 번역', '확장형 컬렉션 관리', '개인화 추천'],
- price: '₩4,900 / 월', priceNote: '출시 예정 요금입니다. 지금은 결제할 수 없고, 이용 한도는 정해지지 않았습니다.', cta: '구독하기', ctaNote: '출시 예정 · 현재는 구독할 수 없습니다', startFree: '무료로 둘러보기',
- compareH: '회원 등급별 기능 비교', tableCaption: '무료 회원과 Plus 회원의 기능 비교', feature: '기능', free: '무료 회원', plus: 'Plus 회원 (예정)',
- rows: [['큐레이션 작성·공개·공유', '제공 중', '계속 제공'], ['프로필·공개 프로필', '제공 중', '계속 제공'], ['3개 언어 화면', '제공 중', '계속 제공'], ['광고 제거', '해당 없음(현재 광고 없음)', '출시 예정'], ['X 미식 콘텐츠 통합 탐색', '—', '출시 예정'], ['고급 콘텐츠 번역', '—', '출시 예정'], ['확장형 컬렉션 관리', '—', '출시 예정'], ['개인화 추천', '—', '출시 예정']],
- benefitsH: 'Plus 혜택 후보', benefits: [
-  { name: '광고 제거', desc: '앞으로 광고를 도입하게 되면 Plus 회원에게는 광고를 보여 주지 않는 방식을 구상합니다. 지금은 광고가 없습니다.' },
-  { name: 'X 미식 콘텐츠 통합 탐색', desc: 'X의 미식 이야기를 한곳에서 찾아보는 기능입니다. X API 이용 계약이 필요해 아직 연결하지 않았습니다.' },
-  { name: '고급 콘텐츠 번역', desc: '회원 콘텐츠를 다른 언어로 읽는 기능입니다. 현재는 화면 문구만 3개 언어이고, 콘텐츠 자동 번역은 없습니다.' },
-  { name: '확장형 미식 컬렉션 관리', desc: '저장한 큐레이션을 주제별로 나누고 정리하는 기능입니다.' },
-  { name: '개인화 미식 정보 추천', desc: '관심 토픽에 맞는 큐레이션을 추천하는 기능입니다.' }],
- roadmapH: '사업화 단계에서 필요한 것', roadmap: '본격적인 사업화에는 독립 도메인, X API 계약, 번역 API, 광고 서비스, 월정액 결제 시스템이 필요합니다. 이 과제에서는 어느 것도 도입하지 않았습니다.',
- faqH: '자주 묻는 질문', faq: [['지금 구독할 수 있나요?', '아니요. Plus는 아직 출시되지 않았고 결제 기능이 없습니다.'], ['무료 기능이 유료로 바뀌나요?', '아니요. 지금 제공 중인 기능은 계속 무료입니다. Plus는 새로운 확장 기능을 위한 구상입니다.'], ['가격은 얼마인가요?', '출시 예정 요금은 월 4,900원입니다. 언어별로 고정된 표시 가격이며 환율에 따라 바뀌지 않습니다. 지금은 결제할 수 없습니다.'], ['결제 정보나 개인정보를 더 수집하나요?', '이 화면에서는 아무것도 수집하지 않습니다.'], ['언제 출시되나요?', '출시 일정은 없습니다. 정해지면 이 페이지에 알리겠습니다.']],
-};
-const en: Copy = {
- title: 'TANUKI TABLE Plus', lead: 'A preview of a possible monthly subscription for enjoying TANUKI TABLE in more depth.',
- notice: 'This is an introduction only. Plus is not on sale, and subscribing or paying is not possible. Every feature that exists today stays free.',
- badge: 'Coming soon', soon: 'Coming soon', now: 'Available', planned: 'Coming soon',
- freeName: 'Free member', freeDesc: 'The basic service you can use right now', freeItems: ['Create, edit and delete X post curations', 'Public or private curations and sharing', 'Profile and public profile', 'Korean, Japanese and English screens', 'Browse public curations'],
- plusName: 'Plus member', plusDesc: 'Extended features planned for a commercial stage', plusItems: ['Ad-free', 'Unified discovery of food posts on X', 'Advanced content translation', 'Extended collection management', 'Personalized recommendations'],
- price: '$4.00 / month', priceNote: 'Planned launch price. You cannot pay now, and usage limits have not been decided.', cta: 'Subscribe', ctaNote: 'Coming soon · you cannot subscribe yet', startFree: 'Browse for free',
- compareH: 'Compare member tiers', tableCaption: 'Features of Free and Plus members', feature: 'Feature', free: 'Free member', plus: 'Plus member (planned)',
- rows: [['Create, publish and share curations', 'Available', 'Still included'], ['Profile and public profile', 'Available', 'Still included'], ['Three-language screens', 'Available', 'Still included'], ['Ad-free', 'N/A (no ads today)', 'Coming soon'], ['Unified discovery of food posts on X', '—', 'Coming soon'], ['Advanced content translation', '—', 'Coming soon'], ['Extended collection management', '—', 'Coming soon'], ['Personalized recommendations', '—', 'Coming soon']],
- benefitsH: 'Possible Plus benefits', benefits: [
-  { name: 'Ad-free', desc: 'If ads are ever introduced, the idea is not to show them to Plus members. There are no ads today.' },
-  { name: 'Unified discovery of food posts on X', desc: 'Find food stories from X in one place. It needs an X API agreement, so it is not connected yet.' },
-  { name: 'Advanced content translation', desc: 'Read member content in another language. Today only the screen text is in three languages; content is not translated automatically.' },
-  { name: 'Extended food collection management', desc: 'Organize saved curations by theme.' },
-  { name: 'Personalized food recommendations', desc: 'Recommend curations that match the topics you care about.' }],
- roadmapH: 'What a commercial stage would need', roadmap: 'A real launch would need an independent domain, an X API agreement, a translation API, an ad service and a monthly payment system. None of them has been introduced in this project.',
- faqH: 'FAQ', faq: [['Can I subscribe now?', 'No. Plus has not launched and there is no payment feature.'], ['Will free features become paid?', 'No. Features available today stay free. Plus is an idea for new, extended features.'], ['How much will it cost?', 'The planned launch price is $4.00 a month. Prices are fixed per language and do not follow exchange rates. You cannot pay now.'], ['Do you collect payment or personal information here?', 'This page collects nothing.'], ['When will it launch?', 'There is no launch date. We will announce it on this page if one is set.']],
+ title: 'TANUKI TABLE Plus', tagline: 'PLUS MEMBERSHIP', lead: '세계의 식탁을 더 깊고 편안하게. 미식 이야기에 집중하고, 언어를 넘어 연결되는 Plus 멤버십.',
+ freeName: 'Free', freeDesc: '세계의 식탁을 시작하는 기본 요금제', freePrice: '₩0', freeItems: ['X 게시물 큐레이션 작성·공유', '공개/비공개 큐레이션 관리', '프로필과 공개 프로필', '한국어·일본어·영어 화면'], freeCta: '무료로 시작하기',
+ plusName: 'Plus', plusDesc: '미식 이야기를 더 깊이 즐기는 멤버십', plusPrice: '₩4,900', plusItems: plusItems.ko, popular: '추천', cta: '구독하기', ctaNote: '현재 구독할 수 없습니다.',
+ compareH: '멤버십 혜택 비교', feature: '혜택', included: '포함', notIncluded: '미포함',
+ rows: [['큐레이션 작성·공유', true], ['공개/비공개 관리', true], ['프로필과 공개 프로필', true], ['3개 언어 화면', true], ['광고 제거', false], ['X 미식 콘텐츠 통합 탐색', false], ['고급 콘텐츠 번역', false], ['확장형 컬렉션 관리', false], ['개인화 미식 추천', false]],
+ benefitsH: 'Plus 멤버십 혜택', benefits: [['focus', '미식에만 집중하는 경험', '광고 없이 미식 이야기와 큐레이션에만 집중할 수 있습니다.'], ['globe', '세계를 연결하는 미식 이야기', 'X에 흩어진 세계의 미식 콘텐츠를 한곳에서 탐색합니다.'], ['translate', '언어의 경계를 넘어', '다른 언어로 쓰인 미식 이야기도 자연스러운 번역으로 읽습니다.'], ['collection', '나만의 미식 아카이브', '저장한 큐레이션을 주제별 컬렉션으로 정리합니다.'], ['compass', '취향을 따라가는 새로운 발견', '관심 토픽에 맞춘 미식 이야기를 추천받습니다.']],
+ faqH: '자주 묻는 질문', faq: [['Free와 Plus의 차이는 무엇인가요?', 'Free는 큐레이션 작성·공유와 프로필 등 기본 기능을 제공합니다. Plus는 Free의 모든 혜택에 광고 제거, X 미식 콘텐츠 통합 탐색, 고급 콘텐츠 번역, 확장형 컬렉션 관리, 개인화 미식 추천을 더한 멤버십입니다.'], ['Plus의 월 이용료는 얼마인가요?', '월 4,900원입니다.'], ['무료 기능은 계속 이용할 수 있나요?', '네. Free 요금제의 기능은 계속 무료로 이용할 수 있습니다.'], ['지금 Plus를 구독할 수 있나요?', '현재는 구독할 수 없습니다.']],
 };
 const ja: Copy = {
- title: 'TANUKI TABLE Plus', lead: 'TANUKI TABLEをより深く楽しむための、月額サービスの構想をご紹介します。',
- notice: '紹介用の画面です。Plusは現在販売しておらず、お支払いや登録はできません。今ある機能はすべて引き続き無料です。',
- badge: '近日公開予定', soon: '近日公開予定', now: '提供中', planned: '近日公開予定',
- freeName: '無料会員', freeDesc: '今すぐ使える基本サービス', freeItems: ['Xの投稿キュレーションの作成・編集・削除', 'キュレーションの公開／非公開と共有', 'プロフィールと公開プロフィール', '日本語・韓国語・英語の画面', '公開キュレーションの閲覧'],
- plusName: 'Plus会員', plusDesc: '事業化の段階で提供を予定している拡張機能', plusItems: ['広告の非表示', 'Xのグルメ投稿の統合検索', '高度なコンテンツ翻訳', '拡張コレクション管理', 'パーソナライズおすすめ'],
- price: '¥500 / 月', priceNote: '公開予定の料金です。現在はお支払いできず、利用上限は決まっていません。', cta: '登録する', ctaNote: '近日公開予定 · 現在は登録できません', startFree: '無料で見てみる',
- compareH: '会員ランクごとの機能比較', tableCaption: '無料会員とPlus会員の機能比較', feature: '機能', free: '無料会員', plus: 'Plus会員（予定）',
- rows: [['キュレーションの作成・公開・共有', '提供中', '引き続き提供'], ['プロフィール・公開プロフィール', '提供中', '引き続き提供'], ['3言語の画面', '提供中', '引き続き提供'], ['広告の非表示', '対象外（現在広告なし）', '近日公開予定'], ['Xのグルメ投稿の統合検索', '—', '近日公開予定'], ['高度なコンテンツ翻訳', '—', '近日公開予定'], ['拡張コレクション管理', '—', '近日公開予定'], ['パーソナライズおすすめ', '—', '近日公開予定']],
- benefitsH: 'Plusの特典候補', benefits: [
-  { name: '広告の非表示', desc: '今後広告を導入する場合、Plus会員には表示しない形を考えています。現在、広告はありません。' },
-  { name: 'Xのグルメ投稿の統合検索', desc: 'Xのグルメの話題を1か所で探せる機能です。X APIの契約が必要なため、まだ接続していません。' },
-  { name: '高度なコンテンツ翻訳', desc: '会員のコンテンツを別の言語で読める機能です。現在は画面の文言だけが3言語で、コンテンツの自動翻訳はありません。' },
-  { name: '拡張グルメコレクション管理', desc: '保存したキュレーションをテーマ別に整理する機能です。' },
-  { name: 'パーソナライズおすすめ', desc: '関心のあるトピックに合うキュレーションをおすすめする機能です。' }],
- roadmapH: '事業化の段階で必要なもの', roadmap: '本格的な事業化には、独自ドメイン、X APIの契約、翻訳API、広告サービス、月額決済システムが必要です。この課題では、どれも導入していません。',
- faqH: 'よくある質問', faq: [['今すぐ登録できますか？', 'いいえ。Plusはまだ公開しておらず、決済機能もありません。'], ['無料機能が有料になりますか？', 'いいえ。今ある機能は引き続き無料です。Plusは新しい拡張機能の構想です。'], ['料金はいくらですか？', '公開予定の料金は月額500円です。言語ごとの固定表示価格で、為替レートでは変わりません。現在はお支払いできません。'], ['決済情報や個人情報を追加で集めますか？', 'この画面では何も収集しません。'], ['いつ公開されますか？', '公開日は未定です。決まればこのページでお知らせします。']],
+ title: 'TANUKI TABLE Plus', tagline: 'PLUS MEMBERSHIP', lead: '世界の食卓を、もっと深く心地よく。グルメの話に集中し、言葉を越えてつながるPlusメンバーシップ。',
+ freeName: 'Free', freeDesc: '世界の食卓をはじめる基本プラン', freePrice: '¥0', freeItems: ['Xの投稿のキュレーション作成・共有', '公開／非公開キュレーションの管理', 'プロフィールと公開プロフィール', '日本語・韓国語・英語の画面'], freeCta: '無料ではじめる',
+ plusName: 'Plus', plusDesc: 'グルメの話をもっと深く楽しむメンバーシップ', plusPrice: '¥500', plusItems: plusItems.ja, popular: 'おすすめ', cta: '登録する', ctaNote: '現在はご登録いただけません。',
+ compareH: 'メンバーシップ特典の比較', feature: '特典', included: '含まれる', notIncluded: '含まれない',
+ rows: [['キュレーションの作成・共有', true], ['公開／非公開の管理', true], ['プロフィールと公開プロフィール', true], ['3言語の画面', true], ['広告の非表示', false], ['Xのグルメ投稿の統合検索', false], ['高度なコンテンツ翻訳', false], ['拡張コレクション管理', false], ['パーソナライズおすすめ', false]],
+ benefitsH: 'Plusメンバーシップの特典', benefits: [['focus', 'グルメに集中できる体験', '広告なしで、グルメの話とキュレーションに集中できます。'], ['globe', '世界をつなぐグルメの話', 'Xに散らばる世界のグルメ投稿を1か所で探せます。'], ['translate', '言葉の壁を越えて', 'ほかの言語で書かれたグルメの話も、自然な翻訳で読めます。'], ['collection', '自分だけのグルメアーカイブ', '保存したキュレーションをテーマ別のコレクションに整理できます。'], ['compass', '好みに寄り添う新しい発見', '関心のあるトピックに合わせたグルメの話をおすすめします。']],
+ faqH: 'よくある質問', faq: [['FreeとPlusの違いは何ですか？', 'Freeはキュレーションの作成・共有やプロフィールなどの基本機能をご利用いただけます。PlusはFreeのすべての特典に、広告の非表示、Xのグルメ投稿の統合検索、高度なコンテンツ翻訳、拡張コレクション管理、パーソナライズおすすめを加えたメンバーシップです。'], ['Plusの月額料金はいくらですか？', '月額500円です。'], ['無料の機能は引き続き使えますか？', 'はい。Freeプランの機能は引き続き無料でご利用いただけます。'], ['今すぐPlusに登録できますか？', '現在はご登録いただけません。']],
 };
-const copy: Record<Locale, Copy> = { ko, en, ja };
-const plusLabel: Record<Locale, string> = { ko: 'TANUKI TABLE Plus', ja: 'TANUKI TABLE Plus', en: 'TANUKI TABLE Plus' };
-export const plusNavLabel = (locale: Locale) => plusLabel[locale];
+const en: Copy = {
+ title: 'TANUKI TABLE Plus', tagline: 'PLUS MEMBERSHIP', lead: 'The world’s tables, deeper and more comfortable. Focus on food stories and connect beyond language with Plus.',
+ freeName: 'Free', freeDesc: 'The essential plan to start at the world’s table', freePrice: '$0', freeItems: ['Create and share X post curations', 'Manage public and private curations', 'Profile and public profile', 'Korean, Japanese and English screens'], freeCta: 'Start for free',
+ plusName: 'Plus', plusDesc: 'A membership for enjoying food stories more deeply', plusPrice: '$4.00', plusItems: plusItems.en, popular: 'Recommended', cta: 'Subscribe', ctaNote: 'Subscriptions are not available at this time.',
+ compareH: 'Compare membership benefits', feature: 'Benefit', included: 'Included', notIncluded: 'Not included',
+ rows: [['Create and share curations', true], ['Public and private curations', true], ['Profile and public profile', true], ['Three-language screens', true], ['Ad-free', false], ['Unified food discovery on X', false], ['Advanced content translation', false], ['Extended collections', false], ['Personalized recommendations', false]],
+ benefitsH: 'Plus membership benefits', benefits: [['focus', 'Focus on the food', 'Enjoy food stories and curations without ads.'], ['globe', 'Food stories that connect the world', 'Discover food posts from across X in one place.'], ['translate', 'Beyond language', 'Read food stories written in other languages through natural translation.'], ['collection', 'Your own food archive', 'Organize saved curations into themed collections.'], ['compass', 'Discoveries that follow your taste', 'Get food stories recommended for the topics you love.']],
+ faqH: 'FAQ', faq: [['What is the difference between Free and Plus?', 'Free gives you the essentials, such as creating and sharing curations and your profile. Plus includes everything in Free, plus ad-free browsing, unified food discovery on X, advanced content translation, extended collections and personalized recommendations.'], ['How much is Plus per month?', '$4.00 a month.'], ['Can I keep using the free features?', 'Yes. Everything in the Free plan stays free.'], ['Can I subscribe to Plus now?', 'Subscriptions are not available at this time.']],
+};
+const copy: Record<Locale, Copy> = { ko, ja, en };
+const per: Record<Locale, string> = { ko: '/ 월', ja: '/ 月', en: '/ month' };
 export const plusTitle = (locale: Locale) => copy[locale].title;
 export const plusDescription = (locale: Locale) => copy[locale].lead;
 
 export function PlusView({ locale }: { locale: Locale }) {
  const c = copy[locale];
- return <main className="account-panel plus-page">
-  <p className="plus-badge">{c.badge}</p>
-  <h1>{c.title}</h1>
-  <p className="policy-lead">{c.lead}</p>
-  <p className="policy-notice" role="note">{c.notice}</p>
+ return <main className="plus-page">
+  <header className="plus-hero">
+   <p className="plus-tagline">{c.tagline}</p>
+   <h1>{c.title}</h1>
+   <p className="plus-lead">{c.lead}</p>
+  </header>
 
   <div className="plus-plans">
    <section className="plus-card" aria-labelledby="plan-free">
-    <h2 id="plan-free">{c.freeName}</h2><p className="plus-sub">{c.freeDesc}</p>
-    <p className="plus-price">{c.now}</p>
-    <ul>{c.freeItems.map(x => <li key={x}>{x}</li>)}</ul>
-    <Link className="button outline plus-btn" href={`/${locale}/explore`}>{c.startFree}</Link>
+    <h2 id="plan-free">{c.freeName}</h2>
+    <p className="plus-sub">{c.freeDesc}</p>
+    <p className="plus-price"><strong>{c.freePrice}</strong> <span>{per[locale]}</span></p>
+    <Link className="button outline plus-btn" href={`/${locale}/explore`}>{c.freeCta}</Link>
+    <ul className="plus-checks">{c.freeItems.map(x => <li key={x}><Icon name="check"/>{x}</li>)}</ul>
    </section>
    <section className="plus-card plus-card-featured" aria-labelledby="plan-plus">
-    <h2 id="plan-plus">{c.plusName} <span className="plus-soon">{c.soon}</span></h2><p className="plus-sub">{c.plusDesc}</p>
-    <p className="plus-price">{c.price}</p><p className="plus-pricenote">{c.priceNote}</p>
-    <ul>{c.plusItems.map(x => <li key={x}>{x}</li>)}</ul>
-    <button type="button" className="button dark plus-btn" disabled aria-describedby="plus-cta-note">{c.cta} · {c.soon}</button>
-    <p id="plus-cta-note" className="plus-pricenote">{c.ctaNote}</p>
+    <p className="plus-popular">{c.popular}</p>
+    <h2 id="plan-plus">{c.plusName}</h2>
+    <p className="plus-sub">{c.plusDesc}</p>
+    <p className="plus-price"><strong>{c.plusPrice}</strong> <span>{per[locale]}</span></p>
+    <button type="button" className="button plus-btn plus-cta" disabled aria-describedby="plus-cta-note">{c.cta}</button>
+    <p id="plus-cta-note" className="plus-cta-note">{c.ctaNote}</p>
+    <ul className="plus-checks">{c.plusItems.map(x => <li key={x}><Icon name="check"/>{x}</li>)}</ul>
    </section>
   </div>
 
-  <section className="policy-block" aria-labelledby="plus-compare">
+  <section className="plus-section" aria-labelledby="plus-benefits">
+   <h2 id="plus-benefits">{c.benefitsH}</h2>
+   <ul className="plus-benefits">{c.benefits.map(([icon, h, d]) => <li key={h}><span className="plus-benefit-icon" aria-hidden="true"><Icon name={icon}/></span><h3>{h}</h3><p>{d}</p></li>)}</ul>
+  </section>
+
+  <section className="plus-section" aria-labelledby="plus-compare">
    <h2 id="plus-compare">{c.compareH}</h2>
-   <div className="plus-table-wrap" tabIndex={0} role="region" aria-labelledby="plus-compare">
-    <table className="plus-table"><caption className="visually-hidden">{c.tableCaption}</caption>
-     <thead><tr><th scope="col">{c.feature}</th><th scope="col">{c.free}</th><th scope="col">{c.plus}</th></tr></thead>
-     <tbody>{c.rows.map(([f, a, b]) => <tr key={f}><th scope="row">{f}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+   <div className="plus-table-wrap">
+    <table className="plus-table"><caption className="visually-hidden">{c.compareH}</caption>
+     <thead><tr><th scope="col">{c.feature}</th><th scope="col">{c.freeName}</th><th scope="col">{c.plusName}</th></tr></thead>
+     <tbody>{c.rows.map(([f, free]) => <tr key={f}><th scope="row">{f}</th>
+      <td>{free ? <span className="plus-yes" role="img" aria-label={c.included}><Icon name="check"/></span> : <span className="plus-no" role="img" aria-label={c.notIncluded}>—</span>}</td>
+      <td><span className="plus-yes" role="img" aria-label={c.included}><Icon name="check"/></span></td></tr>)}</tbody>
     </table>
    </div>
   </section>
 
-  <section className="policy-block" aria-labelledby="plus-benefits">
-   <h2 id="plus-benefits">{c.benefitsH}</h2>
-   <ul className="plus-benefits">{c.benefits.map(b => <li key={b.name}><strong>{b.name}</strong> <span className="plus-soon">{c.planned}</span><p>{b.desc}</p></li>)}</ul>
-  </section>
-
-  <section className="policy-block" aria-labelledby="plus-roadmap">
-   <h2 id="plus-roadmap">{c.roadmapH}</h2><p>{c.roadmap}</p>
-  </section>
-
-  <section className="policy-block" aria-labelledby="plus-faq">
+  <section className="plus-section" aria-labelledby="plus-faq">
    <h2 id="plus-faq">{c.faqH}</h2>
-   {c.faq.map(([q, a]) => <details key={q} className="plus-faq"><summary>{q}</summary><p>{a}</p></details>)}
+   <div className="plus-faq-list">{c.faq.map(([q, a]) => <details key={q} className="plus-faq"><summary>{q}</summary><p>{a}</p></details>)}</div>
   </section>
  </main>;
 }

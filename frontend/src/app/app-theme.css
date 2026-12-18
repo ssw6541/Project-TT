@@ -603,33 +603,56 @@ h1,h2,h3,.ll-title,.page-title h1{font-family:var(--x-font)!important;font-weigh
 @media(min-width:901px){.ad-slot{min-height:120px}}
 @media(max-width:700px){.curation-actions{gap:10px}.ll-footer .credits a{display:inline-block;padding:8px 0}.policy-page h1{font-size:24px}}
 
-/* ---- TANUKI TABLE Plus (presentation-only subscription UI) ---- */
-.plus-page{max-width:980px}
-.plus-badge,.plus-soon{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:#3d4a1c;background:#e6edc4;border-radius:999px;padding:3px 10px;margin:0 0 8px;vertical-align:middle}
-.plus-soon{margin:0 0 0 6px}
-.plus-plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 32px}
-.plus-card{border:1px solid #c9bda9;border-radius:16px;padding:20px;background:#fffdf8}
-.plus-card-featured{border-color:#5c6b2f;border-width:2px}
-.plus-card h2{font-size:20px;margin:0 0 4px}
-.plus-sub{margin:0 0 12px;color:#5f5547}
-.plus-price{font-size:22px;font-weight:800;margin:0 0 4px}
-.plus-pricenote{font-size:13px;color:#5f5547;margin:4px 0 12px}
-.plus-card ul{margin:0 0 16px;padding-left:22px;list-style:disc}
-.plus-card li{margin:0 0 6px}
-.plus-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;width:100%;text-align:center;text-decoration:none}
-.button.plus-btn:disabled{opacity:1;background:#e9e2d3;color:#3b3226;border:1px dashed #8a7d68;cursor:not-allowed}
-.plus-table-wrap{overflow-x:auto;border:1px solid #c9bda9;border-radius:12px}
-.plus-table{width:100%;border-collapse:collapse;min-width:520px;font-size:15px}
-.plus-table th,.plus-table td{padding:12px 14px;text-align:left;border-bottom:1px solid #e3dac8;vertical-align:top}
-.plus-table thead th{background:#f3ecde}
+/* ---- TANUKI TABLE Plus membership page ---- */
+.plus-page{max-width:1040px;margin:0 auto;padding:8px 4px 40px}
+.plus-hero{text-align:center;max-width:680px;margin:12px auto 32px}
+.plus-tagline{font-size:12px;font-weight:800;letter-spacing:.16em;color:#5c6b2f;margin:0 0 8px}
+.plus-hero h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:0 0 14px}
+.plus-lead{font-size:17px;line-height:1.7;color:#4a4034;margin:0}
+.plus-plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px;margin:0 auto 48px;align-items:stretch}
+.plus-card{position:relative;display:flex;flex-direction:column;border:1px solid #d9ccb6;border-radius:20px;padding:28px 26px;background:#fffdf8;box-shadow:0 1px 2px #2b21180d}
+.plus-card-featured{border:2px solid #5c6b2f;background:linear-gradient(180deg,#f6f8ec 0%,#fffdf8 42%);box-shadow:0 18px 40px -22px #3d4a1c66}
+.plus-popular{position:absolute;top:-13px;left:26px;margin:0;background:#5c6b2f;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:999px}
+.plus-card h2{font-size:22px;margin:0 0 4px}
+.plus-sub{margin:0 0 18px;color:#5f5547;font-size:14px;line-height:1.55;min-height:2.6em}
+.plus-price{margin:0 0 18px;display:flex;align-items:baseline;gap:6px}
+.plus-price strong{font-size:40px;line-height:1;letter-spacing:-.02em}
+.plus-price span{font-size:15px;color:#5f5547}
+.plus-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;width:100%;text-decoration:none;font-weight:800}
+.button.plus-cta{background:#5c6b2f;color:#fff;border:0}
+.button.plus-cta:disabled{opacity:.55;cursor:not-allowed}
+.plus-cta-note{margin:8px 0 0;font-size:13px;color:#5f5547;text-align:center}
+.plus-checks{list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:1px solid #e3dac8;display:grid;gap:10px}
+.plus-checks li{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.plus-checks .xs-icon,.plus-yes .xs-icon{width:18px;height:18px;flex:none;color:#5c6b2f;margin-top:2px}
+.plus-checks .xs-icon path,.plus-yes .xs-icon path{stroke-width:2.6}
+.plus-section{max-width:860px;margin:0 auto 44px}
+.plus-section>h2{font-size:24px;text-align:center;margin:0 0 20px}
+.plus-benefits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plus-benefits li{border:1px solid #e3dac8;border-radius:16px;padding:20px;background:#fffdf8}
+.plus-benefit-icon{display:inline-flex;width:42px;height:42px;border-radius:12px;align-items:center;justify-content:center;background:#e6edc4;color:#3d4a1c;margin-bottom:12px}
+.plus-benefit-icon .xs-icon{width:22px;height:22px}
+.plus-benefits h3{font-size:16px;margin:0 0 6px}
+.plus-benefits p{margin:0;font-size:14px;line-height:1.6;color:#4a4034}
+.plus-table-wrap{border:1px solid #d9ccb6;border-radius:16px;overflow:hidden;background:#fffdf8}
+.plus-table{width:100%;border-collapse:collapse;font-size:15px}
+.plus-table th,.plus-table td{padding:13px 16px;text-align:left;border-bottom:1px solid #eee5d4}
+.plus-table td{text-align:center;width:22%}
+.plus-table thead th{background:#f3ecde;font-size:14px}
+.plus-table thead th:nth-child(n+2){text-align:center}
+.plus-table thead th:last-child{background:#e6edc4;color:#3d4a1c}
+.plus-table tbody td:last-child{background:#f8faef}
 .plus-table tbody tr:last-child th,.plus-table tbody tr:last-child td{border-bottom:0}
-.plus-benefits{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.plus-benefits li{border:1px solid #e3dac8;border-radius:12px;padding:14px 16px;background:#fffdf8}
-.plus-benefits p{margin:6px 0 0}
+.plus-yes{display:inline-flex}.plus-no{color:#a89a83}
+.plus-faq-list{border-top:1px solid #e3dac8}
 .plus-faq{border-bottom:1px solid #e3dac8}
-.plus-faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
-.plus-faq p{margin:0 0 12px}
-@media(max-width:700px){.plus-plans{grid-template-columns:1fr}.plus-table{font-size:13px;min-width:0;table-layout:fixed}.plus-table th,.plus-table td{padding:10px 8px;overflow-wrap:anywhere}.plus-table th:first-child{width:38%}.plus-card{padding:16px}}
+.plus-faq summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;gap:12px;list-style:none}
+.plus-faq summary::-webkit-details-marker{display:none}
+.plus-faq summary::after{content:'+';margin-left:auto;font-size:20px;color:#5c6b2f}
+.plus-faq[open] summary::after{content:'−'}
+.plus-faq p{margin:0 0 16px;line-height:1.7;color:#4a4034}
+@media(max-width:900px){.plus-benefits{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.plus-plans{grid-template-columns:1fr;gap:26px}.plus-card{padding:24px 20px}.plus-sub{min-height:0}.plus-benefits{grid-template-columns:1fr}.plus-table{font-size:14px}.plus-table th,.plus-table td{padding:11px 10px}.plus-lead{font-size:16px}}
 
 /* ---- Compact settings list ---- */
 .settings-list{max-width:640px}
@@ -645,3 +668,4 @@ h1,h2,h3,.ll-title,.page-title h1{font-family:var(--x-font)!important;font-weigh
 .settings-list .language-switch{background:#f3ecde}
 .settings-logout{margin-top:18px;width:100%;min-height:48px}
 .settings-stack{display:flex;flex-direction:column;gap:2px;padding:6px 0}
+@media(max-width:700px){.plus-benefits li{display:grid;grid-template-columns:42px 1fr;column-gap:14px;padding:16px}.plus-benefit-icon{grid-row:span 2;margin:0}.plus-benefits h3{margin:2px 0 4px}}

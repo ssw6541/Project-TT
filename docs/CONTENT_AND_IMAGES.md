@@ -72,4 +72,4 @@
 | `uk-fishandchips` | [File:Fish and chips plate with peas.jpg](https://commons.wikimedia.org/wiki/File:Fish_and_chips_plate_with_peas.jpg) | Grendelkhan | CC BY-SA 4.0 |
 
 ## 5. 비교 화면
-`docs/screenshots/content/`: `before-topic-noodles.png` / `after-topic-noodles.png` (면 요리 1 → 5개), `before-explore-mobile.png` / `after-explore-mobile.png`, `settings-signed-in-ko.png`, `plus-price-ja.png`.
+`docs/screenshots/content/`: `before-topic-noodles.png` / `after-topic-noodles.png` (면 요리 1 → 5개), `before-explore-mobile.png` / `after-explore-mobile.png`, `settings-signed-in-ko.png`.
