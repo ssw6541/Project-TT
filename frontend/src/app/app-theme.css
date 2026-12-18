@@ -704,3 +704,4 @@ h1,h2,h3,.ll-title,.page-title h1{font-family:var(--x-font)!important;font-weigh
 @media(min-width:901px){.topnav>a{padding:10px;gap:6px}.topnav>a[aria-current=page]::after{left:10px;right:10px}.topmore summary{padding:10px}}
 /* Narrow desktop: primary nav shows icons only; labels stay available to screen readers. */
 @media(max-width:1279px) and (min-width:901px){.topnav>a{padding:10px 11px}.topnav>a>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.xs.workspace .x-hub-header h2{color:#fffdf8}
