@@ -7,7 +7,7 @@
 | 품질 점검, 실계정 검증 절차(7절), 후속 조치(10절) | `docs/QUALITY_REVIEW.md` |
 | 광고 구조, 환경변수, 정책 페이지, 문의 정보, 광고 도입 시 필요한 정책 | `docs/ADS_AND_POLICY_PLAN.md` |
 | 작업 이력과 측정 기록 | `docs/DEVELOPMENT_LOG.md`, `docs/CLOUDFLARE_WORKERS.md` |
-| 화면 자료 | `docs/screenshots/plus-desktop-ko.png`, `plus-desktop-ja.png`, `plus-desktop-en.png`, `docs/screenshots/content/` 외 |
+| 화면 자료 | `docs/screenshots/plus-desktop-ko.png`·`plus-desktop-ja.png`·`plus-desktop-en.png`(PC), `plus-mobile-ko.png`·`plus-mobile-ja.png`·`plus-mobile-en.png`(모바일 390px), `docs/screenshots/content/` 외 |
 
 **운영 주소:** 공식 https://project-tt-sage.vercel.app (Vercel), 병행 https://tanukitable.ssw6541.workers.dev (Cloudflare, noindex).
 **제출용 PPT:** 아직 만들지 않았다. 위 Markdown을 바탕으로 작성한다.

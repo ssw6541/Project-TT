@@ -237,4 +237,4 @@ flowchart LR
 - 공개 화면에서 과제·시연 문구, 출시 예정 배지, 사업화 단계, X API·번역 API·독립 도메인·결제 개발 계획, 이용 한도 문구를 뺐다. **이 정보는 이 문서와 개발 문서에만 둔다:** 실제 결제·구독·회원 등급·X API·번역 API·광고는 구현되지 않았고, 사업화 단계에서 도입할 계획이다.
 - 구독 버튼은 "구독하기" 디자인이지만 `disabled`이며 "현재 구독할 수 없습니다."가 붙는다. 결제 페이지 이동, 결제 정보 입력, API 호출은 없다(클릭 후 네트워크 요청 증가 0건 확인). noindex·사이트맵 제외 유지.
 - 발표에서 말할 것: "Plus는 요금제와 혜택 구성을 확정한 상품 화면이며, 결제 기능은 아직 열지 않았다."
-- 화면: `docs/screenshots/plus-desktop-ko.png`, `plus-desktop-ja.png`, `plus-desktop-en.png` (변경 전: `plus-before-desktop-ko.png`, `plus-before-mobile-ko.png`).
+- 화면: PC `docs/screenshots/plus-desktop-ko.png`, `plus-desktop-ja.png`, `plus-desktop-en.png`, 모바일 `plus-mobile-ko.png`, `plus-mobile-ja.png`, `plus-mobile-en.png` (변경 전: `plus-before-desktop-ko.png`, `plus-before-mobile-ko.png`).
