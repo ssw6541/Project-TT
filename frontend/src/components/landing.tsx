@@ -14,19 +14,19 @@ const copy = {
   stats: [['countries', '나라의 식탁'], ['topics', '미식 토픽'], ['languages', '언어로 번역']],
   featuresKicker: 'WHAT YOU CAN DO', featuresTitle: 'X에서 발견하고,\n여기서 정리해요', features: [['curate', '큐레이션', 'X에서 찾은 게시물 주소를 붙여넣고 나만의 코멘트와 토픽으로 정리하세요. 추가·수정·삭제가 모두 가능합니다.'], ['x', 'X 연동', '원문은 복제하지 않고 공식 임베드와 원본 링크로 보여 드려요. 공개 여부는 직접 정합니다.'], ['topics', '세계의 식탁', '가정식부터 길거리 음식까지, 토픽으로 모여 서로 다른 식문화를 존중하며 나눠요.']],
   stepsKicker: 'HOW IT WORKS', stepsTitle: '세 단계면 충분해요', steps: [['발견', 'X 타임라인에서 마음에 드는 음식 게시물을 찾아요.'], ['정리', '주소를 붙여넣고 코멘트와 토픽을 더해 나만의 미식 수첩에 담아요.'], ['나눔', '공개로 설정하면 다른 나라의 이웃들이 번역으로 함께 읽어요.']],
-  galleryKicker: 'TABLES OF THE WORLD', galleryTitle: '오늘, 세계의 식탁에는', sampleTitle: '이런 이야기가 모여요', sampleNote: '샘플 콘텐츠 · 실제 X 게시물이 아닙니다',
+  galleryKicker: 'TABLES OF THE WORLD', galleryTitle: '오늘, 세계의 식탁에는', sampleTitle: '세계 식탁의 이야기', sampleNote: 'TANUKI TABLE 운영팀이 작성한 공식 콘텐츠입니다',
   ctaTitle: '당신의 식탁 이야기도\n들려주세요.', cta: '지금 시작하기' },
  ja: { eyebrow: 'LOVE, PEACE & GOOD FOOD', sub: 'Xで見つけた投稿をリンクとコメントで整理し、世界の食卓の話を一緒に楽しみましょう。', head: '今、広がっている\nおいしい話。', google: 'Googleで続ける', x: 'Xで続ける', signin: 'ログイン', browse: 'ログインせずに見る', scroll: 'スクロール',
   stats: [['countries', 'か国の食卓'], ['topics', 'の食トピック'], ['languages', '言語で翻訳']],
   featuresKicker: 'WHAT YOU CAN DO', featuresTitle: 'Xで見つけて、\nここで整理', features: [['curate', 'キュレーション', 'Xで見つけた投稿のURLを貼り付けて、自分のコメントとトピックで整理。追加・編集・削除ができます。'], ['x', 'X連携', '本文は複製せず、公式埋め込みと元リンクで表示します。公開するかどうかは自分で決められます。'], ['topics', '世界の食卓', '家庭料理から屋台グルメまで、トピックごとに集まり、互いの食文化を尊重して楽しみます。']],
   stepsKicker: 'HOW IT WORKS', stepsTitle: '3つのステップで', steps: [['見つける', 'Xのタイムラインで気になる料理の投稿を見つけます。'], ['まとめる', 'URLを貼り付け、コメントとトピックを添えて自分の食の手帳に。'], ['分かち合う', '公開にすると、ほかの国の仲間が翻訳で一緒に読めます。']],
-  galleryKicker: 'TABLES OF THE WORLD', galleryTitle: '今日の世界の食卓', sampleTitle: 'こんな話が集まります', sampleNote: 'サンプル · 実際のX投稿ではありません',
+  galleryKicker: 'TABLES OF THE WORLD', galleryTitle: '今日の世界の食卓', sampleTitle: '世界の食卓の話', sampleNote: 'TANUKI TABLE運営チームが作成した公式コンテンツです',
   ctaTitle: 'あなたの食卓の話も\n聞かせてください。', cta: '今すぐ始める' },
  en: { eyebrow: 'LOVE, PEACE & GOOD FOOD', sub: 'Collect posts you find on X with a link and your own note, and share stories from tables around the world.', head: 'Delicious stories\nhappening now.', google: 'Continue with Google', x: 'Continue with X', signin: 'Sign in', browse: 'Browse without signing in', scroll: 'Scroll',
   stats: [['countries', 'countries at the table'], ['topics', 'food topics'], ['languages', 'languages translated']],
   featuresKicker: 'WHAT YOU CAN DO', featuresTitle: 'Find it on X,\nkeep it here', features: [['curate', 'Curate', 'Paste the URL of a post you found on X and organize it with your own note and topic. Create, edit and delete freely.'], ['x', 'Built on X', 'We never copy the post. It appears through the official embed and a link to the original. You decide what is public.'], ['topics', 'Tables of the world', 'From home cooking to street food, gather by topic and enjoy each other’s food cultures with respect.']],
   stepsKicker: 'HOW IT WORKS', stepsTitle: 'Three small steps', steps: [['Discover', 'Spot a food post you love on your X timeline.'], ['Curate', 'Paste the link, add your note and a topic, and keep it in your food journal.'], ['Share', 'Make it public and neighbors in other countries read along in their language.']],
-  galleryKicker: 'TABLES OF THE WORLD', galleryTitle: 'On the world’s tables today', sampleTitle: 'The kind of stories you will find', sampleNote: 'Sample content · not actual X posts',
+  galleryKicker: 'TABLES OF THE WORLD', galleryTitle: 'On the world’s tables today', sampleTitle: 'Stories from the world’s tables', sampleNote: 'Official content written by the TANUKI TABLE team',
   ctaTitle: 'Tell us about\nyour table, too.', cta: 'Get started' },
 } as const;
 
@@ -114,7 +114,7 @@ export function Landing({ locale }: { locale: Locale }) {
    </section>
 
    <section className="ll-section">
-    <div className="ll-head" data-reveal><span className="ll-kicker">SAMPLE</span><h2>{c.sampleTitle}</h2><p className="ll-note">{c.sampleNote}</p></div>
+    <div className="ll-head" data-reveal><span className="ll-kicker">OFFICIAL</span><h2>{c.sampleTitle}</h2><p className="ll-note">{c.sampleNote}</p></div>
     <div className="ll-samples">{foods.slice(0, 3).map((f, i) => <article className="ll-post" data-reveal style={{ transitionDelay: `${i * 0.1}s` }} key={f.id}>
      <div className="ll-post-photo"><Image src={f.image} alt={f.name[locale]} fill sizes="(max-width: 700px) 90vw, 360px"/></div>
      <div className="ll-post-body">
@@ -135,7 +135,7 @@ export function Landing({ locale }: { locale: Locale }) {
   </main>
   <footer className="ll-footer">
    <div className="ll-footer-top"><span className="ll-brand"><span className="xs-logo" aria-hidden="true">tt</span>TANUKI TABLE</span><nav aria-label="Footer"><LegalLinks locale={locale} className="ll-legal"/></nav><Language locale={locale}/></div>
-   <details className="credits"><summary>{t.sampleNotice} · Photo credits</summary><ul>{credits.map(x => <li key={x.id}><a href={x.source} target="_blank" rel="noreferrer">{x.title}</a> — {x.author}, <a href={x.license_url || x.source}>{x.license}</a>{'changes' in x && x.changes ? ` (${x.changes})` : ''}</li>)}</ul></details>
+   <details className="credits"><summary>{t.sampleNotice}</summary><ul>{credits.map(x => <li key={x.id}><a href={x.source} target="_blank" rel="noreferrer">{x.title}</a> — {x.author}, <a href={x.license_url || x.source}>{x.license}</a>{'changes' in x && x.changes ? ` (${x.changes})` : ''}</li>)}</ul></details>
    <p>© TANUKI TABLE · LOVE, PEACE &amp; GOOD FOOD</p>
   </footer>
  </div>;

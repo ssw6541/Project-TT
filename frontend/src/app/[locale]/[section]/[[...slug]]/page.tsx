@@ -5,6 +5,7 @@ import { AccountSettings } from '@/components/account-settings';
 import { Curation } from '@/components/curation';
 import { PublicProfile } from '@/components/public-profile';
 import { CommunityApp } from '@/components/community';
+import { Notifications } from '@/components/notifications';
 import type { Metadata } from 'next';
 import { feedFoods, labels, topics, type Locale } from '@/lib/prototype';
 import { indexableSections, isKnownSectionPath, PROFILE_SHELL, sections } from '@/lib/routes';
@@ -17,7 +18,7 @@ import { HealthCheck } from '../../status';
 import { messages } from '@/i18n/messages';
 
 const topicBlurb: Record<Locale, string> = { ko: '세계 곳곳의 식탁 이야기를 토픽으로 모아 보세요. TANUKI TABLE', ja: '世界の食卓の話をトピックで集めて楽しもう。TANUKI TABLE', en: 'Stories from tables around the world, gathered by topic. TANUKI TABLE' };
-// Topic pages are public: the card uses a bundled sample food photo of that topic, or the brand card.
+// Topic pages are public: the card uses a bundled food photo of that topic, or the brand card.
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; section: string; slug?: string[] }> }): Promise<Metadata> {
  const { locale, section, slug } = await params;
  if (Object.hasOwn(ui, locale) && !slug?.length && (indexableSections as readonly string[]).includes(section)) return { ...((policyPages as readonly string[]).includes(section) ? { title: `${policyTitle(locale as Locale, section as PolicyPage)} · TANUKI TABLE` } : {}), alternates: localeAlternates(locale as Locale, `/${section}`) };
@@ -44,6 +45,7 @@ export default async function Section({params}:{params:Promise<{locale:string;se
  if(section==='login'||section==='profile')return <Suspense fallback={<div role="status">Loading…</div>}><Account locale={locale as Locale} view={section}/></Suspense>;
  if((policyPages as readonly string[]).includes(section))return <PolicyView locale={locale as Locale} page={section as PolicyPage}/>;
  if(section==='plus')return <PlusView locale={locale as Locale}/>;
+ if(section==='notifications')return <Notifications locale={locale as Locale}/>;
  if(section==='status')return <main className="status-page"><div className="status-panel"><span className="status-brand">TANUKI TABLE.</span><h1>{ui[locale as Locale].health}</h1><HealthCheck text={messages[locale as Locale]}/></div></main>;
  return <Suspense fallback={<div className="page-skeleton" role="status">Loading…</div>}><CommunityApp locale={locale as Locale} section={section} slug={slug?.[0]}/></Suspense>;
 }
