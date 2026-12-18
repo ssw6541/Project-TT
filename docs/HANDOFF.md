@@ -13,3 +13,5 @@
 **제출용 PPT:** 아직 만들지 않았다. 위 Markdown을 바탕으로 작성한다.
 **유지보수 범위:** 이용 장애, 보안, 데이터 유실, UI/UX, 기능 회귀. 신규 기능·실제 광고·유료 전환은 사업화 결정 후 별도 단계.
 **미검증(PASS 아님):** 신규 Google·X 첫 프로필 설정, 소셜 이미지 가져오기, 검색 색인, 문의 메일 실제 수신, Vercel 약관 원문 열람, 공개 큐레이션 광고 미리보기.
+
+**문의:** `ssw6541@gmail.com` (TANUKI TABLE 운영팀), 환경변수 `NEXT_PUBLIC_CONTACT_EMAIL`·`NEXT_PUBLIC_OPERATOR_NAME`. 메일 수신 확인은 미검증.
